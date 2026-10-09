@@ -996,6 +996,9 @@ final class AppState {
       bumpServicesVersion()
     }
     services.notificationService.setStringProvider(NotificationStringProviderImpl())
+    services.notificationService.decorateMessageNotification = { [dataStore = services.dataStore] content, context in
+      await CommunicationNotificationDecorator(store: dataStore).decorate(content, for: context)
+    }
     await services.notificationService.setup()
     guard !Task.isCancelled, context.isCurrent(connectionManager) else { return }
     let capturedRadioID = snapshot.device.radioID

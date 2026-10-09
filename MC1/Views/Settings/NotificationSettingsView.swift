@@ -16,6 +16,7 @@ struct NotificationSettingsView: View {
           }
         )
       }
+      SiriSettingsSection()
     }
     .themedCanvas(theme)
     .navigationTitle(L10n.Settings.Notifications.header)
