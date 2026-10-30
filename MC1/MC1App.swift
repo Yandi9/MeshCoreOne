@@ -26,6 +26,10 @@ struct MC1App: App {
   /// Stages externally opened URLs across launch; see `PendingExternalURL`.
   private let pendingExternalURL = PendingExternalURL()
 
+  /// Link to the Apple Watch app. Like `intentBridge`, it outlives the
+  /// before-first-unlock `AppState` swap and adopts each real `AppState`.
+  private let watchSyncService = WatchSyncService()
+
   init() {
     MacSuspendLockMarker.markIfNeeded()
     // Register the bridge synchronously here: a background-launched intent
@@ -40,6 +44,11 @@ struct MC1App: App {
       UNUserNotificationCenter.current().delegate = notificationRouter
       NotificationService.registerCategories(stringProvider: NotificationStringProviderImpl())
     }
+
+    // Activate the watch session here for the same reason: a refresh request
+    // from the watch can launch the app in the background.
+    let watchSyncService = watchSyncService
+    watchSyncService.activate()
 
     // True only on the before-first-unlock path, where the normal init site
     // holds an in-memory throwaway the bridge must not adopt.
@@ -72,6 +81,7 @@ struct MC1App: App {
         _appState = State(initialValue: appState)
         intentBridge.adopt(appState)
         notificationRouter.adopt(appState)
+        watchSyncService.adopt(appState)
         return
       }
 
@@ -94,6 +104,7 @@ struct MC1App: App {
     if !usingThrowawayStore {
       intentBridge.adopt(appState)
       notificationRouter.adopt(appState)
+      watchSyncService.adopt(appState)
     }
   }
 
@@ -122,6 +133,7 @@ struct MC1App: App {
               // left nil in `init()` until now.
               intentBridge.adopt(realAppState)
               notificationRouter.adopt(realAppState)
+              watchSyncService.adopt(realAppState)
               awaitingDataProtection = false
             } catch {
               let nsError = error as NSError

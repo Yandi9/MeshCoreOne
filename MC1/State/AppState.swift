@@ -291,6 +291,7 @@ final class AppState {
   /// and publishes unread totals to Live Activity while the generation stays current.
   @discardableResult
   func refreshConversations() -> Task<Void, Never> {
+    requestWatchSnapshot()
     unreadRefreshGeneration &+= 1
     let generation = unreadRefreshGeneration
     if isInForeground {
@@ -385,6 +386,10 @@ final class AppState {
 
   /// Live Activity lifecycle (start/update/stop on Lock Screen and Dynamic Island)
   let liveActivityManager = LiveActivityManager()
+
+  /// Publishes connection status and recent conversations to the Apple Watch app. Owned by
+  /// `MC1App` so it outlives the before-first-unlock swap; set by `WatchSyncService.adopt(_:)`.
+  @ObservationIgnored weak var watchSyncService: WatchSyncService?
 
   /// Task chain that joins each BLE lifecycle transition before starting the next.
   var bleLifecycleTransitionTask: Task<Void, Never>?
@@ -740,6 +745,7 @@ final class AppState {
 
   /// Flushes and retires chat drafts, then cancels `StoreService`'s `Transaction.updates`
   /// listener, which otherwise leaks across a before-first-unlock `AppState` swap.
+  /// Also detaches the Apple Watch link, so a replaced state never publishes again.
   /// Connection teardown stays on `ConnectionManager`.
   func shutdown() {
     liveActivityManager.stopObservingDeviceLockState()
@@ -754,6 +760,7 @@ final class AppState {
     chatDraftEditors.removeAll()
     meshSeqPlaybackController.stop()
     storeState.service.shutdown()
+    watchSyncService = nil
   }
 
   // MARK: - Lifecycle
