@@ -1,15 +1,17 @@
-name: Feature build check
+name: Feature app tests
 
-# Lives only on the ci/build-check branch of this fork. Builds and tests the feature branches
-# with the project's own steps, runs the same tests on the unchanged code, and reports only
+# Lives only on the ci/build-check branch of this fork. Checks the feature branches with the
+# project's own steps. The app check runs the same tests on the unchanged code and reports only
 # failures that the feature branches add.
 on:
   push:
     branches:
       - ci/build-check
+    paths:
+      - .github/workflows/feature-app.yml
 
 concurrency:
-  group: feature-build-check
+  group: feature-app.yml
   cancel-in-progress: true
 
 permissions:
@@ -19,77 +21,6 @@ env:
   BASELINE: d950ded29a5333bee8b0be7b7302f913119e24f8
 
 jobs:
-  lint:
-    name: Lint
-    runs-on: macos-26
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - name: Install tools
-        env:
-          SWIFTFORMAT_VERSION: 0.64.5
-        run: |
-          command -v swiftlint >/dev/null 2>&1 || brew install swiftlint
-          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
-          curl -sSL --fail -o /tmp/swiftformat.zip \
-            "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat.zip"
-          unzip -o -q /tmp/swiftformat.zip -d /tmp/swiftformat-bin
-          chmod +x /tmp/swiftformat-bin/swiftformat
-      - name: Check both branches
-        run: |
-          status=0
-          for feature in device-sync apple-maps-style; do
-            git checkout -q --force "origin/feature/$feature"
-            for check in "swiftlint lint --strict --quiet" "/tmp/swiftformat-bin/swiftformat --lint --strict ." \
-              "swiftgen config run --config swiftgen.yml" "git diff --exit-code"; do
-              if $check > out.log 2>&1; then
-                echo "::notice::$feature: passed: $check"
-              else
-                status=1
-                echo "::error::$feature: FAILED: $check%0A$(grep -E 'error:|^[-+]' out.log | head -20 | sed 's/$/%0A/' | tr -d '\n')"
-              fi
-              rm -f out.log
-            done
-          done
-          exit $status
-
-  services:
-    name: Service tests (${{ matrix.branch }})
-    runs-on: xcode-27
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        branch: [device-sync]
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: feature/${{ matrix.branch }}
-          submodules: recursive
-      - name: Build
-        run: |
-          set -o pipefail
-          swift build --package-path MC1Services --build-tests 2>&1 | tee build.log | tail -5
-      - name: New sync tests
-        run: |
-          set -o pipefail
-          swift test --package-path MC1Services --no-parallel --skip-build --filter DeviceSyncTests 2>&1 | tee sync.log
-          grep -E "Test run with" sync.log | sed 's/^/::notice::New sync tests: /'
-      - name: All service tests
-        if: success() || failure()
-        timeout-minutes: 20
-        run: |
-          set -o pipefail
-          swift test --package-path MC1Services --no-parallel --skip-build 2>&1 | tee all.log | tail -5
-          grep -E "Test run with" all.log | sed 's/^/::notice::All service tests: /'
-      - name: Show errors
-        if: failure()
-        run: |
-          list=$(grep -hE "error:|recorded an issue" build.log sync.log all.log 2>/dev/null | awk '!seen[$0]++' | cut -c1-400 | head -40 || true)
-          echo "::error::$(echo "$list" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
-
   app:
     name: App (${{ matrix.name }})
     runs-on: xcode-27
