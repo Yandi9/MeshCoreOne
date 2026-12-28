@@ -1,13 +1,13 @@
 name: Feature app tests
 
-# Lives only on the ci/build-check branch of this fork. Builds the unchanged code and both feature
-# branches on one machine, runs the same app tests on each, and reports failures the features add.
+# GitHub cancels a job when it has had no free Xcode 27 machine for 15 minutes. Each attempt
+# below runs only if the one before it was cancelled that way.
 on:
   push:
     branches:
       - ci/build-check
     paths:
-      - .github/workflows/feature-app.yml
+      - .github/workflows/feature-app*.yml
       - ci/feature-*
 
 concurrency:
@@ -18,67 +18,61 @@ permissions:
   contents: read
 
 jobs:
-  app:
-    name: App tests
-    runs-on: xcode-27
-    timeout-minutes: 330
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - name: Prepare
-        run: |
-          brew install make
-          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
-          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
-          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
-          git worktree add --detach "$RUNNER_TEMP/unchanged" d950ded29a5333bee8b0be7b7302f913119e24f8
-          git worktree add --detach "$RUNNER_TEMP/device-sync" origin/feature/device-sync
-          git worktree add --detach "$RUNNER_TEMP/apple-maps-style" origin/feature/apple-maps-style
-          id=$(xcrun simctl list devices available --json | python3 -c '
-          import json, sys
-          found = [(rt, d["name"], d["udid"]) for rt, ds in json.load(sys.stdin)["devices"].items()
-                   if ".iOS-27" in rt for d in ds if d["name"].startswith("iPhone")]
-          found.sort(key=lambda f: (f[1] == "iPhone 17e", f[0]))
-          print(found[-1][2]); print(found[-1], file=sys.stderr)')
-          echo "SIM_ID=$id" >> "$GITHUB_ENV"
-          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
-      - name: Build apple-maps-style
-        id: maps
-        run: ci/feature-check.sh build apple-maps-style
-      - name: New map tests
-        if: steps.maps.outcome == 'success'
-        continue-on-error: true
-        timeout-minutes: 15
-        run: ci/feature-check.sh test apple-maps-style -only-testing:MC1Tests/AppleMapsBasemapTests
-      - name: Build device-sync
-        id: sync
-        if: "!cancelled()"
-        run: ci/feature-check.sh build device-sync
-      - name: Build unchanged
-        id: base
-        if: "!cancelled()"
-        run: ci/feature-check.sh build unchanged
-      - name: App tests on unchanged
-        if: "!cancelled() && steps.base.outcome == 'success'"
-        continue-on-error: true
-        timeout-minutes: 60
-        run: ci/feature-check.sh test unchanged -only-testing:MC1Tests
-      - name: App tests on device-sync
-        if: "!cancelled() && steps.sync.outcome == 'success'"
-        continue-on-error: true
-        timeout-minutes: 60
-        run: ci/feature-check.sh test device-sync -only-testing:MC1Tests
-      - name: App tests on apple-maps-style
-        if: "!cancelled() && steps.maps.outcome == 'success'"
-        continue-on-error: true
-        timeout-minutes: 60
-        run: ci/feature-check.sh test apple-maps-style -only-testing:MC1Tests
-      - name: Compare
-        if: "!cancelled()"
-        run: python3 ci/feature-compare.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: logs
-          path: ${{ runner.temp }}/logs
+  try1:
+    name: Attempt 1
+    uses: ./.github/workflows/feature-app-job.yml
+  try2:
+    name: Attempt 2
+    needs: try1
+    if: always() && needs.try1.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try3:
+    name: Attempt 3
+    needs: try2
+    if: always() && needs.try2.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try4:
+    name: Attempt 4
+    needs: try3
+    if: always() && needs.try3.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try5:
+    name: Attempt 5
+    needs: try4
+    if: always() && needs.try4.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try6:
+    name: Attempt 6
+    needs: try5
+    if: always() && needs.try5.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try7:
+    name: Attempt 7
+    needs: try6
+    if: always() && needs.try6.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try8:
+    name: Attempt 8
+    needs: try7
+    if: always() && needs.try7.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try9:
+    name: Attempt 9
+    needs: try8
+    if: always() && needs.try8.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try10:
+    name: Attempt 10
+    needs: try9
+    if: always() && needs.try9.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try11:
+    name: Attempt 11
+    needs: try10
+    if: always() && needs.try10.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml
+  try12:
+    name: Attempt 12
+    needs: try11
+    if: always() && needs.try11.result == 'cancelled'
+    uses: ./.github/workflows/feature-app-job.yml

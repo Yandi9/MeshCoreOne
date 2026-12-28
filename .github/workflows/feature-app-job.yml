@@ -1,0 +1,91 @@
+name: Feature app job
+
+# Lives only on the ci/build-check branch of this fork. Builds the unchanged code and both feature
+# branches on one machine, runs the same app tests on each, and reports failures the features add.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: App tests
+    runs-on: xcode-27
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Prepare
+        run: |
+          brew install make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
+          git worktree add --detach "$RUNNER_TEMP/unchanged" d950ded29a5333bee8b0be7b7302f913119e24f8
+          git worktree add --detach "$RUNNER_TEMP/device-sync" origin/feature/device-sync
+          git worktree add --detach "$RUNNER_TEMP/apple-maps-style" origin/feature/apple-maps-style
+          id=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          found = [(rt, d["name"], d["udid"]) for rt, ds in json.load(sys.stdin)["devices"].items()
+                   if ".iOS-27" in rt for d in ds if d["name"].startswith("iPhone")]
+          found.sort(key=lambda f: (f[1] == "iPhone 17e", f[0]))
+          print(found[-1][2]); print(found[-1], file=sys.stderr)')
+          echo "SIM_ID=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+      - name: Build apple-maps-style
+        id: maps
+        run: ci/feature-check.sh build apple-maps-style
+      - name: New map tests
+        if: steps.maps.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: ci/feature-check.sh test apple-maps-style -only-testing:MC1Tests/AppleMapsBasemapTests
+      - name: Service tests on device-sync
+        if: "!cancelled()"
+        timeout-minutes: 40
+        run: |
+          set -o pipefail
+          cd "$RUNNER_TEMP/device-sync"; mkdir -p ../logs; status=0
+          swift build --package-path MC1Services --build-tests > ../logs/services-build.log 2>&1 || status=1
+          swift test --package-path MC1Services --no-parallel --skip-build --filter DeviceSyncTests > ../logs/services-sync.log 2>&1 || status=1
+          swift test --package-path MC1Services --no-parallel --skip-build > ../logs/services-all.log 2>&1 || status=1
+          echo "::notice::device-sync service tests, exit $status%0A$(grep -h 'Test run with' ../logs/services-*.log | awk '{printf "%s%%0A", $0}')%0A$(grep -hE 'error:|recorded an issue' ../logs/services-*.log | awk '!s[$0]++' | cut -c1-300 | head -20 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+          exit $status
+      - name: Build device-sync
+        id: sync
+        if: "!cancelled()"
+        run: ci/feature-check.sh build device-sync
+      - name: New sync controller tests
+        if: "!cancelled() && steps.sync.outcome == 'success'"
+        continue-on-error: true
+        timeout-minutes: 15
+        run: ci/feature-check.sh test device-sync -only-testing:MC1Tests/DeviceSyncControllerTests
+      - name: Build unchanged
+        id: base
+        if: "!cancelled()"
+        run: ci/feature-check.sh build unchanged
+      - name: App tests on unchanged
+        if: "!cancelled() && steps.base.outcome == 'success'"
+        continue-on-error: true
+        timeout-minutes: 60
+        run: ci/feature-check.sh test unchanged -only-testing:MC1Tests
+      - name: App tests on device-sync
+        if: "!cancelled() && steps.sync.outcome == 'success'"
+        continue-on-error: true
+        timeout-minutes: 60
+        run: ci/feature-check.sh test device-sync -only-testing:MC1Tests
+      - name: App tests on apple-maps-style
+        if: "!cancelled() && steps.maps.outcome == 'success'"
+        continue-on-error: true
+        timeout-minutes: 60
+        run: ci/feature-check.sh test apple-maps-style -only-testing:MC1Tests
+      - name: Compare
+        if: "!cancelled()"
+        run: python3 ci/feature-compare.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs
+          path: ${{ runner.temp }}/logs
