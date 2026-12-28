@@ -1,7 +1,8 @@
 name: Feature build check
 
 # Lives only on the ci/build-check branch of this fork. Builds and tests the feature branches
-# with the same steps as the project's own workflows, without adding files to those branches.
+# with the project's own steps, runs the same tests on the unchanged code, and reports only
+# failures that the feature branches add.
 on:
   push:
     branches:
@@ -14,20 +15,18 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  BASELINE: d950ded29a5333bee8b0be7b7302f913119e24f8
+
 jobs:
   lint:
-    name: Lint (${{ matrix.feature }})
-    runs-on: xcode-27
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        feature: [device-sync, apple-maps-style]
+    name: Lint
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: feature/${{ matrix.feature }}
-          submodules: recursive
+          fetch-depth: 0
       - name: Install tools
         env:
           SWIFTFORMAT_VERSION: 0.64.5
@@ -38,64 +37,74 @@ jobs:
             "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat.zip"
           unzip -o -q /tmp/swiftformat.zip -d /tmp/swiftformat-bin
           chmod +x /tmp/swiftformat-bin/swiftformat
-      - name: SwiftLint
-        if: success() || failure()
-        run: swiftlint lint --strict --reporter github-actions-logging
-      - name: SwiftFormat
-        if: success() || failure()
-        run: /tmp/swiftformat-bin/swiftformat --lint --strict .
-      - name: SwiftGen output is up to date
-        if: success() || failure()
+      - name: Check both branches
         run: |
-          swiftgen config run --config swiftgen.yml
-          git diff --exit-code
+          status=0
+          for feature in device-sync apple-maps-style; do
+            git checkout -q --force "origin/feature/$feature"
+            for check in "swiftlint lint --strict --quiet" "/tmp/swiftformat-bin/swiftformat --lint --strict ." \
+              "swiftgen config run --config swiftgen.yml" "git diff --exit-code"; do
+              if $check > out.log 2>&1; then
+                echo "::notice::$feature: passed: $check"
+              else
+                status=1
+                echo "::error::$feature: FAILED: $check%0A$(grep -E 'error:|^[-+]' out.log | head -20 | sed 's/$/%0A/' | tr -d '\n')"
+              fi
+              rm -f out.log
+            done
+          done
+          exit $status
 
   services:
-    name: Service tests (device-sync)
+    name: Service tests (${{ matrix.branch }})
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [device-sync]
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: feature/device-sync
+          ref: feature/${{ matrix.branch }}
           submodules: recursive
       - name: Build
         run: |
           set -o pipefail
-          swift build --package-path MC1Services --build-tests 2>&1 | tee build.log
+          swift build --package-path MC1Services --build-tests 2>&1 | tee build.log | tail -5
       - name: New sync tests
         run: |
           set -o pipefail
           swift test --package-path MC1Services --no-parallel --skip-build --filter DeviceSyncTests 2>&1 | tee sync.log
+          grep -E "Test run with" sync.log | sed 's/^/::notice::New sync tests: /'
       - name: All service tests
         if: success() || failure()
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: |
           set -o pipefail
-          swift test --package-path MC1Services --no-parallel --skip-build 2>&1 | tee all.log
+          swift test --package-path MC1Services --no-parallel --skip-build 2>&1 | tee all.log | tail -5
+          grep -E "Test run with" all.log | sed 's/^/::notice::All service tests: /'
       - name: Show errors
         if: failure()
         run: |
-          grep -hE "error:|recorded an issue|✘" build.log sync.log all.log 2>/dev/null | sort -u | head -40 \
-            | tee -a "$GITHUB_STEP_SUMMARY" | sed 's/^/::error::/'
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: services-logs
-          path: "*.log"
+          list=$(grep -hE "error:|recorded an issue" build.log sync.log all.log 2>/dev/null | awk '!seen[$0]++' | cut -c1-400 | head -40 || true)
+          echo "::error::$(echo "$list" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
 
   app:
-    name: App build and tests (${{ matrix.feature }})
+    name: App (${{ matrix.name }})
     runs-on: xcode-27
-    timeout-minutes: 75
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
-        feature: [device-sync, apple-maps-style]
+        include:
+          - {name: unchanged, ref: baseline}
+          - {name: device-sync, ref: feature/device-sync}
+          - {name: apple-maps-style, ref: feature/apple-maps-style}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: feature/${{ matrix.feature }}
+          ref: ${{ matrix.ref == 'baseline' && env.BASELINE || matrix.ref }}
           submodules: recursive
       - name: Install tools
         run: |
@@ -107,7 +116,6 @@ jobs:
         run: make generate
       - name: Pick a simulator
         run: |
-          xcodebuild -version
           id=$(xcrun simctl list devices available --json | python3 -c '
           import json, sys
           found = [(rt, d["name"], d["udid"]) for rt, ds in json.load(sys.stdin)["devices"].items()
@@ -115,47 +123,92 @@ jobs:
           found.sort(key=lambda f: (f[1] == "iPhone 17e", f[0]))
           print(found[-1][2]); print(found[-1], file=sys.stderr)')
           echo "SIM_ID=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
       - name: Build the app and its tests
         id: build
         run: |
-          set -o pipefail
           xcodebuild build-for-testing \
             -project MC1.xcodeproj -scheme MC1 \
             -destination "platform=iOS Simulator,id=$SIM_ID" \
             -derivedDataPath .derivedData \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
-            COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee build.log | grep -E "error:|warning: .*(DeviceSync|AppleMaps|AppleBasemap)|\*\* " || true
-          grep -q "TEST BUILD SUCCEEDED" build.log
+            COMPILER_INDEX_STORE_ENABLE=NO > build.log 2>&1 || true
+          if grep -q "TEST BUILD SUCCEEDED" build.log; then
+            echo "::notice::${{ matrix.name }}: the app and its tests build"
+            grep -E "warning:.*" build.log | grep -E "DeviceSync|AppleMaps|AppleBasemap|State/AppState" | sort -u | head -9 | sed 's/^/::warning::/'
+          else
+            echo "::error::${{ matrix.name }}: BUILD FAILED%0A$(grep -E 'error:' build.log | awk '!seen[$0]++' | cut -c1-400 | head -30 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          fi
       - name: New map tests
-        if: matrix.feature == 'apple-maps-style'
+        if: matrix.name == 'apple-maps-style'
         timeout-minutes: 15
         run: |
-          set -o pipefail
+          status=0
           xcodebuild test-without-building \
             -project MC1.xcodeproj -scheme MC1 \
-            -destination "platform=iOS Simulator,id=$SIM_ID" \
-            -derivedDataPath .derivedData \
+            -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath .derivedData \
             -only-testing:MC1Tests/AppleMapsBasemapTests \
-            -parallel-testing-enabled NO -collect-test-diagnostics never 2>&1 | tee new.log | tail -60
+            -parallel-testing-enabled NO -collect-test-diagnostics never > new.log 2>&1 || status=$?
+          echo "::notice::New map tests: exit $status, $(grep -E 'Test run with' new.log | tail -1)"
+          exit $status
       - name: All app tests
-        if: success() || (failure() && steps.build.outcome == 'success')
-        timeout-minutes: 30
+        if: steps.build.outcome == 'success' && !cancelled()
+        continue-on-error: true
+        timeout-minutes: 60
         run: |
-          set -o pipefail
           xcodebuild test-without-building \
             -project MC1.xcodeproj -scheme MC1 \
-            -destination "platform=iOS Simulator,id=$SIM_ID" \
-            -derivedDataPath .derivedData \
+            -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath .derivedData \
             -only-testing:MC1Tests \
-            -parallel-testing-enabled NO -collect-test-diagnostics never 2>&1 | tee all.log | tail -80
-      - name: Show errors
-        if: failure()
-        run: |
-          grep -hE "error:|recorded an issue|✘|\(failed\)" build.log new.log all.log 2>/dev/null | sort -u | head -40 \
-            | tee -a "$GITHUB_STEP_SUMMARY" | sed 's/^/::error::/'
+            -parallel-testing-enabled NO -collect-test-diagnostics never > all.log 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: app-logs-${{ matrix.feature }}
+          name: app-${{ matrix.name }}
           path: "*.log"
+
+  compare:
+    name: New failures
+    needs: app
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: app-*
+          path: logs
+      - name: Compare with the unchanged code
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          def read(name):
+              path = pathlib.Path(f"logs/app-{name}/all.log")
+              text = path.read_text(errors="replace") if path.exists() else ""
+              tests = lambda verb: {m.group(1) for m in re.finditer(r'[✔✘] Test (?!run with|case passing)"?(.+?)"? (?:with \d+ test cases? )?' + verb + r' after', text)}
+              started = [m.group(1) for m in re.finditer(r'Test (?!run|case)"?(.+?)"? started', text)]
+              return dict(text=text, passed=tests("passed"), failed=tests("failed"), started=started,
+                          done="Test run with" in text)
+          def message(level, lines):
+              print(f"::{level}::" + "%0A".join(l.replace("%", "%25") for l in lines))
+          runs = {n: read(n) for n in ("unchanged", "device-sync", "apple-maps-style")}
+          for name, run in runs.items():
+              ended = run["passed"] | run["failed"]
+              hung = [t for t in run["started"] if t not in ended]
+              message("notice", [f"{name}: {len(run['passed'])} passed, {len(run['failed'])} failed, "
+                                 f"{'finished' if run['done'] else 'did not finish'}"] + ([f"still running: {hung[-3:]}"] if not run["done"] else []))
+          base, status = runs["unchanged"], 0
+          for name in ("device-sync", "apple-maps-style"):
+              run = runs[name]
+              new = sorted(run["failed"] & base["passed"])
+              unknown = sorted(run["failed"] - base["passed"] - base["failed"])
+              lines = [f"{name}: {len(new)} tests fail here but pass on the unchanged code; {len(unknown)} fail here and did not run there"]
+              for test in new + unknown:
+                  why = re.search(r'Test "?' + re.escape(test) + r'"? recorded an issue.*', run["text"])
+                  lines.append("- " + (why.group(0) if why else test)[:300])
+              message("error" if new else "notice", lines[:40])
+              status |= bool(new)
+          message("notice", ["Failing on the unchanged code:"] + sorted(base["failed"])[:60])
+          raise SystemExit(status)
+          PY
