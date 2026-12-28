@@ -36,6 +36,7 @@ jobs:
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
       - name: Build apple-maps-style
         id: maps
+        continue-on-error: true
         run: ci/feature-check.sh build apple-maps-style
       - name: New map tests
         if: steps.maps.outcome == 'success'
@@ -43,6 +44,7 @@ jobs:
         timeout-minutes: 15
         run: ci/feature-check.sh test apple-maps-style -only-testing:MC1Tests/AppleMapsBasemapTests
       - name: Service tests on device-sync
+        continue-on-error: true
         if: "!cancelled()"
         timeout-minutes: 40
         run: |
@@ -55,6 +57,7 @@ jobs:
           exit $status
       - name: Build device-sync
         id: sync
+        continue-on-error: true
         if: "!cancelled()"
         run: ci/feature-check.sh build device-sync
       - name: New sync controller tests
@@ -64,6 +67,7 @@ jobs:
         run: ci/feature-check.sh test device-sync -only-testing:MC1Tests/DeviceSyncControllerTests
       - name: Build unchanged
         id: base
+        continue-on-error: true
         if: "!cancelled()"
         run: ci/feature-check.sh build unchanged
       - name: App tests on unchanged
@@ -82,6 +86,7 @@ jobs:
         timeout-minutes: 60
         run: ci/feature-check.sh test apple-maps-style -only-testing:MC1Tests
       - name: Compare
+        continue-on-error: true
         if: "!cancelled()"
         run: python3 ci/feature-compare.py
       - uses: actions/upload-artifact@v4

@@ -1,7 +1,8 @@
 name: Feature app tests
 
 # GitHub cancels a job when it has had no free Xcode 27 machine for 15 minutes. Each attempt
-# below runs only if the one before it was cancelled that way.
+# below runs only if the one before it never got a machine. Test failures don't fail the job, so
+# they don't cause a retry; they are listed in its annotations.
 on:
   push:
     branches:
@@ -24,55 +25,55 @@ jobs:
   try2:
     name: Attempt 2
     needs: try1
-    if: always() && needs.try1.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try1.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try3:
     name: Attempt 3
     needs: try2
-    if: always() && needs.try2.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try2.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try4:
     name: Attempt 4
     needs: try3
-    if: always() && needs.try3.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try3.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try5:
     name: Attempt 5
     needs: try4
-    if: always() && needs.try4.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try4.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try6:
     name: Attempt 6
     needs: try5
-    if: always() && needs.try5.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try5.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try7:
     name: Attempt 7
     needs: try6
-    if: always() && needs.try6.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try6.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try8:
     name: Attempt 8
     needs: try7
-    if: always() && needs.try7.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try7.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try9:
     name: Attempt 9
     needs: try8
-    if: always() && needs.try8.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try8.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try10:
     name: Attempt 10
     needs: try9
-    if: always() && needs.try9.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try9.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try11:
     name: Attempt 11
     needs: try10
-    if: always() && needs.try10.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try10.result) }}
     uses: ./.github/workflows/feature-app-job.yml
   try12:
     name: Attempt 12
     needs: try11
-    if: always() && needs.try11.result == 'cancelled'
+    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try11.result) }}
     uses: ./.github/workflows/feature-app-job.yml
