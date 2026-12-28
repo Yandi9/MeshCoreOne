@@ -172,6 +172,9 @@
 /* Location: MapStyleSelection.swift - Purpose: Standard map style option */
 "map.style.standard" = "Padrão";
 
+/* Location: MapStyleSelection.swift - Purpose: Apple Maps map style option */
+"map.style.apple" = "Mapas da Apple";
+
 /* Location: MapStyleSelection.swift - Purpose: Satellite map style option */
 "map.style.satellite" = "Satélite";
 

@@ -137,6 +137,7 @@ struct MC1MapView: UIViewRepresentable {
     coordinator.isDismantled = true
     coordinator.pendingRegionTask?.cancel()
     coordinator.tearDownIdleFrameRate()
+    coordinator.idleMapView.appleBasemap = nil
     mapView.delegate = nil
   }
 
@@ -177,6 +178,12 @@ struct MC1MapView: UIViewRepresentable {
         isInteractive: isInteractive
       )
     }
+
+    coordinator.syncAppleBasemap(
+      isActive: mapStyle.usesAppleBasemap(isOffline: isOffline),
+      isDarkMode: basemapIsDark,
+      legalBottomClearance: legalOrnamentBottomMargin
+    )
 
     // Style URL change — compare against our tracked value, not mapView.styleURL
     // which MapLibre may transiently nil during layout/rotation.
@@ -364,6 +371,7 @@ extension MC1MapView {
     /// The basemap theme in force, mirrored from the view so `renderAll` can pick the
     /// location-dot recency palette at style-load time. Kept current by `updateUIView`.
     var currentIsDarkMode = false
+    var lastAppliedIsDarkMode: Bool?
     var currentShowsGrid = false
     var lastAppliedShowsGrid: Bool?
     var currentGridPalette = GridPalette(isDarkBasemap: false, isHighContrast: false)
@@ -398,6 +406,7 @@ extension MC1MapView {
 
     func mapViewWillStartRenderingFrame(_ mapView: MLNMapView) {
       wakeFrameRate()
+      appleBasemap?.align(with: mapView)
     }
 
     func mapView(_ mapView: MLNMapView, didFinishLoading style: MLNStyle) {
@@ -423,6 +432,7 @@ extension MC1MapView {
       lastAppliedGridPalette = nil
 
       PinSpriteRenderer.renderAll(into: style, isDarkMode: currentIsDarkMode)
+      lastAppliedIsDarkMode = currentIsDarkMode
       style.performsPlacementTransitions = false
       setupRasterSources(style: style, mapView: mapView)
       setupLineLayers(style: style)
@@ -446,8 +456,14 @@ extension MC1MapView {
       guard !isDismantled,
             isStyleLoaded,
             !isUserInteracting,
-            mapView.style != nil else { return }
+            let style = mapView.style else { return }
 
+      // Apple's overlay style is the same in light and dark, so a theme switch does not reload it.
+      if lastAppliedIsDarkMode != currentIsDarkMode {
+        wakeFrameRate()
+        PinSpriteRenderer.renderAll(into: style, isDarkMode: currentIsDarkMode)
+        lastAppliedIsDarkMode = currentIsDarkMode
+      }
       if let currentMapStyle, lastAppliedMapStyle != currentMapStyle {
         wakeFrameRate()
         updateRasterLayerVisibility(mapView: mapView)
@@ -475,6 +491,9 @@ extension MC1MapView {
 
     func handleBoundsSizeChange() {
       wakeFrameRate()
+      if appleBasemap != nil {
+        updateMinimumZoom()
+      }
       if !isUserInteracting {
         syncGrid(in: mapView)
       }
@@ -644,6 +663,8 @@ extension MC1MapView {
     func mapViewRegionIsChanging(_ mapView: MLNMapView) {
       isUserInteracting = true
       wakeFrameRate()
+      // Ahead of the next frame, so both maps draw the new camera together.
+      appleBasemap?.align(with: mapView)
     }
 
     func mapView(_ mapView: MLNMapView, regionWillChangeWith reason: MLNCameraChangeReason, animated: Bool) {
@@ -658,6 +679,7 @@ extension MC1MapView {
 
     func mapView(_ mapView: MLNMapView, regionDidChangeWith reason: MLNCameraChangeReason, animated: Bool) {
       isUserInteracting = false
+      appleBasemap?.align(with: mapView, isSettled: true)
       syncStyleLayersIfReady(in: mapView)
       wakeFrameRate()
       reportMapGeometry()
@@ -693,6 +715,12 @@ extension MC1MapView {
       shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
     ) -> Bool {
       true
+    }
+
+    /// Leaves taps on Apple's legal link to MapKit, so opening it does not also tap the map.
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+      guard let basemapView = appleBasemap?.mapView, let touchedView = touch.view else { return true }
+      return !touchedView.isDescendant(of: basemapView)
     }
 
     // MARK: - Tap handling

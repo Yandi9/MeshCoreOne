@@ -13,8 +13,23 @@ extension MC1MapView {
     var onWindowChange: ((Bool) -> Void)?
     private var lastBoundsSize: CGSize = .zero
 
+    /// Apple's map behind MapLibre's transparent one, while the Apple Maps style is active.
+    var appleBasemap: AppleMapsBasemap? {
+      didSet {
+        guard oldValue !== appleBasemap else { return }
+        oldValue?.mapView.removeFromSuperview()
+        if let basemapView = appleBasemap?.mapView {
+          insertSubview(basemapView, at: 0)
+        }
+        setNeedsLayout()
+      }
+    }
+
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-      let hitView = super.hitTest(point, with: event)
+      var hitView = super.hitTest(point, with: event)
+      if hitView != nil, let legalLink = appleBasemap?.legalLink(at: point, in: self, with: event) {
+        hitView = legalLink
+      }
       if hitView != nil, let event, event.type != .hover {
         onUserActivity?()
       }
@@ -27,6 +42,8 @@ extension MC1MapView {
         lastBoundsSize = bounds.size
         onBoundsSizeChange?()
       }
+      appleBasemap?.layout(in: self)
+      appleBasemap?.align(with: self)
     }
 
     override func didMoveToWindow() {

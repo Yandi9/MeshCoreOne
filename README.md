@@ -35,7 +35,7 @@ Download from the App Store or sideload using unsigned IPA files under [Releases
 
 ### Map
 - Contact positions
-- Map layers (standard, satellite, topography)
+- Map layers (standard, Apple Maps, satellite, topography)
 - Offline download
 
 ### Network Tools

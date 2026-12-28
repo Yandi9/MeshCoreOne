@@ -172,6 +172,9 @@
 /* Location: MapStyleSelection.swift - Purpose: Standard map style option */
 "map.style.standard" = "표준";
 
+/* Location: MapStyleSelection.swift - Purpose: Apple Maps map style option */
+"map.style.apple" = "Apple 지도";
+
 /* Location: MapStyleSelection.swift - Purpose: Satellite map style option */
 "map.style.satellite" = "위성";
 

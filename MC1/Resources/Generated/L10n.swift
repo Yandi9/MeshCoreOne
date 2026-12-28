@@ -3501,6 +3501,8 @@ public enum L10n {
       public enum Style {
         /// Location: LayersMenu.swift - Purpose: Accessibility label for map style menu
         public static let accessibilityLabel = L10n.tr("Map", "map.style.accessibilityLabel", fallback: "Map style")
+        /// Location: MapStyleSelection.swift - Purpose: Apple Maps map style option
+        public static let apple = L10n.tr("Map", "map.style.apple", fallback: "Apple Maps")
         /// Location: LayersMenu.swift - Purpose: Hint when no offline pack covers viewport
         public static let noOfflineCoverage = L10n.tr("Map", "map.style.noOfflineCoverage", fallback: "No offline map covers this area")
         /// Location: LayersMenu.swift - Purpose: Hint when style requires network

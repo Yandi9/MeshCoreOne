@@ -99,6 +99,8 @@ struct MC1MapGridTests {
     (false, false, MapStyleSelection.standard, false, false, 0.55),
     (true, false, MapStyleSelection.standard, false, true, 0.4),
     (true, true, MapStyleSelection.standard, false, false, 0.55),
+    (true, false, MapStyleSelection.apple, false, true, 0.4),
+    (true, true, MapStyleSelection.apple, false, false, 0.55),
     (true, false, MapStyleSelection.satellite, false, false, 0.55),
     (true, false, MapStyleSelection.topo, false, false, 0.55),
     (false, false, MapStyleSelection.standard, true, false, 0.8),
