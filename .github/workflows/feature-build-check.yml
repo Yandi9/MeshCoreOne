@@ -1,0 +1,161 @@
+name: Feature build check
+
+# Lives only on the ci/build-check branch of this fork. Builds and tests the feature branches
+# with the same steps as the project's own workflows, without adding files to those branches.
+on:
+  push:
+    branches:
+      - ci/build-check
+
+concurrency:
+  group: feature-build-check
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (${{ matrix.feature }})
+    runs-on: xcode-27
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        feature: [device-sync, apple-maps-style]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: feature/${{ matrix.feature }}
+          submodules: recursive
+      - name: Install tools
+        env:
+          SWIFTFORMAT_VERSION: 0.64.5
+        run: |
+          command -v swiftlint >/dev/null 2>&1 || brew install swiftlint
+          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
+          curl -sSL --fail -o /tmp/swiftformat.zip \
+            "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat.zip"
+          unzip -o -q /tmp/swiftformat.zip -d /tmp/swiftformat-bin
+          chmod +x /tmp/swiftformat-bin/swiftformat
+      - name: SwiftLint
+        if: success() || failure()
+        run: swiftlint lint --strict --reporter github-actions-logging
+      - name: SwiftFormat
+        if: success() || failure()
+        run: /tmp/swiftformat-bin/swiftformat --lint --strict .
+      - name: SwiftGen output is up to date
+        if: success() || failure()
+        run: |
+          swiftgen config run --config swiftgen.yml
+          git diff --exit-code
+
+  services:
+    name: Service tests (device-sync)
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: feature/device-sync
+          submodules: recursive
+      - name: Build
+        run: |
+          set -o pipefail
+          swift build --package-path MC1Services --build-tests 2>&1 | tee build.log
+      - name: New sync tests
+        run: |
+          set -o pipefail
+          swift test --package-path MC1Services --no-parallel --skip-build --filter DeviceSyncTests 2>&1 | tee sync.log
+      - name: All service tests
+        if: success() || failure()
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          swift test --package-path MC1Services --no-parallel --skip-build 2>&1 | tee all.log
+      - name: Show errors
+        if: failure()
+        run: |
+          grep -hE "error:|recorded an issue|✘" build.log sync.log all.log 2>/dev/null | sort -u | head -40 \
+            | tee -a "$GITHUB_STEP_SUMMARY" | sed 's/^/::error::/'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: services-logs
+          path: "*.log"
+
+  app:
+    name: App build and tests (${{ matrix.feature }})
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        feature: [device-sync, apple-maps-style]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: feature/${{ matrix.feature }}
+          submodules: recursive
+      - name: Install tools
+        run: |
+          brew install make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
+      - name: Generate Xcode project
+        run: make generate
+      - name: Pick a simulator
+        run: |
+          xcodebuild -version
+          id=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          found = [(rt, d["name"], d["udid"]) for rt, ds in json.load(sys.stdin)["devices"].items()
+                   if ".iOS-27" in rt for d in ds if d["name"].startswith("iPhone")]
+          found.sort(key=lambda f: (f[1] == "iPhone 17e", f[0]))
+          print(found[-1][2]); print(found[-1], file=sys.stderr)')
+          echo "SIM_ID=$id" >> "$GITHUB_ENV"
+      - name: Build the app and its tests
+        id: build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project MC1.xcodeproj -scheme MC1 \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            -derivedDataPath .derivedData \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO 2>&1 | tee build.log | grep -E "error:|warning: .*(DeviceSync|AppleMaps|AppleBasemap)|\*\* " || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: New map tests
+        if: matrix.feature == 'apple-maps-style'
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project MC1.xcodeproj -scheme MC1 \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            -derivedDataPath .derivedData \
+            -only-testing:MC1Tests/AppleMapsBasemapTests \
+            -parallel-testing-enabled NO -collect-test-diagnostics never 2>&1 | tee new.log | tail -60
+      - name: All app tests
+        if: success() || (failure() && steps.build.outcome == 'success')
+        timeout-minutes: 30
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project MC1.xcodeproj -scheme MC1 \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            -derivedDataPath .derivedData \
+            -only-testing:MC1Tests \
+            -parallel-testing-enabled NO -collect-test-diagnostics never 2>&1 | tee all.log | tail -80
+      - name: Show errors
+        if: failure()
+        run: |
+          grep -hE "error:|recorded an issue|✘|\(failed\)" build.log new.log all.log 2>/dev/null | sort -u | head -40 \
+            | tee -a "$GITHUB_STEP_SUMMARY" | sed 's/^/::error::/'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-logs-${{ matrix.feature }}
+          path: "*.log"
