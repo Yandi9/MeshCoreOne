@@ -25,55 +25,55 @@ jobs:
   try2:
     name: Attempt 2
     needs: try1
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try1.result) }}
+    if: always() && needs.try1.result != 'success' && needs.try1.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try3:
     name: Attempt 3
     needs: try2
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try2.result) }}
+    if: always() && needs.try2.result != 'success' && needs.try2.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try4:
     name: Attempt 4
     needs: try3
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try3.result) }}
+    if: always() && needs.try3.result != 'success' && needs.try3.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try5:
     name: Attempt 5
     needs: try4
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try4.result) }}
+    if: always() && needs.try4.result != 'success' && needs.try4.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try6:
     name: Attempt 6
     needs: try5
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try5.result) }}
+    if: always() && needs.try5.result != 'success' && needs.try5.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try7:
     name: Attempt 7
     needs: try6
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try6.result) }}
+    if: always() && needs.try6.result != 'success' && needs.try6.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try8:
     name: Attempt 8
     needs: try7
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try7.result) }}
+    if: always() && needs.try7.result != 'success' && needs.try7.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try9:
     name: Attempt 9
     needs: try8
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try8.result) }}
+    if: always() && needs.try8.result != 'success' && needs.try8.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try10:
     name: Attempt 10
     needs: try9
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try9.result) }}
+    if: always() && needs.try9.result != 'success' && needs.try9.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try11:
     name: Attempt 11
     needs: try10
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try10.result) }}
+    if: always() && needs.try10.result != 'success' && needs.try10.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml
   try12:
     name: Attempt 12
     needs: try11
-    if: ${{ always() && contains(fromJSON('[\"failure\", \"cancelled\"]'), needs.try11.result) }}
+    if: always() && needs.try11.result != 'success' && needs.try11.result != 'skipped'
     uses: ./.github/workflows/feature-app-job.yml

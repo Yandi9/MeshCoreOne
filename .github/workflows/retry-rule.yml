@@ -1,0 +1,26 @@
+name: Retry rule
+on:
+  push:
+    branches: [ci/build-check]
+    paths: [.github/workflows/retry-rule*.yml]
+permissions:
+  contents: read
+jobs:
+  try1:
+    uses: ./.github/workflows/retry-rule-job.yml
+    with: {ok: false}
+  try2:
+    needs: try1
+    if: always() && needs.try1.result != 'success' && needs.try1.result != 'skipped'
+    uses: ./.github/workflows/retry-rule-job.yml
+    with: {ok: true}
+  try3:
+    needs: try2
+    if: always() && needs.try2.result != 'success' && needs.try2.result != 'skipped'
+    uses: ./.github/workflows/retry-rule-job.yml
+    with: {ok: true}
+  try4:
+    needs: try3
+    if: always() && needs.try3.result != 'success' && needs.try3.result != 'skipped'
+    uses: ./.github/workflows/retry-rule-job.yml
+    with: {ok: true}

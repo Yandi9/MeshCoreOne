@@ -1,0 +1,10 @@
+name: Retry rule job
+on:
+  workflow_call:
+    inputs:
+      ok: {type: boolean, required: true}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: ${{ inputs.ok }}
