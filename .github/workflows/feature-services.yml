@@ -23,8 +23,8 @@ env:
 jobs:
   services:
     name: Service tests (${{ matrix.branch }})
-    runs-on: xcode-27
-    timeout-minutes: 60
+    runs-on: macos-26-intel
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -45,7 +45,7 @@ jobs:
           grep -E "Test run with" sync.log | sed 's/^/::notice::New sync tests: /'
       - name: All service tests
         if: success() || failure()
-        timeout-minutes: 20
+        timeout-minutes: 50
         run: |
           set -o pipefail
           swift test --package-path MC1Services --no-parallel --skip-build 2>&1 | tee all.log | tail -5
