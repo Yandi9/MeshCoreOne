@@ -1,0 +1,57 @@
+name: Feature service tests
+
+# Lives only on the ci/build-check branch of this fork. Checks the feature branches with the
+# project's own steps. The app check runs the same tests on the unchanged code and reports only
+# failures that the feature branches add.
+on:
+  push:
+    branches:
+      - ci/build-check
+    paths:
+      - .github/workflows/feature-services.yml
+
+concurrency:
+  group: feature-services.yml
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BASELINE: d950ded29a5333bee8b0be7b7302f913119e24f8
+
+jobs:
+  services:
+    name: Service tests (${{ matrix.branch }})
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [device-sync]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: feature/${{ matrix.branch }}
+          submodules: recursive
+      - name: Build
+        run: |
+          set -o pipefail
+          swift build --package-path MC1Services --build-tests 2>&1 | tee build.log | tail -5
+      - name: New sync tests
+        run: |
+          set -o pipefail
+          swift test --package-path MC1Services --no-parallel --skip-build --filter DeviceSyncTests 2>&1 | tee sync.log
+          grep -E "Test run with" sync.log | sed 's/^/::notice::New sync tests: /'
+      - name: All service tests
+        if: success() || failure()
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          swift test --package-path MC1Services --no-parallel --skip-build 2>&1 | tee all.log | tail -5
+          grep -E "Test run with" all.log | sed 's/^/::notice::All service tests: /'
+      - name: Show errors
+        if: failure()
+        run: |
+          list=$(grep -hE "error:|recorded an issue" build.log sync.log all.log 2>/dev/null | awk '!seen[$0]++' | cut -c1-400 | head -40 || true)
+          echo "::error::$(echo "$list" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
