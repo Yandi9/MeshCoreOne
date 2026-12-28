@@ -58,15 +58,21 @@ final class DeviceSyncController {
 
   @ObservationIgnored private let connectionManager: ConnectionManager
   @ObservationIgnored private let defaults: UserDefaults
+  @ObservationIgnored private let stateURL: URL
   @ObservationIgnored private var lastSyncTask: Task<Void, Never>?
   @ObservationIgnored private var repeatTask: Task<Void, Never>?
   @ObservationIgnored private var hasUnsavedChanges = false
   @ObservationIgnored private var lastSyncedPreferences: BackupUserDefaults?
   @ObservationIgnored private let logger = Logger(subsystem: "com.mc1", category: "DeviceSync")
 
-  init(connectionManager: ConnectionManager, defaults: UserDefaults) {
+  init(
+    connectionManager: ConnectionManager,
+    defaults: UserDefaults,
+    stateURL: URL = .applicationSupportDirectory.appending(path: "DeviceSync/state.plist")
+  ) {
     self.connectionManager = connectionManager
     self.defaults = defaults
+    self.stateURL = stateURL
     lastSyncDate = defaults.object(forKey: AppStorageKey.deviceSyncLastDate.rawValue) as? Date
     restoreFolder()
   }
@@ -237,7 +243,7 @@ final class DeviceSyncController {
     return DeviceSyncEngine(
       persistenceStore: connectionManager.persistenceStore,
       storage: DeviceSyncFolder(url: folderURL, timeoutSeconds: timeoutSeconds),
-      stateURL: .applicationSupportDirectory.appending(path: "DeviceSync/state.plist"),
+      stateURL: stateURL,
       deviceName: Self.deviceName
     )
   }

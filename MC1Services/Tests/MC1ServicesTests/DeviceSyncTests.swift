@@ -116,6 +116,49 @@ struct DeviceSyncTests {
   }
 
   @Test
+  func `two devices sync through a folder on disk`() async throws {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("device-sync-\(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: url) }
+    let folder = DeviceSyncFolder(url: url, timeoutSeconds: 20)
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let mac = try await Install(name: "Mac", folder: folder)
+    try await phone.seed()
+
+    try await phone.sync()
+    let outcome = try await mac.sync()
+
+    #expect(outcome.problem == nil)
+    #expect(outcome.peers.map(\.name) == ["iPhone"])
+    #expect(try await mac.store.fetchAllMessagesForBackup().count == 2)
+    let names = try await folder.fileNames()
+    #expect(names.count == 2)
+    #expect(names.allSatisfy(DeviceSyncFile.isSyncFile))
+
+    await mac.engine.stop()
+    #expect(try await folder.fileNames().count == 1)
+  }
+
+  @Test
+  func `a missing folder is reported and changes nothing`() async throws {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("device-sync-\(UUID().uuidString)")
+    let phone = try await Install(name: "iPhone", folder: DeviceSyncFolder(url: url, timeoutSeconds: 1))
+    try await phone.seed()
+
+    await #expect(throws: DeviceSyncError.folderUnavailable) { try await phone.sync() }
+    #expect(try await phone.store.fetchAllMessagesForBackup().count == 2)
+  }
+
+  @Test(arguments: [
+    ("MC1-A.mc1sync", "MC1-A.mc1sync"),
+    (".MC1-A.mc1sync.icloud", "MC1-A.mc1sync"),
+    (".DS_Store", ".DS_Store")
+  ])
+  func `a file iCloud has not downloaded yet is listed by its real name`(listed: String, expected: String) {
+    #expect(DeviceSyncFolder.downloadedName(listed) == expected)
+  }
+
+  @Test
   func `a message that arrives during a sync keeps its unread count`() async throws {
     let folder = MemorySyncFolder()
     let phone = try await Install(name: "iPhone", folder: folder)
@@ -223,7 +266,7 @@ struct DeviceSyncTests {
       UserDefaults(suiteName: suiteName) ?? .standard
     }
 
-    init(name: String, folder: MemorySyncFolder) async throws {
+    init(name: String, folder: any DeviceSyncStorage) async throws {
       store = try PersistenceStore(modelContainer: PersistenceStore.createContainer(inMemory: true))
       try await store.saveDevice(.testDevice(id: radioID, radioID: radioID, publicKey: DeviceSyncTests.radioKey))
       engine = DeviceSyncEngine(
