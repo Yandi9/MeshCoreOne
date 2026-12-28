@@ -2217,6 +2217,60 @@
 /* Navigation title for backup & restore screen */
 "settings.backup.title" = "백업 및 복원";
 
+/* Device sync section header */
+"settings.backup.sync.header" = "기기 간 동기화";
+
+/* Device sync footer before setup, explaining what syncs */
+"settings.backup.sync.footer_off" = "iPhone, iPad, Mac에서 메시지, 읽음 상태, 연락처, 설정을 동일하게 유지합니다. 각 기기에서 같은 iCloud Drive 폴더를 선택하세요.";
+
+/* Device sync footer while on, explaining when it syncs and that deletions stay local */
+"settings.backup.sync.footer_on" = "MeshCore One이 열려 있는 동안과 앱에서 나갈 때 동기화됩니다. 다른 기기의 메시지는 이 기기에 연결된 무선 기기가 없을 때만 추가됩니다. 여기서 삭제해도 다른 기기에서는 삭제되지 않습니다.";
+
+/* Device sync footer note about what the folder contains */
+"settings.backup.sync.privacy" = "폴더에는 메시지, 연락처, 채널 암호화 키가 들어 있습니다. 공유하지 마세요.";
+
+/* Button that opens the folder picker to turn on device sync */
+"settings.backup.sync.choose_folder" = "동기화 폴더 선택";
+
+/* Row label for the chosen sync folder; tapping it picks another */
+"settings.backup.sync.folder" = "폴더";
+
+/* Row label for the other devices found in the sync folder */
+"settings.backup.sync.other_devices" = "다른 기기";
+
+/* Value when no other device has synced yet */
+"settings.backup.sync.no_devices" = "아직 없음";
+
+/* Row label for the time of the last sync */
+"settings.backup.sync.last_synced" = "마지막 동기화";
+
+/* Value when this device has not synced yet */
+"settings.backup.sync.never" = "아직 안 함";
+
+/* Button that syncs immediately */
+"settings.backup.sync.sync_now" = "지금 동기화";
+
+/* Shown while a sync runs */
+"settings.backup.sync.syncing" = "동기화 중…";
+
+/* Button that turns device sync off */
+"settings.backup.sync.stop" = "동기화 중지";
+
+/* Shown when another device has new messages but a radio is connected */
+"settings.backup.sync.waiting" = "다른 기기의 새 메시지가 대기 중입니다. 무선 기기 연결이 해제되면 추가됩니다.";
+
+/* Full-screen message while another device's data loads at launch */
+"settings.backup.sync.preparing" = "다른 기기와 동기화 중…";
+
+/* Device sync error: the chosen folder cannot be opened */
+"settings.backup.sync.error.folder_unavailable" = "동기화 폴더를 열 수 없습니다. 다시 선택하세요.";
+
+/* Device sync error: another device uses a newer sync format */
+"settings.backup.sync.error.newer_version" = "다른 기기에서 더 새로운 버전의 MeshCore One을 사용 중입니다. 동기화하려면 이 기기의 앱을 업데이트하세요.";
+
+/* Device sync error: any other failure; %@ is the underlying error */
+"settings.backup.sync.error.failed" = "마지막 동기화가 완료되지 않았습니다: %@";
+
 /* Section header for file backup */
 "settings.backup.file_backup.header" = "파일 백업";
 

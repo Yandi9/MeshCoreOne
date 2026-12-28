@@ -256,52 +256,56 @@ public struct BackupUserDefaults: Codable, Sendable, Equatable {
   // MARK: - Write to UserDefaults (write-if-missing)
 
   /// Restores preferences to UserDefaults, only writing keys that are not already set.
-  /// - Parameter defaults: The UserDefaults instance to write to.
+  /// - Parameters:
+  ///   - defaults: The UserDefaults instance to write to.
+  ///   - overwriting: Replaces keys that are already set. Device sync uses this for newer values.
   /// - Returns: Keys that were newly set, in insertion order. Callers can undo a
   ///   partial restore by passing this list to `removeKeys(_:from:)`.
   @discardableResult
-  public func restore(to defaults: UserDefaults = .standard) -> [String] {
+  public func restore(to defaults: UserDefaults = .standard, overwriting: Bool = false) -> [String] {
     var setKeys: [String] = []
+    func canWrite(_ key: String) -> Bool {
+      overwriting || defaults.object(forKey: key) == nil
+    }
 
     for (keyPath, key) in Self.boolMappings {
-      if let value = self[keyPath: keyPath], defaults.object(forKey: key) == nil {
+      if let value = self[keyPath: keyPath], canWrite(key) {
         defaults.set(value, forKey: key)
         setKeys.append(key)
       }
     }
 
     for (keyPath, key) in Self.stringMappings {
-      if let value = self[keyPath: keyPath], defaults.object(forKey: key) == nil {
+      if let value = self[keyPath: keyPath], canWrite(key) {
         defaults.set(value, forKey: key)
         setKeys.append(key)
       }
     }
 
     for (keyPath, key) in Self.intMappings {
-      if let value = self[keyPath: keyPath], defaults.object(forKey: key) == nil {
+      if let value = self[keyPath: keyPath], canWrite(key) {
         defaults.set(value, forKey: key)
         setKeys.append(key)
       }
     }
 
-    if let emojis = frequentEmojis, defaults.object(forKey: Self.frequentEmojisKey) == nil, let data = try? JSONEncoder().encode(emojis) {
+    if let emojis = frequentEmojis, canWrite(Self.frequentEmojisKey), let data = try? JSONEncoder().encode(emojis) {
       defaults.set(data, forKey: Self.frequentEmojisKey)
       setKeys.append(Self.frequentEmojisKey)
     }
 
-    if let emojis = recentEmojis, defaults.object(forKey: Self.recentReactionEmojisKey) == nil {
+    if let emojis = recentEmojis, canWrite(Self.recentReactionEmojisKey) {
       defaults.set(emojis, forKey: Self.recentReactionEmojisKey)
       setKeys.append(Self.recentReactionEmojisKey)
     }
 
-    if let region = regionSelection,
-       defaults.object(forKey: Self.regionSelectionKey) == nil {
+    if let region = regionSelection, canWrite(Self.regionSelectionKey) {
       Self.persistRegionSelection(region, to: defaults)
       setKeys.append(Self.regionSelectionKey)
     }
 
     if let quickReplies = quickRepliesPreferences,
-       defaults.object(forKey: Self.quickRepliesPreferencesKey) == nil,
+       canWrite(Self.quickRepliesPreferencesKey),
        Self.persistQuickRepliesPreferences(quickReplies, to: defaults) {
       setKeys.append(Self.quickRepliesPreferencesKey)
     }

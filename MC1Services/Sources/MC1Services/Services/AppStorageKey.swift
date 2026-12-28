@@ -81,6 +81,10 @@ public enum AppStorageKey: String {
   /// Intentionally device-local: tracks whether this device completed a tip so Settings can
   /// soften its support subtitle without altering the backup wire format.
   case hasTipped
+  /// Intentionally device-local: permission to the sync folder is only valid on the device that granted it.
+  case deviceSyncFolderBookmark
+  /// Intentionally device-local: when this device last synced.
+  case deviceSyncLastDate
 
   // Notification toggles read by NotificationPreferences and
   // NotificationPreferencesStore; all share defaultNotificationEnabled.

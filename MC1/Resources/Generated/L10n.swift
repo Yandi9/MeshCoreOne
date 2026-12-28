@@ -6779,6 +6779,48 @@ public enum L10n {
             public static let title = L10n.tr("Settings", "settings.backup.import.success.title", fallback: "Import Complete")
           }
         }
+        public enum Sync {
+          /// Button that opens the folder picker to turn on device sync
+          public static let chooseFolder = L10n.tr("Settings", "settings.backup.sync.choose_folder", fallback: "Choose Sync Folder")
+          /// Row label for the chosen sync folder; tapping it picks another
+          public static let folder = L10n.tr("Settings", "settings.backup.sync.folder", fallback: "Folder")
+          /// Device sync footer before setup, explaining what syncs
+          public static let footerOff = L10n.tr("Settings", "settings.backup.sync.footer_off", fallback: "Keep messages, read status, contacts, and settings the same on your iPhone, iPad, and Mac. Choose the same iCloud Drive folder on each device.")
+          /// Device sync footer while on, explaining when it syncs and that deletions stay local
+          public static let footerOn = L10n.tr("Settings", "settings.backup.sync.footer_on", fallback: "Syncs while MeshCore One is open and when you leave it. Messages from your other devices are added only while no radio is connected here. Deleting something here doesn't delete it on your other devices.")
+          /// Device sync section header
+          public static let header = L10n.tr("Settings", "settings.backup.sync.header", fallback: "Sync Between Devices")
+          /// Row label for the time of the last sync
+          public static let lastSynced = L10n.tr("Settings", "settings.backup.sync.last_synced", fallback: "Last Synced")
+          /// Value when this device has not synced yet
+          public static let never = L10n.tr("Settings", "settings.backup.sync.never", fallback: "Not yet")
+          /// Value when no other device has synced yet
+          public static let noDevices = L10n.tr("Settings", "settings.backup.sync.no_devices", fallback: "None yet")
+          /// Row label for the other devices found in the sync folder
+          public static let otherDevices = L10n.tr("Settings", "settings.backup.sync.other_devices", fallback: "Other Devices")
+          /// Full-screen message while another device's data loads at launch
+          public static let preparing = L10n.tr("Settings", "settings.backup.sync.preparing", fallback: "Syncing with your other devices…")
+          /// Device sync footer note about what the folder contains
+          public static let privacy = L10n.tr("Settings", "settings.backup.sync.privacy", fallback: "The folder holds your messages, contacts, and channel encryption keys. Keep it private.")
+          /// Button that turns device sync off
+          public static let stop = L10n.tr("Settings", "settings.backup.sync.stop", fallback: "Stop Syncing")
+          /// Button that syncs immediately
+          public static let syncNow = L10n.tr("Settings", "settings.backup.sync.sync_now", fallback: "Sync Now")
+          /// Shown while a sync runs
+          public static let syncing = L10n.tr("Settings", "settings.backup.sync.syncing", fallback: "Syncing…")
+          /// Shown when another device has new messages but a radio is connected
+          public static let waiting = L10n.tr("Settings", "settings.backup.sync.waiting", fallback: "New messages from another device are waiting. They will be added when your radio is disconnected.")
+          public enum Error {
+            /// Device sync error: any other failure; %@ is the underlying error
+            public static func failed(_ p1: Any) -> String {
+              return L10n.tr("Settings", "settings.backup.sync.error.failed", String(describing: p1), fallback: "The last sync didn't finish: %@")
+            }
+            /// Device sync error: the chosen folder cannot be opened
+            public static let folderUnavailable = L10n.tr("Settings", "settings.backup.sync.error.folder_unavailable", fallback: "The sync folder can't be opened. Choose it again.")
+            /// Device sync error: another device uses a newer sync format
+            public static let newerVersion = L10n.tr("Settings", "settings.backup.sync.error.newer_version", fallback: "Another device uses a newer version of MeshCore One. Update the app on this device to sync with it.")
+          }
+        }
       }
     }
     public enum Telemetry {

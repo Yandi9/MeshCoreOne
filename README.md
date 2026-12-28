@@ -65,6 +65,7 @@ Download from the App Store or sideload using unsigned IPA files under [Releases
 - Location sharing controls
 - Config import/export
 - App data backup/restore
+- iPhone, iPad, and Mac sync through a folder in iCloud Drive
 
 
 ## Requirements

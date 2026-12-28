@@ -56,6 +56,7 @@ extension AppState {
     updateScenePhase(.background)
     meshSeqPlaybackController.stop()
     flushChatDrafts()
+    deviceSync.handleEnterBackground()
     chatPrewarmRefresher?.handleEnterBackground()
     logToolbarResumeProbe(source: "enterBackground")
     activeRecoveryFallbackTask?.cancel()
@@ -86,6 +87,7 @@ extension AppState {
     await Task.yield()
     await DebugLogBuffer.shared?.flush()
     try? await connectionManager.persistenceStore.flushDeferredWrites()
+    await deviceSync.syncBeforeConnecting()
 
     // Update badge count from database
     services?.notificationService.scheduleBadgeUpdate()

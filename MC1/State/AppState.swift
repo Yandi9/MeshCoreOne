@@ -163,6 +163,8 @@ final class AppState {
 
   /// The connection manager for device lifecycle
   let connectionManager: ConnectionManager
+  /// Keeps this device in step with the user's other devices through a shared folder.
+  let deviceSync: DeviceSyncController
   let storeState: StoreState
   let themeService: ThemeService
   let quickRepliesStore: QuickRepliesStore
@@ -298,6 +300,7 @@ final class AppState {
     } else {
       pendingConversationsRefresh = true
     }
+    deviceSync.noteChange(isInForeground: isInForeground)
     guard conversationUnreadOperations.shouldPublish(liveActivityManager) else {
       return Task {}
     }
@@ -322,6 +325,7 @@ final class AppState {
     } else {
       pendingContactsRefresh = true
     }
+    deviceSync.noteChange(isInForeground: isInForeground)
   }
 
   func flushDeferredViewRefreshes() {
@@ -352,6 +356,21 @@ final class AppState {
     bumpServicesVersion()
     return Task { [weak self] in
       await self?.publishShortcutRecipientsIfChanged(expectedServices: nil)
+    }
+  }
+
+  /// Reloads settings and read state that another device changed. Unlike `notifyDataRestored`, it
+  /// keeps open conversations and the radio session, so it is safe while connected.
+  func notifySyncedValuesChanged() {
+    loadPersistedRegionSelection()
+    themeService.refreshFromUserDefaults()
+    quickRepliesStore.refreshFromUserDefaults()
+    noteContactsChanged()
+    refreshConversations()
+    guard let services, let radioID = currentRadioID else { return }
+    services.notificationService.scheduleBadgeUpdate()
+    Task {
+      await services.syncCoordinator.refreshBlockedContactsCache(radioID: radioID, dataStore: services.dataStore)
     }
   }
 
@@ -578,6 +597,7 @@ final class AppState {
 
     connectionManager = injectedConnectionManager
       ?? ConnectionManager(modelContainer: modelContainer, defaults: defaults)
+    deviceSync = DeviceSyncController(connectionManager: connectionManager, defaults: defaults)
     connectionUI = injectedConnectionUI ?? ConnectionUIState()
     connectionUI.hasSystemPairingRegistry = connectionManager.hasSystemPairingRegistry
     batteryMonitor = BatteryMonitor(defaults: defaults)
@@ -617,6 +637,16 @@ final class AppState {
     }
     batteryMonitor.shouldRunRefreshLoopProvider = { [weak self] in
       self?.isInForeground ?? false
+    }
+
+    deviceSync.onRecordsImported = { [weak self] in
+      self?.notifyDataRestored()
+    }
+    deviceSync.onValuesChanged = { [weak self] in
+      self?.notifySyncedValuesChanged()
+    }
+    deviceSync.onChannelSlotsAffected = { [weak self] slotsByRadio in
+      self?.resetChannelDrafts(slotsByRadio: slotsByRadio)
     }
 
     // Wire app state provider for incremental sync support
@@ -780,6 +810,10 @@ final class AppState {
     await liveActivityManager.recoverExistingActivity()
     liveActivityManager.startObservingEnablement()
     liveActivityManager.startObservingDeviceLockState()
+    // A background launch goes straight to the radio, which may be waiting to restore its link.
+    if isInForeground {
+      await deviceSync.syncBeforeConnecting()
+    }
     await connectionManager.activate()
     // Check if disconnected pill should show (for fresh launch after termination)
     connectionUI.updateDisconnectedPillState(

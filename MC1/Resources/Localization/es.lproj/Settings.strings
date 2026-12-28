@@ -2212,6 +2212,60 @@
 /* Navigation title for backup & restore screen */
 "settings.backup.title" = "Copia de seguridad";
 
+/* Device sync section header */
+"settings.backup.sync.header" = "Sincronizar entre dispositivos";
+
+/* Device sync footer before setup, explaining what syncs */
+"settings.backup.sync.footer_off" = "Mantén los mismos mensajes, estado de lectura, contactos y ajustes en tu iPhone, iPad y Mac. Elige la misma carpeta de iCloud Drive en cada dispositivo.";
+
+/* Device sync footer while on, explaining when it syncs and that deletions stay local */
+"settings.backup.sync.footer_on" = "Se sincroniza mientras MeshCore One está abierta y al salir. Los mensajes de tus otros dispositivos se añaden solo cuando aquí no hay ninguna radio conectada. Eliminar algo aquí no lo elimina en tus otros dispositivos.";
+
+/* Device sync footer note about what the folder contains */
+"settings.backup.sync.privacy" = "La carpeta contiene tus mensajes, contactos y claves de cifrado de canales. Mantenla privada.";
+
+/* Button that opens the folder picker to turn on device sync */
+"settings.backup.sync.choose_folder" = "Elegir carpeta de sincronización";
+
+/* Row label for the chosen sync folder; tapping it picks another */
+"settings.backup.sync.folder" = "Carpeta";
+
+/* Row label for the other devices found in the sync folder */
+"settings.backup.sync.other_devices" = "Otros dispositivos";
+
+/* Value when no other device has synced yet */
+"settings.backup.sync.no_devices" = "Ninguno todavía";
+
+/* Row label for the time of the last sync */
+"settings.backup.sync.last_synced" = "Última sincronización";
+
+/* Value when this device has not synced yet */
+"settings.backup.sync.never" = "Todavía no";
+
+/* Button that syncs immediately */
+"settings.backup.sync.sync_now" = "Sincronizar ahora";
+
+/* Shown while a sync runs */
+"settings.backup.sync.syncing" = "Sincronizando…";
+
+/* Button that turns device sync off */
+"settings.backup.sync.stop" = "Dejar de sincronizar";
+
+/* Shown when another device has new messages but a radio is connected */
+"settings.backup.sync.waiting" = "Hay mensajes nuevos de otro dispositivo en espera. Se añadirán cuando tu radio se desconecte.";
+
+/* Full-screen message while another device's data loads at launch */
+"settings.backup.sync.preparing" = "Sincronizando con tus otros dispositivos…";
+
+/* Device sync error: the chosen folder cannot be opened */
+"settings.backup.sync.error.folder_unavailable" = "No se puede abrir la carpeta de sincronización. Elígela de nuevo.";
+
+/* Device sync error: another device uses a newer sync format */
+"settings.backup.sync.error.newer_version" = "Otro dispositivo usa una versión más reciente de MeshCore One. Actualiza la app en este dispositivo para sincronizar con él.";
+
+/* Device sync error: any other failure; %@ is the underlying error */
+"settings.backup.sync.error.failed" = "La última sincronización no terminó: %@";
+
 /* Section header for file backup */
 "settings.backup.file_backup.header" = "Copia de archivo";
 

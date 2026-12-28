@@ -19,6 +19,8 @@ struct BackupRestoreView: View {
 
   var body: some View {
     List {
+      DeviceSyncSection()
+
       Section {
         exportRow
         importRow

@@ -1,0 +1,288 @@
+import Foundation
+@testable import MC1Services
+import Testing
+
+/// Two installs syncing through one folder, on real in-memory stores.
+@Suite("DeviceSync")
+struct DeviceSyncTests {
+  private static let radioKey = Data(repeating: 0xAB, count: 32)
+  private static let contactKey = Data(repeating: 0xB0, count: 32)
+  private static let channelSecret = Data(repeating: 0x01, count: 16)
+  private static let otherSecret = Data(repeating: 0x02, count: 16)
+
+  @Test
+  func `a second device gets messages, conversation settings, and preferences`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    phone.defaults.set("satellite", forKey: AppStorageKey.mapStyleSelection.rawValue)
+    tablet.defaults.set("topo", forKey: AppStorageKey.mapStyleSelection.rawValue)
+
+    try await phone.sync()
+    let outcome = try await tablet.sync()
+
+    #expect(outcome.didImportRecords)
+    #expect(outcome.peers.map(\.name) == ["iPhone"])
+    let messages = try await tablet.store.fetchAllMessagesForBackup()
+    #expect(messages.count == 2)
+    #expect(messages.allSatisfy { $0.radioID == tablet.radioID })
+    let contact = try #require(try await tablet.store.fetchAllContacts().first)
+    #expect(contact.nickname == "Bobby")
+    #expect(contact.isMuted)
+    #expect(tablet.defaults.string(forKey: AppStorageKey.mapStyleSelection.rawValue) == "satellite")
+  }
+
+  @Test
+  func `reading and unmuting on one device reaches the other and does not bounce back`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    try await phone.sync()
+    try await tablet.sync()
+
+    let row = DeviceSyncRow.contact(radio: DeviceSyncKey.radio(Self.radioKey), publicKey: Self.contactKey)
+    try await tablet.change(row, [.unreadCount: "0", .isMuted: DeviceSyncValue.encode(false)])
+    try await tablet.sync()
+    try await phone.sync()
+    try await tablet.sync()
+
+    for install in [phone, tablet] {
+      let contact = try #require(try await install.store.fetchAllContacts().first)
+      #expect(contact.unreadCount == 0)
+      #expect(!contact.isMuted)
+    }
+  }
+
+  @Test
+  func `nothing is saved again when nothing changed`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    for _ in 0..<3 {
+      try await phone.sync()
+      try await tablet.sync()
+    }
+    let writes = await folder.writeCount
+    try await phone.sync()
+    try await tablet.sync()
+    #expect(await folder.writeCount == writes)
+  }
+
+  @Test
+  func `a message deleted here stays deleted here and stays on the other device`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    try await phone.sync()
+    try await tablet.sync()
+
+    let deleted = try #require(try await phone.store.fetchAllMessagesForBackup().first).id
+    try await phone.store.deleteMessage(id: deleted)
+    tablet.defaults.set("topo", forKey: AppStorageKey.mapStyleSelection.rawValue)
+    try await tablet.sync()
+    try await phone.sync()
+
+    #expect(try await !phone.store.fetchAllMessagesForBackup().contains { $0.id == deleted })
+    #expect(try await tablet.store.fetchAllMessagesForBackup().contains { $0.id == deleted })
+  }
+
+  @Test
+  func `messages wait while a radio is connected but read state does not`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    try await phone.sync()
+
+    let waiting = try await tablet.sync(mode: .valuesOnly)
+    #expect(waiting.hasWaitingMessages)
+    #expect(!waiting.didImportRecords)
+    #expect(try await tablet.store.fetchAllMessagesForBackup().isEmpty)
+
+    let imported = try await tablet.sync()
+    #expect(!imported.hasWaitingMessages)
+    #expect(try await tablet.store.fetchAllMessagesForBackup().count == 2)
+
+    let row = DeviceSyncRow.contact(radio: DeviceSyncKey.radio(Self.radioKey), publicKey: Self.contactKey)
+    try await phone.change(row, [.unreadCount: "0"])
+    try await phone.sync()
+    let live = try await tablet.sync(mode: .valuesOnly)
+    #expect(live.didChangeValues)
+    #expect(try await tablet.store.fetchAllContacts().first?.unreadCount == 0)
+  }
+
+  @Test
+  func `a message that arrives during a sync keeps its unread count`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    try await phone.sync()
+    try await tablet.sync()
+
+    let row = DeviceSyncRow.contact(radio: DeviceSyncKey.radio(Self.radioKey), publicKey: Self.contactKey)
+    try await phone.change(row, [.unreadCount: "0"])
+    try await phone.sync()
+    _ = try await tablet.engine.sync {
+      try? await tablet.change(row, [.unreadCount: "3"])
+      return .valuesOnly
+    }
+
+    #expect(try await tablet.store.fetchAllContacts().first?.unreadCount == 3)
+  }
+
+  @Test
+  func `a conversation the radio adds at its defaults takes the settings made elsewhere`() {
+    let row = DeviceSyncRow.channel(radio: "radio", secret: Self.channelSecret, index: 1)
+    let key = row.registerKey(.notificationLevel)
+    let muted = String(NotificationLevel.muted.rawValue)
+    var state = DeviceSyncState()
+    state.observe(values: [:], records: ["device|radio"], isJoining: false, at: .now)
+    state.merge([key: DeviceSyncRegister(value: muted, changedAt: .now - 60, deviceID: UUID())])
+
+    state.observe(
+      values: [key: DeviceSyncField.notificationLevel.defaultValue], records: ["device|radio", row.key],
+      isJoining: false, at: .now
+    )
+
+    #expect(state.registers[key]?.value == muted)
+  }
+
+  @Test
+  func `a channel waits while its slot holds a different channel here`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    try await tablet.store.saveChannel(.testChannel(radioID: tablet.radioID, index: 1, secret: Self.otherSecret))
+    try await phone.sync()
+
+    let outcome = try await tablet.sync()
+
+    #expect(outcome.hasWaitingMessages)
+    #expect(try await tablet.store.fetchAllChannels().map(\.secret) == [Self.otherSecret])
+    #expect(try await tablet.store.fetchAllMessagesForBackup().allSatisfy { $0.channelIndex == nil })
+  }
+
+  @Test
+  func `a newer file format is reported and does not stop this device from saving`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    try await phone.seed()
+    let newer = try PropertyListEncoder().encode(["formatVersion": DeviceSyncFile.currentVersion + 1])
+    await folder.write(newer, to: DeviceSyncFile.name(for: UUID()))
+
+    let outcome = try await phone.sync()
+
+    #expect(outcome.problem as? DeviceSyncError == .newerVersion)
+    #expect(outcome.didSave)
+  }
+
+  @Test
+  func `a local change wins over one already seen even when this clock is behind`() {
+    let phone = UUID()
+    var state = DeviceSyncState()
+    let phoneTime = Date(timeIntervalSince1970: 2_000_000)
+    state.observe(values: ["key": "a"], records: ["record"], isJoining: true, at: phoneTime)
+    state.merge(["key": DeviceSyncRegister(value: "b", changedAt: phoneTime, deviceID: phone)])
+
+    state.observe(values: ["key": "c"], records: ["record"], isJoining: false, at: phoneTime - 7200)
+
+    #expect(state.registers["key"]?.value == "c")
+    #expect(state.registers["key"].map { $0.changedAt > phoneTime } == true)
+  }
+
+  @Test
+  func `an emptied store does not count as deleting everything`() {
+    var state = DeviceSyncState()
+    state.observe(values: [:], records: ["message|radio|1"], isJoining: false, at: .now)
+    state.observe(values: [:], records: [], isJoining: false, at: .now)
+    #expect(state.deletedRecords.isEmpty)
+  }
+
+  @Test
+  func `files still in iCloud are listed under their real name`() {
+    #expect(DeviceSyncFolder.downloadedName(".MC1-1.mc1sync.icloud") == "MC1-1.mc1sync")
+    #expect(DeviceSyncFolder.downloadedName("MC1-1.mc1sync") == "MC1-1.mc1sync")
+  }
+
+  // MARK: - Fixtures
+
+  /// One device: its own store, preferences, and radio id for the same physical radio.
+  private struct Install {
+    let store: PersistenceStore
+    let radioID = UUID()
+    let suiteName = "device-sync-\(UUID().uuidString)"
+    let engine: DeviceSyncEngine
+
+    var defaults: UserDefaults {
+      UserDefaults(suiteName: suiteName) ?? .standard
+    }
+
+    init(name: String, folder: MemorySyncFolder) async throws {
+      store = try PersistenceStore(modelContainer: PersistenceStore.createContainer(inMemory: true))
+      try await store.saveDevice(.testDevice(id: radioID, radioID: radioID, publicKey: DeviceSyncTests.radioKey))
+      engine = DeviceSyncEngine(
+        store: store, storage: folder,
+        stateURL: FileManager.default.temporaryDirectory.appendingPathComponent("\(suiteName)/state.plist"),
+        deviceName: name,
+        defaults: { [suiteName] in UserDefaults(suiteName: suiteName) ?? .standard },
+        now: { .now }
+      )
+    }
+
+    func seed() async throws {
+      let contact = ContactDTO.testContact(
+        radioID: radioID, publicKey: DeviceSyncTests.contactKey, nickname: "Bobby", isMuted: true, unreadCount: 2
+      )
+      try await store.saveContact(contact)
+      try await store.saveChannel(
+        .testChannel(radioID: radioID, index: 1, secret: DeviceSyncTests.channelSecret)
+      )
+      try await store.saveMessage(
+        .testDirectMessage(radioID: radioID, contactID: contact.id, text: "direct", status: .sent)
+      )
+      try await store.saveMessage(
+        .testChannelMessage(radioID: radioID, channelIndex: 1, text: "channel", status: .sent)
+      )
+    }
+
+    /// Changes a conversation the way the user would, outside of sync.
+    func change(_ row: DeviceSyncRow, _ fields: [DeviceSyncField: String]) async throws {
+      let current = try await store.deviceSyncEnvelope().deviceSyncValues()
+      try await store.applyDeviceSync([row: fields], seen: current, deliveredMessageIDs: [])
+    }
+
+    @discardableResult
+    func sync(mode: DeviceSyncEngine.ImportMode = .everything) async throws -> DeviceSyncEngine.Outcome {
+      try await engine.sync { mode }
+    }
+  }
+}
+
+private actor MemorySyncFolder: DeviceSyncStorage {
+  private var files: [String: Data] = [:]
+  private(set) var writeCount = 0
+
+  func fileNames() -> [String] {
+    files.keys.sorted()
+  }
+
+  func read(_ name: String) throws -> Data {
+    guard let data = files[name] else { throw CocoaError(.fileReadNoSuchFile) }
+    return data
+  }
+
+  func write(_ data: Data, to name: String) {
+    files[name] = data
+    writeCount += 1
+  }
+
+  func remove(_ name: String) {
+    files[name] = nil
+  }
+}

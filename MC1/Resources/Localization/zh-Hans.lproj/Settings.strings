@@ -2212,6 +2212,60 @@
 /* Navigation title for backup & restore screen */
 "settings.backup.title" = "备份与恢复";
 
+/* Device sync section header */
+"settings.backup.sync.header" = "设备间同步";
+
+/* Device sync footer before setup, explaining what syncs */
+"settings.backup.sync.footer_off" = "让 iPhone、iPad 和 Mac 上的消息、已读状态、联系人和设置保持一致。请在每台设备上选择同一个 iCloud 云盘文件夹。";
+
+/* Device sync footer while on, explaining when it syncs and that deletions stay local */
+"settings.backup.sync.footer_on" = "MeshCore One 打开期间以及您离开时会进行同步。仅当此设备未连接无线电时，才会添加其他设备的消息。在此处删除内容不会将其从其他设备上删除。";
+
+/* Device sync footer note about what the folder contains */
+"settings.backup.sync.privacy" = "该文件夹包含您的消息、联系人和频道加密密钥。请妥善保管。";
+
+/* Button that opens the folder picker to turn on device sync */
+"settings.backup.sync.choose_folder" = "选择同步文件夹";
+
+/* Row label for the chosen sync folder; tapping it picks another */
+"settings.backup.sync.folder" = "文件夹";
+
+/* Row label for the other devices found in the sync folder */
+"settings.backup.sync.other_devices" = "其他设备";
+
+/* Value when no other device has synced yet */
+"settings.backup.sync.no_devices" = "暂无";
+
+/* Row label for the time of the last sync */
+"settings.backup.sync.last_synced" = "上次同步";
+
+/* Value when this device has not synced yet */
+"settings.backup.sync.never" = "尚未同步";
+
+/* Button that syncs immediately */
+"settings.backup.sync.sync_now" = "立即同步";
+
+/* Shown while a sync runs */
+"settings.backup.sync.syncing" = "正在同步…";
+
+/* Button that turns device sync off */
+"settings.backup.sync.stop" = "停止同步";
+
+/* Shown when another device has new messages but a radio is connected */
+"settings.backup.sync.waiting" = "其他设备有新消息等待添加。无线电断开连接后将会添加。";
+
+/* Full-screen message while another device's data loads at launch */
+"settings.backup.sync.preparing" = "正在与其他设备同步…";
+
+/* Device sync error: the chosen folder cannot be opened */
+"settings.backup.sync.error.folder_unavailable" = "无法打开同步文件夹。请重新选择。";
+
+/* Device sync error: another device uses a newer sync format */
+"settings.backup.sync.error.newer_version" = "另一台设备使用了更新版本的 MeshCore One。请更新此设备上的 App 以便与其同步。";
+
+/* Device sync error: any other failure; %@ is the underlying error */
+"settings.backup.sync.error.failed" = "上次同步未完成：%@";
+
 /* Section header for file backup */
 "settings.backup.file_backup.header" = "文件备份";
 

@@ -40,6 +40,11 @@ private struct InteractiveContentView: View {
 
     productionShell
       .animation(.default, value: appState.onboarding.hasCompletedOnboarding)
+      .overlay {
+        if appState.deviceSync.isPreparing {
+          DeviceSyncPreparingView()
+        }
+      }
       .alert(
         connectionUI.connectionFailedTitle ?? L10n.Localizable.Alert.ConnectionFailed.title,
         isPresented: $connectionUI.showingConnectionFailedAlert
