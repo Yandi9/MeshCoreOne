@@ -59,6 +59,8 @@ The watch app shows what the iPhone app publishes, so run both in a paired simul
 
 The watch app needs no radio of its own: the iPhone stays the only Bluetooth central. `WatchSyncService` publishes a `WatchSnapshot` as the WatchConnectivity application context, which the watch keeps for when the iPhone is out of reach, and answers the watch's `WatchRequest` messages, which wake the iPhone app in the background.
 
+A message written on the watch goes through the same send queue as the Send Message shortcut (`SendMessageIntent.performSend`). The iPhone stores it under the id the watch gave it, so the watch can repeat a request whose answer was lost without the message going out twice.
+
 ### Using xcsift
 
 xcsift transforms verbose Xcode output into concise, structured JSON:

@@ -11,10 +11,14 @@ struct WatchConversationTests {
   func `requests and conversations survive the trip`() throws {
     let message = WatchMessage(id: UUID(), text: "Net check 👍", date: Date(timeIntervalSince1970: 1_700_000_000), sender: "Ridge")
     let states: [WatchConversationState] = [
-      .open(WatchConversation(id: channel, name: "Ops", messages: [message])),
+      .open(WatchConversation(id: channel, name: "Ops", messages: [message], canReply: true, quickMessages: ["test"])),
       .gone(channel)
     ]
-    let requests: [WatchRequest] = [.conversation(channel), .markRead(channel, through: message.id)]
+    let requests: [WatchRequest] = [
+      .conversation(channel),
+      .markRead(channel, through: message.id),
+      .send(WatchOutgoingMessage(conversation: channel, text: "On my way"))
+    ]
 
     for state in states {
       let payload = try state.payload()
@@ -22,6 +26,9 @@ struct WatchConversationTests {
       #expect(try WatchConversationState(payload: payload) == state)
       #expect(try WatchSnapshot(payload: payload) == nil)
       #expect(state.id == channel)
+    }
+    for result in [WatchSendResult.accepted, .failed(.messageTooLong)] {
+      #expect(try WatchSendResult(payload: result.payload()) == result)
     }
     for request in requests {
       let payload = try request.payload()

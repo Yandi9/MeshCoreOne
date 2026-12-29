@@ -7,6 +7,11 @@ struct ContentView: View {
 
   @Environment(\.scenePhase) private var scenePhase
 
+  private enum Destination: Hashable {
+    case conversation(WatchConversationID)
+    case unsentMessages
+  }
+
   private var snapshot: WatchSnapshot? {
     phone.snapshot
   }
@@ -30,6 +35,15 @@ struct ContentView: View {
           }
         }
 
+        if phone.outbox.unconfirmed.contains(where: { $0.failure != nil }) {
+          Section {
+            NavigationLink(value: Destination.unsentMessages) {
+              Label(L10n.Watch.NotSent.title, systemImage: "exclamationmark.bubble.fill")
+                .foregroundStyle(.red)
+            }
+          }
+        }
+
         if let snapshot {
           Section(L10n.Watch.Home.conversations) {
             if snapshot.conversations.isEmpty {
@@ -37,7 +51,7 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
             } else {
               ForEach(snapshot.conversations) { conversation in
-                NavigationLink(value: conversation.conversationID) {
+                NavigationLink(value: Destination.conversation(conversation.conversationID)) {
                   ConversationRow(conversation: conversation)
                 }
               }
@@ -52,8 +66,11 @@ struct ContentView: View {
         }
       }
       .navigationTitle(L10n.Watch.Home.title)
-      .navigationDestination(for: WatchConversationID.self) { id in
-        ConversationView(id: id, phone: phone)
+      .navigationDestination(for: Destination.self) { destination in
+        switch destination {
+        case let .conversation(id): ConversationView(id: id, phone: phone)
+        case .unsentMessages: UnsentMessagesView(phone: phone)
+        }
       }
     }
     .onChange(of: scenePhase, initial: true) { _, newPhase in

@@ -310,6 +310,9 @@ public extension PersistenceStore {
 
   /// Fetch a message by ID
   func fetchMessage(id: UUID) throws -> MessageDTO? {
+    #if DEBUG
+      try fetchMessageFaultInjection?()
+    #endif
     let targetID = id
     let predicate = #Predicate<Message> { message in
       message.id == targetID
@@ -1202,6 +1205,10 @@ public extension PersistenceStore {
   #if DEBUG
     func setUpdateMessageStatusFaultInjection(_ hook: (@Sendable (UUID, MessageStatus) throws -> Void)?) {
       updateMessageStatusFaultInjection = hook
+    }
+
+    func setFetchMessageFaultInjection(_ hook: (@Sendable () throws -> Void)?) {
+      fetchMessageFaultInjection = hook
     }
   #endif
 

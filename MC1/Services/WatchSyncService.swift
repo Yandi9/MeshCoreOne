@@ -32,6 +32,8 @@ final class WatchSyncService: NSObject {
   /// The conversation the watch asked for last. Changes to it are pushed while the watch app is open.
   private var openConversation: WatchConversationID?
   private var lastPushed: WatchConversationState?
+  /// Messages from the watch being stored, by id. A repeated request joins the first one.
+  private var sends: [UUID: Task<WatchSendResult, Never>] = [:]
 
   /// Uses the real watch link unless a test passes its own.
   init(
@@ -104,11 +106,21 @@ final class WatchSyncService: NSObject {
       case let .markRead(id, messageID):
         await source.markReadFromWatch(id, through: messageID)
         return [:]
+      case let .send(message):
+        return try await send(message, through: source).payload()
       }
     } catch {
       logger.error("Failed to answer the watch: \(error.localizedDescription)")
       return [:]
     }
+  }
+
+  private func send(_ message: WatchOutgoingMessage, through source: any WatchDataSource) async -> WatchSendResult {
+    if let send = sends[message.id] { return await send.value }
+    let send = Task { await source.sendFromWatch(message) }
+    sends[message.id] = send
+    defer { sends[message.id] = nil }
+    return await send.value
   }
 
   private func publishUntilCaughtUp() async {

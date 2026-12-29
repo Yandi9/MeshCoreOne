@@ -71,6 +71,49 @@
 /* Location: ConversationView.swift - Status of an own message that could not be sent or was not confirmed */
 "watch.message.failed" = "Niepowodzenie";
 
+// MARK: - Reply
+
+/* Location: ConversationView.swift - Button that opens dictation, Scribble, or the keyboard */
+"watch.reply.write" = "Odpowiedz";
+
+/* Location: ConversationView.swift - Placeholder where the message is written */
+"watch.reply.prompt" = "Wiadomość";
+
+/* Location: ConversationView.swift - Button that lists the user's quick messages from the iPhone */
+"watch.reply.quickMessages" = "Szybkie wiadomości";
+
+/* Location: UnsentMessage.swift - Button to send a message that was not sent */
+"watch.reply.tryAgain" = "Spróbuj ponownie";
+
+/* Location: UnsentMessage.swift - Button to give up on a message that was not sent */
+"watch.reply.delete" = "Usuń";
+
+/* Location: ConversationView.swift - Shown in rooms instead of the reply button */
+"watch.reply.roomsReadOnly" = "Na Apple Watch pokoje można tylko czytać.";
+
+// MARK: - Not Sent
+
+/* Location: ContentView.swift, UnsentMessage.swift - Home screen row and title of the list of messages that were not sent */
+"watch.notSent.title" = "Niewysłane";
+
+/* Location: UnsentMessage.swift - Shown when that list is empty */
+"watch.notSent.empty" = "Brak niewysłanych wiadomości";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: the iPhone is out of reach */
+"watch.notSent.phoneUnreachable" = "Nie wysłano. iPhone niedostępny.";
+
+/* Location: UnsentMessage.swift - The iPhone did not confirm a message in time */
+"watch.notSent.noAnswer" = "iPhone nie odpowiedział, więc nie wiadomo, czy wysłano. Ponowna próba nigdy nie wyśle tego dwa razy.";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: the iPhone has no radio connected */
+"watch.notSent.radioNotConnected" = "Nie podłączono żadnej radiostacji. Podłącz radiostację w MeshCore One i spróbuj ponownie.";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: it is too long */
+"watch.notSent.messageTooLong" = "Wiadomość jest za długa, aby ją wysłać.";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: the iPhone could not store it */
+"watch.notSent.notQueued" = "Nie udało się dodać wiadomości do kolejki wysyłania. Spróbuj ponownie.";
+
 // MARK: - Accessibility
 
 /* Location: ContentView.swift - VoiceOver label for a direct message conversation */

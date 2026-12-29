@@ -30,10 +30,11 @@ struct PhoneLinkTests {
   }
 
   private let phone = FakePhone()
+  private let outboxFile = OutboxFile(url: URL.temporaryDirectory.appending(path: "Outbox-\(UUID().uuidString).json"))
   private let link: PhoneLink
 
   init() {
-    link = PhoneLink(session: phone)
+    link = PhoneLink(session: phone, outboxFile: outboxFile)
   }
 
   private func snapshot(_ name: String, age: TimeInterval = 0) -> WatchSnapshot {
@@ -184,5 +185,88 @@ struct PhoneLinkTests {
     let isGone = try await load { try $0.reply(gone.payload()) }
     #expect(isGone)
     #expect(link.conversations[chat] == .gone(chat))
+  }
+
+  // MARK: - Sending
+
+  private var openChat: WatchConversation {
+    WatchConversation(id: chat, name: "Alice", messages: [], canReply: true)
+  }
+
+  private func messageSent(in request: FakePhone.Request) throws -> WatchOutgoingMessage {
+    guard case let .send(message) = request.content else { throw FakePhone.LostError() }
+    return message
+  }
+
+  @Test
+  func `a sent message stays until the conversation shows it`() async throws {
+    link.send("  On my way ", to: openChat)
+    try await waitForRequests(1)
+    let message = try messageSent(in: phone.requests[0])
+    #expect(message.text == "On my way")
+    #expect(message.conversation == chat)
+
+    try phone.requests[0].reply(WatchSendResult.accepted.payload())
+    try await waitForRequests(2)
+    #expect(phone.requests[1].content == .conversation(chat))
+    #expect(link.outbox.entries.map(\.failure) == [nil])
+
+    let shown = WatchMessage(id: message.id, text: message.text, date: .now, status: .queued)
+    try phone.requests[1].reply(WatchConversationState.open(WatchConversation(id: chat, name: "Alice", messages: [shown])).payload())
+    try await waitUntil { link.outbox.entries.isEmpty }
+  }
+
+  /// An empty reply can follow a try that did arrive, so it must not claim that nothing was sent.
+  @Test
+  func `without a clear answer a message counts as unconfirmed, and trying again keeps its id`() async throws {
+    link.send("On my way", to: openChat)
+    try await waitForRequests(1)
+    phone.requests[0].reply([:])
+    try await waitUntil { link.outbox.entries.first?.failure == .noAnswer }
+    let entry = try #require(link.outbox.entries.first)
+    // The conversation is loaded after every send.
+    try await waitForRequests(2)
+
+    link.sendAgain(entry)
+    try await waitForRequests(3)
+
+    #expect(try messageSent(in: phone.requests[2]) == messageSent(in: phone.requests[0]))
+    #expect(link.outbox.entries.map(\.failure) == [nil])
+  }
+
+  @Test
+  func `out of reach, nothing leaves and the message waits to be tried again`() async throws {
+    phone.canReachPhone = false
+    link.send("On my way", to: openChat)
+
+    try await waitUntil { link.outbox.entries.first?.failure == .phoneUnreachable }
+    #expect(phone.requests.isEmpty)
+    let entry = try #require(link.outbox.unconfirmed.first)
+    #expect(entry.conversationName == "Alice")
+
+    link.discard(entry)
+    #expect(link.outbox.entries.isEmpty)
+  }
+
+  @Test
+  func `a double tap sends once`() async throws {
+    link.send("test", to: openChat)
+    link.send("test", to: openChat)
+    link.send("another", to: openChat)
+    try await waitForRequests(2)
+    try await Task.sleep(for: .milliseconds(50))
+
+    #expect(try phone.requests.map { try messageSent(in: $0).text } == ["test", "another"])
+  }
+
+  @Test
+  func `a message without an answer survives a relaunch as unconfirmed`() async throws {
+    link.send("On my way", to: openChat)
+    try await waitForRequests(1)
+
+    let relaunched = PhoneLink(session: phone, outboxFile: outboxFile)
+
+    #expect(relaunched.outbox.unconfirmed.map(\.failure) == [.noAnswer])
+    #expect(relaunched.outbox.unconfirmed.map(\.message) == link.outbox.entries.map(\.message))
   }
 }

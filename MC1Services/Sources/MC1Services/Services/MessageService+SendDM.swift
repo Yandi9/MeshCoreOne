@@ -216,11 +216,11 @@ public extension MessageService {
     text: String,
     to contact: ContactDTO,
     textType: TextType = .plain,
-    replyToID: UUID? = nil
+    replyToID: UUID? = nil,
+    messageID: UUID = UUID()
   ) async throws -> MessageDTO {
     let preparedText = try prepareDirectMessage(text: text, to: contact)
 
-    let messageID = UUID()
     let timestamp = UInt32(Date().timeIntervalSince1970)
 
     let messageDTO = createOutgoingMessage(

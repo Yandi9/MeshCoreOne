@@ -35,6 +35,15 @@ struct WatchSyncServiceTests {
     private(set) var reads = 0
     var messages: [WatchMessage]? = []
     private(set) var marks: [UUID] = []
+    var sendResult = WatchSendResult.accepted
+    private(set) var sent: [UUID] = []
+
+    func sendFromWatch(_ message: WatchOutgoingMessage) async -> WatchSendResult {
+      sent.append(message.id)
+      // Leaves room for a second request, as storing the message does.
+      try? await Task.sleep(for: .milliseconds(20))
+      return sendResult
+    }
 
     func watchConversation(_ id: WatchConversationID) async throws -> WatchConversation? {
       guard isReadable else { throw CocoaError(.fileReadUnknown) }
@@ -260,5 +269,36 @@ struct WatchSyncServiceTests {
     #expect(await service.answer(.markRead(chat, through: seen)).isEmpty)
 
     #expect(source.marks == [seen])
+  }
+
+  private func result(of message: WatchOutgoingMessage) async throws -> WatchSendResult? {
+    try await WatchSendResult(payload: service.answer(.send(message)))
+  }
+
+  /// The watch tries again when an answer was lost, possibly while the first try is still being stored.
+  @Test
+  func `a send repeated while the first is being stored joins it`() async throws {
+    service.adopt(source: source)
+    let message = WatchOutgoingMessage(conversation: chat, text: "On my way")
+
+    async let first = result(of: message)
+    async let second = result(of: message)
+    let answers = try await [first, second]
+
+    #expect(answers == [.accepted, .accepted])
+    #expect(source.sent == [message.id])
+  }
+
+  @Test
+  func `a send that failed can be tried again`() async throws {
+    service.adopt(source: source)
+    source.sendResult = .failed(.radioNotConnected)
+    let message = WatchOutgoingMessage(conversation: chat, text: "On my way")
+
+    #expect(try await result(of: message) == .failed(.radioNotConnected))
+    source.sendResult = .accepted
+    #expect(try await result(of: message) == .accepted)
+
+    #expect(source.sent == [message.id, message.id])
   }
 }

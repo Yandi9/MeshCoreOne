@@ -115,10 +115,11 @@ struct AppStateWatchConversationTests {
     }
 
     let channelMessages = try await appState.watchConversation(Conversation.channel(channel).watchID)?.messages
-    let roomMessages = try await appState.watchConversation(Conversation.room(room).watchID)?.messages
+    let basecamp = try await appState.watchConversation(Conversation.room(room).watchID)
 
     #expect(channelMessages?.map(\.text) == ["Here"])
-    #expect(roomMessages?.map(\.text) == (26...45).map(String.init))
+    #expect(basecamp?.messages.map(\.text) == (26...45).map(String.init))
+    #expect(basecamp?.canReply == false)
   }
 
   @Test
@@ -184,5 +185,145 @@ struct AppStateWatchConversationTests {
 
     await appState.markReadFromWatch(id, through: missed)
     #expect(try await store.fetchContact(id: contact.id)?.unreadCount == 0)
+  }
+
+  // MARK: - Sending
+
+  @Test
+  func `a message goes through the send queue under its own id, and only once`() async throws {
+    defer { tearDown() }
+    let contact = try await saveContact()
+    let message = WatchOutgoingMessage(conversation: WatchConversationID(kind: .direct, id: contact.id), text: "On my way")
+
+    #expect(await appState.sendFromWatch(message) == .accepted)
+    // The answer was lost and the watch asks again.
+    #expect(await appState.sendFromWatch(message) == .accepted)
+    appState.connectionManager.setTestState(connectionState: .disconnected)
+    #expect(await appState.sendFromWatch(message) == .accepted)
+
+    #expect(try await store.fetchMessages(contactID: contact.id).map(\.id) == [message.id])
+    #expect(try await store.fetchPendingSends(radioID: Self.radioID).count == 1)
+  }
+
+  @Test
+  func `without a radio nothing is stored, and trying again later works`() async throws {
+    defer { tearDown() }
+    let contact = try await saveContact()
+    let message = WatchOutgoingMessage(conversation: WatchConversationID(kind: .direct, id: contact.id), text: "On my way")
+
+    for state in [DeviceConnectionState.disconnected, .connecting, .connected] {
+      appState.connectionManager.setTestState(connectionState: state)
+      #expect(await appState.sendFromWatch(message) == .failed(.radioNotConnected))
+    }
+    #expect(try await store.fetchMessages(contactID: contact.id).isEmpty)
+
+    appState.connectionManager.setTestState(connectionState: .ready)
+    #expect(await appState.sendFromWatch(message) == .accepted)
+  }
+
+  @Test
+  func `refuses what cannot be sent and says why`() async throws {
+    defer { tearDown() }
+    let contact = try await saveContact()
+    let blocked = try await saveContact(isBlocked: true)
+    let foreign = try await saveContact(radioID: UUID())
+    func send(_ text: String, to id: UUID, kind: WatchSnapshot.ConversationSummary.Kind = .direct) async -> WatchSendResult {
+      await appState.sendFromWatch(WatchOutgoingMessage(conversation: WatchConversationID(kind: kind, id: id), text: text))
+    }
+
+    #expect(await send("Hi", to: blocked.id) == .failed(.recipientUnavailable))
+    #expect(await send("Hi", to: foreign.id) == .failed(.recipientUnavailable))
+    #expect(await send("Hi", to: contact.id, kind: .channel) == .failed(.recipientUnavailable))
+    #expect(await send(String(repeating: "x", count: 500), to: contact.id) == .failed(.messageTooLong))
+    #expect(try await store.fetchPendingSends(radioID: Self.radioID).isEmpty)
+  }
+
+  @Test
+  func `offers a reply with the user's plain quick messages`() async throws {
+    defer { tearDown() }
+    let contact = try await saveContact()
+    let quickReplies = appState.quickRepliesStore
+    quickReplies.add(QuickReplyTemplate(kind: .quickMessage, segments: [.text(" On my way ")]))
+    quickReplies.add(QuickReplyTemplate(kind: .quickMessage, segments: [.text("On my way")]))
+    quickReplies.add(QuickReplyTemplate(kind: .quickMessage, segments: [.text("At "), .token(.time)]))
+    quickReplies.add(QuickReplyTemplate(kind: .messageReply, segments: [.text("ack")]))
+
+    let conversation = try #require(try await appState.watchConversation(WatchConversationID(kind: .direct, id: contact.id)))
+
+    #expect(conversation.canReply)
+    #expect(conversation.quickMessages == ["test", "On my way"])
+  }
+
+  /// The slot keeps its id when the radio puts another channel into it.
+  @Test
+  func `a message for a channel never goes out on the one that took its slot`() async throws {
+    defer { tearDown() }
+    let family = try await saveChannel(name: "Family", secret: Data(repeating: 0x11, count: 16))
+    let message = WatchOutgoingMessage(conversation: Conversation.channel(family).watchID, text: "The door code is 4711")
+    appState.connectionManager.setTestState(connectionState: .disconnected)
+    #expect(await appState.sendFromWatch(message) == .failed(.radioNotConnected))
+
+    _ = try await saveChannel(name: "Public", secret: Data(repeating: 0x22, count: 16))
+    appState.connectionManager.setTestState(connectionState: .ready)
+
+    #expect(await appState.sendFromWatch(message) == .failed(.recipientUnavailable))
+    #expect(try await store.fetchMessages(radioID: Self.radioID, channelIndex: 3).isEmpty)
+    #expect(try await store.fetchPendingSends(radioID: Self.radioID).isEmpty)
+  }
+
+  @Test
+  func `a message this iPhone took does not go out again after it was cleared from the chat`() async throws {
+    defer { tearDown() }
+    let family = try await saveChannel(name: "Family", secret: Data(repeating: 0x11, count: 16))
+    let message = WatchOutgoingMessage(conversation: Conversation.channel(family).watchID, text: "On my way")
+    #expect(await appState.sendFromWatch(message) == .accepted)
+    try await store.deleteMessagesForChannel(radioID: Self.radioID, channelIndex: 3)
+
+    #expect(await appState.sendFromWatch(message) == .accepted)
+
+    #expect(try await store.fetchMessages(radioID: Self.radioID, channelIndex: 3).isEmpty)
+  }
+
+  /// The app can be ended after it stored a message and before it noted that.
+  @Test
+  func `a message that is stored counts as taken even without a record`() async throws {
+    defer { tearDown() }
+    let contact = try await saveContact()
+    let stored = makeMessage("On my way", contactID: contact.id, age: 1, direction: .outgoing)
+    try await store.saveMessage(stored)
+    let message = WatchOutgoingMessage(
+      id: stored.id, conversation: WatchConversationID(kind: .direct, id: contact.id), text: "On my way"
+    )
+
+    #expect(await appState.sendFromWatch(message) == .accepted)
+    #expect(try await store.fetchPendingSends(radioID: Self.radioID).isEmpty)
+  }
+
+  @Test
+  func `the record of taken messages forgets old ones`() {
+    let record = WatchAcceptedSends(defaults: isolated.defaults)
+    let old = UUID()
+    let recent = UUID()
+    record.insert(old, now: Date(timeIntervalSinceNow: -WatchAcceptedSends.lifetime - 1))
+    #expect(record.contains(old))
+
+    record.insert(recent)
+
+    #expect(!record.contains(old))
+    #expect(record.contains(recent))
+  }
+
+  /// "Couldn't be queued" would be a claim: an earlier request may have stored the message.
+  @Test
+  func `when the store cannot tell, the answer does not claim that the message is unsent`() async throws {
+    defer { tearDown() }
+    let contact = try await saveContact()
+    let message = WatchOutgoingMessage(conversation: WatchConversationID(kind: .direct, id: contact.id), text: "On my way")
+    await store.setFetchMessageFaultInjection { throw CocoaError(.fileReadUnknown) }
+
+    #expect(await appState.sendFromWatch(message) == .failed(.noAnswer))
+
+    await store.setFetchMessageFaultInjection(nil)
+    #expect(await appState.sendFromWatch(message) == .accepted)
   }
 }

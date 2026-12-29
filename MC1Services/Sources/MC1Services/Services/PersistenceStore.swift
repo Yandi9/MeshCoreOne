@@ -160,6 +160,7 @@ public actor PersistenceStore: ModelActor, PersistenceStoreProtocol {
 
     /// Test-only hook at the top of `fetchContactIDs`. A throw leaves that fetch unfinished.
     var fetchContactIDsFaultInjection: (@Sendable () throws -> Void)?
+    var fetchMessageFaultInjection: (@Sendable () throws -> Void)?
 
     var recordRecentlyBlockedFaultInjection: (@Sendable () throws -> Void)?
 

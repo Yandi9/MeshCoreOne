@@ -71,6 +71,49 @@
 /* Location: ConversationView.swift - Status of an own message that could not be sent or was not confirmed */
 "watch.message.failed" = "실패";
 
+// MARK: - Reply
+
+/* Location: ConversationView.swift - Button that opens dictation, Scribble, or the keyboard */
+"watch.reply.write" = "답장";
+
+/* Location: ConversationView.swift - Placeholder where the message is written */
+"watch.reply.prompt" = "메시지";
+
+/* Location: ConversationView.swift - Button that lists the user's quick messages from the iPhone */
+"watch.reply.quickMessages" = "빠른 메시지";
+
+/* Location: UnsentMessage.swift - Button to send a message that was not sent */
+"watch.reply.tryAgain" = "다시 시도";
+
+/* Location: UnsentMessage.swift - Button to give up on a message that was not sent */
+"watch.reply.delete" = "삭제";
+
+/* Location: ConversationView.swift - Shown in rooms instead of the reply button */
+"watch.reply.roomsReadOnly" = "Apple Watch에서는 룸을 읽기만 할 수 있습니다.";
+
+// MARK: - Not Sent
+
+/* Location: ContentView.swift, UnsentMessage.swift - Home screen row and title of the list of messages that were not sent */
+"watch.notSent.title" = "보내지 않음";
+
+/* Location: UnsentMessage.swift - Shown when that list is empty */
+"watch.notSent.empty" = "보내지 않은 메시지 없음";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: the iPhone is out of reach */
+"watch.notSent.phoneUnreachable" = "보내지 않음. iPhone에 연결할 수 없습니다.";
+
+/* Location: UnsentMessage.swift - The iPhone did not confirm a message in time */
+"watch.notSent.noAnswer" = "iPhone이 응답하지 않아 전송 여부를 알 수 없습니다. 다시 시도해도 두 번 보내지지 않습니다.";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: the iPhone has no radio connected */
+"watch.notSent.radioNotConnected" = "연결된 무선 기기가 없습니다. MeshCore One에서 무선 기기를 연결한 후 다시 시도하십시오.";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: it is too long */
+"watch.notSent.messageTooLong" = "메시지가 너무 길어 보낼 수 없습니다.";
+
+/* Location: UnsentMessage.swift - Why a message was not sent: the iPhone could not store it */
+"watch.notSent.notQueued" = "메시지를 전송 대기열에 추가할 수 없습니다. 다시 시도하십시오.";
+
 // MARK: - Accessibility
 
 /* Location: ContentView.swift - VoiceOver label for a direct message conversation */

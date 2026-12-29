@@ -144,6 +144,7 @@ struct SendMessageIntent: AppIntent {
   static func performSend(
     message: String,
     recipient: MessageRecipient,
+    messageID: UUID = UUID(),
     in appState: AppState
   ) async throws -> SendOutcome {
     guard let services = appState.services else { return .mustForeground }
@@ -173,12 +174,13 @@ struct SendMessageIntent: AppIntent {
     do {
       switch recipient {
       case let .contact(dto):
-        admission = try await services.chatSendQueueService.enqueueDirectMessage(text: message, to: dto)
+        admission = try await services.chatSendQueueService.enqueueDirectMessage(text: message, to: dto, messageID: messageID)
       case let .channel(dto):
         admission = try await services.chatSendQueueService.enqueueChannelMessage(
           text: message,
           to: dto,
-          localNodeName: appState.connectedDevice?.nodeName
+          localNodeName: appState.connectedDevice?.nodeName,
+          messageID: messageID
         )
       }
     } catch {

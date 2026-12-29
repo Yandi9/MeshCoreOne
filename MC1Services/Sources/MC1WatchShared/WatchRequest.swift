@@ -10,6 +10,8 @@ public enum WatchRequest: WatchConnectivityPayload, Equatable, Sendable {
   case conversation(WatchConversationID)
   /// The user has seen the conversation up to this message. Answered with an empty reply.
   case markRead(WatchConversationID, through: UUID)
+  /// Answered with a `WatchSendResult`. Safe to repeat with the same message.
+  case send(WatchOutgoingMessage)
 
   public static let payloadKey = "watchRequest"
 }

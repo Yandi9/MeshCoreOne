@@ -1,7 +1,7 @@
 import MC1WatchShared
 import SwiftUI
 
-/// A conversation's latest messages, newest at the bottom.
+/// A conversation's latest messages, newest at the bottom, and a way to reply.
 struct ConversationView: View {
   let id: WatchConversationID
   let phone: PhoneLink
@@ -28,6 +28,10 @@ struct ConversationView: View {
     conversation?.messages ?? []
   }
 
+  private var unsent: [WatchOutbox.Entry] {
+    phone.outbox.entries.filter { $0.message.conversation == id }
+  }
+
   /// The last message while the user can see it and the iPhone still counts it as unread.
   private var newlySeenMessageID: UUID? {
     guard scenePhase == .active, !isLuminanceReduced, phone.isPhoneReachable, summary?.hasUnread == true else {
@@ -42,8 +46,21 @@ struct ConversationView: View {
         ForEach(messages) { message in
           MessageBubble(message: message)
         }
+        ForEach(unsent) { entry in
+          UnsentMessage(entry: entry, phone: phone)
+        }
         status
+        if let conversation, conversation.canReply {
+          ReplyControls(quickMessages: conversation.quickMessages) { text in
+            phone.send(text, to: conversation)
+          }
+        } else if id.kind == .room {
+          StatusText(L10n.Watch.Reply.roomsReadOnly)
+        }
       }
+    }
+    .sensoryFeedback(trigger: unsent.count { $0.failure != nil }) { old, new in
+      new > old ? .error : nil
     }
     .defaultScrollAnchor(.bottom)
     .navigationTitle(isLuminanceReduced ? "" : conversation?.name ?? summary?.name ?? "")
@@ -68,7 +85,7 @@ struct ConversationView: View {
       StatusText(phone.isPhoneReachable ? L10n.Watch.Conversation.notLoaded : L10n.Watch.Conversation.unreachable)
     } else if conversation == nil {
       ProgressView()
-    } else if messages.isEmpty {
+    } else if messages.isEmpty, unsent.isEmpty {
       StatusText(L10n.Watch.Conversation.empty)
     }
   }
@@ -100,11 +117,7 @@ private struct MessageBubble: View {
           .font(.footnote.weight(.semibold))
           .foregroundStyle(.secondary)
       }
-      Text(message.text)
-        .foregroundStyle(.white)
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
-        .background(message.isOutgoing ? Color.blue : Color(white: 0.17), in: .rect(cornerRadius: 14))
+      BubbleText(text: message.text, fill: message.isOutgoing ? .blue : Color(white: 0.17))
       HStack(spacing: 4) {
         Text(message.date.messageTimeText)
         if let status = message.status {
@@ -117,6 +130,39 @@ private struct MessageBubble: View {
     .hiddenWhileWristIsDown()
     .frame(maxWidth: .infinity, alignment: message.isOutgoing ? .trailing : .leading)
     .accessibilityElement(children: .combine)
+  }
+}
+
+/// Dictation, Scribble, or the keyboard, and the user's own quick messages from the iPhone.
+private struct ReplyControls: View {
+  let quickMessages: [String]
+  let send: @MainActor (String) -> Void
+
+  @State private var showsQuickMessages = false
+
+  var body: some View {
+    TextFieldLink(prompt: Text(L10n.Watch.Reply.prompt)) {
+      Label(L10n.Watch.Reply.write, systemImage: "arrowshape.turn.up.left.fill")
+    } onSubmit: { text in
+      send(text)
+    }
+    if !quickMessages.isEmpty {
+      Button(L10n.Watch.Reply.quickMessages, systemImage: "text.bubble") {
+        showsQuickMessages = true
+      }
+      .sheet(isPresented: $showsQuickMessages) {
+        List {
+          ForEach(quickMessages, id: \.self) { text in
+            Button(text) {
+              // The sheet takes a moment to close, long enough for a second tap.
+              guard showsQuickMessages else { return }
+              showsQuickMessages = false
+              send(text)
+            }
+          }
+        }
+      }
+    }
   }
 }
 

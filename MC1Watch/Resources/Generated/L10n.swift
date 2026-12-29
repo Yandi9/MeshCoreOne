@@ -79,6 +79,36 @@ internal enum L10n {
       /// Location: ConversationView.swift - Status of an own message the radio has sent
       internal static let sent = L10n.tr("Watch", "watch.message.sent", fallback: "Sent")
     }
+    internal enum NotSent {
+      /// Location: UnsentMessage.swift - Shown when that list is empty
+      internal static let empty = L10n.tr("Watch", "watch.notSent.empty", fallback: "No unsent messages")
+      /// Location: UnsentMessage.swift - Why a message was not sent: it is too long
+      internal static let messageTooLong = L10n.tr("Watch", "watch.notSent.messageTooLong", fallback: "The message is too long to send.")
+      /// Location: UnsentMessage.swift - The iPhone did not confirm a message in time
+      internal static let noAnswer = L10n.tr("Watch", "watch.notSent.noAnswer", fallback: "No answer from the iPhone, so this may or may not be sent. Trying again never sends it twice.")
+      /// Location: UnsentMessage.swift - Why a message was not sent: the iPhone could not store it
+      internal static let notQueued = L10n.tr("Watch", "watch.notSent.notQueued", fallback: "The message couldn't be queued to send. Try again.")
+      /// Location: UnsentMessage.swift - Why a message was not sent: the iPhone is out of reach
+      internal static let phoneUnreachable = L10n.tr("Watch", "watch.notSent.phoneUnreachable", fallback: "Not sent. iPhone not reachable.")
+      /// Location: UnsentMessage.swift - Why a message was not sent: the iPhone has no radio connected
+      internal static let radioNotConnected = L10n.tr("Watch", "watch.notSent.radioNotConnected", fallback: "No radio is connected. Connect a radio in MeshCore One, then try again.")
+      /// Location: ContentView.swift, UnsentMessage.swift - Home screen row and title of the list of messages that were not sent
+      internal static let title = L10n.tr("Watch", "watch.notSent.title", fallback: "Not Sent")
+    }
+    internal enum Reply {
+      /// Location: UnsentMessage.swift - Button to give up on a message that was not sent
+      internal static let delete = L10n.tr("Watch", "watch.reply.delete", fallback: "Delete")
+      /// Location: ConversationView.swift - Placeholder where the message is written
+      internal static let prompt = L10n.tr("Watch", "watch.reply.prompt", fallback: "Message")
+      /// Location: ConversationView.swift - Button that lists the user's quick messages from the iPhone
+      internal static let quickMessages = L10n.tr("Watch", "watch.reply.quickMessages", fallback: "Quick Messages")
+      /// Location: ConversationView.swift - Shown in rooms instead of the reply button
+      internal static let roomsReadOnly = L10n.tr("Watch", "watch.reply.roomsReadOnly", fallback: "Rooms can only be read on Apple Watch.")
+      /// Location: UnsentMessage.swift - Button to send a message that was not sent
+      internal static let tryAgain = L10n.tr("Watch", "watch.reply.tryAgain", fallback: "Try Again")
+      /// Location: ConversationView.swift - Button that opens dictation, Scribble, or the keyboard
+      internal static let write = L10n.tr("Watch", "watch.reply.write", fallback: "Reply")
+    }
   }
 }
 // swiftlint:enable explicit_type_interface function_parameter_count identifier_name line_length

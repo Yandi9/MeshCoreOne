@@ -104,11 +104,11 @@ public extension MessageService {
     text: String,
     channelIndex: UInt8,
     radioID: UUID,
-    textType: TextType = .plain
+    textType: TextType = .plain,
+    messageID: UUID = UUID()
   ) async throws -> MessageDTO {
     let prepared = try await prepareChannelMessage(text, radioID: radioID)
 
-    let messageID = UUID()
     let timestamp = UInt32(Date().timeIntervalSince1970)
 
     let messageDTO = createOutgoingChannelMessage(

@@ -1,9 +1,13 @@
+import Foundation
+
 public extension ChatSendQueueService {
   /// Creates and queues a DM. Creation errors throw; enqueue errors retain the saved Message.
+  /// A caller that may repeat a request passes its own `messageID` and first checks that no Message has it.
   /// The synchronous callback publishes the Message before queue status events can arrive.
   func enqueueDirectMessage(
     text: String,
     to contact: ContactDTO,
+    messageID: UUID = UUID(),
     onMessageCreated: (@MainActor (MessageDTO) -> Void)? = nil
   ) async throws -> ChatSendAdmission {
     guard contact.radioID == radioID, beginAdmission() else {
@@ -11,7 +15,7 @@ public extension ChatSendQueueService {
     }
     defer { finishAdmission() }
 
-    let message = try await messageService.createPendingMessage(text: text, to: contact)
+    let message = try await messageService.createPendingMessage(text: text, to: contact, messageID: messageID)
     onMessageCreated?(message)
     do {
       try await enqueueDM(DirectMessageEnvelope(messageID: message.id, contactID: contact.id))
@@ -26,6 +30,7 @@ public extension ChatSendQueueService {
     text: String,
     to channel: ChannelDTO,
     localNodeName: String?,
+    messageID: UUID = UUID(),
     onMessageCreated: (@MainActor (MessageDTO) -> Void)? = nil
   ) async throws -> ChatSendAdmission {
     guard channel.radioID == radioID, beginAdmission() else {
@@ -34,7 +39,7 @@ public extension ChatSendQueueService {
     defer { finishAdmission() }
 
     let message = try await messageService.createPendingChannelMessage(
-      text: text, channelIndex: channel.index, radioID: channel.radioID
+      text: text, channelIndex: channel.index, radioID: channel.radioID, messageID: messageID
     )
     // The slot may have been emptied or given to another channel since `channel` was read, and the
     // message is stored by slot. A rewrite from here on takes the stored message with it.

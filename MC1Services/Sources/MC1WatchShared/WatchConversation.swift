@@ -44,17 +44,30 @@ public enum WatchConversationState: WatchConnectivityPayload, Equatable, Sendabl
 public struct WatchConversation: Codable, Equatable, Sendable {
   /// Messages sent per conversation. Keeps the payload well under the live message limit.
   public static let maxMessages = 20
+  public static let maxQuickMessages = 10
 
   public let id: WatchConversationID
   public let name: String
   /// Oldest first.
   public let messages: [WatchMessage]
+  /// Whether the iPhone takes messages from the watch for it.
+  public let canReply: Bool
+  /// The user's own quick messages, ready to send.
+  public let quickMessages: [String]
 
   /// Keeps the newest `maxMessages`; callers pass them oldest first.
-  public init(id: WatchConversationID, name: String, messages: [WatchMessage]) {
+  public init(
+    id: WatchConversationID,
+    name: String,
+    messages: [WatchMessage],
+    canReply: Bool = false,
+    quickMessages: [String] = []
+  ) {
     self.id = id
     self.name = name
     self.messages = messages.suffix(Self.maxMessages)
+    self.canReply = canReply
+    self.quickMessages = Array(quickMessages.prefix(Self.maxQuickMessages))
   }
 }
 

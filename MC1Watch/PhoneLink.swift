@@ -6,7 +6,8 @@ import os
 private let logger = Logger(subsystem: "com.mc1", category: "PhoneLink")
 
 /// The watch app's link to the iPhone app: receives the published `WatchSnapshot` and asks the
-/// iPhone for fresh ones and for conversations. `PhoneLink+WCSession` connects it to WatchConnectivity.
+/// iPhone for fresh ones and for conversations, and hands it messages to send. `PhoneLink+WCSession`
+/// connects it to WatchConnectivity.
 ///
 /// The system persists the last application context, so the most recent snapshot is
 /// available at launch even when the iPhone is out of range.
@@ -33,13 +34,26 @@ final class PhoneLink: NSObject {
   /// Conversations asked for since launch. Kept in memory only.
   private(set) var conversations: [WatchConversationID: WatchConversationState] = [:]
 
+  /// Messages written here that the iPhone has not shown yet. Kept across launches, so a message
+  /// that was not sent is never lost silently.
+  private(set) var outbox: WatchOutbox {
+    didSet {
+      if outbox != oldValue {
+        outboxFile.save(outbox)
+      }
+    }
+  }
+
   /// Counts the requests for a snapshot. The system can suspend this app with one under way and
   /// deliver its answer an hour later, so only an answer to the latest one says how things are now.
   @ObservationIgnored private var refreshCount = 0
   @ObservationIgnored private let session: (any PhoneSessioning)?
+  @ObservationIgnored private let outboxFile: OutboxFile
 
-  init(session: (any PhoneSessioning)?) {
+  init(session: (any PhoneSessioning)?, outboxFile: OutboxFile = OutboxFile()) {
     self.session = session
+    self.outboxFile = outboxFile
+    outbox = outboxFile.load()
   }
 
   /// Call when the app comes to the front. What it shows is old until the iPhone answers.
@@ -96,11 +110,50 @@ final class PhoneLink: NSObject {
 
   func receivedConversation(_ state: WatchConversationState) {
     conversations[state.id] = state
+    outbox.reconcile(with: state)
   }
 
   /// Tells the iPhone that the user has seen a conversation up to `messageID`.
   func markRead(_ id: WatchConversationID, through messageID: UUID) async {
     let _: WatchConversationState? = try? await answer(to: .markRead(id, through: messageID))
+  }
+
+  /// Sends a new message to a conversation.
+  func send(_ text: String, to conversation: WatchConversation) {
+    let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+    // The same text again while the first is on its way is a double tap.
+    guard !text.isEmpty, !outbox.isSending(text, to: conversation.id) else { return }
+    send(WatchOutgoingMessage(conversation: conversation.id, text: text), conversationName: conversation.name)
+  }
+
+  /// Tries again to send a message the iPhone did not confirm. Its id stays the same, so an iPhone
+  /// that has it already does not send it twice.
+  func sendAgain(_ entry: WatchOutbox.Entry) {
+    send(entry.message, conversationName: entry.conversationName)
+  }
+
+  /// Gives up on a message that was not sent.
+  func discard(_ entry: WatchOutbox.Entry) {
+    outbox.remove(entry.id)
+  }
+
+  private func send(_ message: WatchOutgoingMessage, conversationName: String) {
+    outbox.begin(message, conversationName: conversationName)
+    Task {
+      let result = await result(of: message)
+      outbox.finish(message.id, with: result)
+      _ = await loadConversation(message.conversation)
+    }
+  }
+
+  private func result(of message: WatchOutgoingMessage) async -> WatchSendResult {
+    do {
+      return try await answer(to: .send(message)) ?? .failed(.noAnswer)
+    } catch LinkError.unreachable {
+      return .failed(.phoneUnreachable)
+    } catch {
+      return .failed(.noAnswer)
+    }
   }
 
   /// Takes over the application context. It leaves `isCurrent` alone: the system also delivers one
