@@ -17,3 +17,47 @@ Port:
 ./lib.sh: line 3: 44013 Terminated: 15          "$@"
 ./lib.sh: line 3: 46461 Terminated: 15          "$@"
 ./lib.sh: line 3: 49072 Terminated: 15          "$@"
+./lib.sh: line 3: 51475 Terminated: 15          "$@"
+total 16
+drwxr-xr-x   5 runner  staff  160 Dec 29 14:22 .
+drwxr-xr-x  16 runner  staff  512 Dec 29 14:21 ..
+drwxr-xr-x  12 runner  staff  384 Dec 29 14:23 .git
+-rw-r--r--   1 runner  staff  698 Dec 29 14:24 log.txt
+-rw-r--r--   1 runner  staff   63 Dec 29 14:23 progress.txt
+000000000003c89c T _$s12SimulatorKit15SimDeviceScreenC12buttonTargetSo15IndigoHIDTargetVvg
+0000000000019ec8 T _$s12SimulatorKit21SimDigitizerInputViewC10TouchEventV4edgeSo13IndigoHIDEdgeVvg
+00000000000191a0 T _$s12SimulatorKit24SimDeviceLegacyHIDClientC4send7message12freeWhenDone15completionQueue0L0ySpySo22IndigoHIDMessageStructVG_SbSo17OS_dispatch_queueCSgys5Error_pSgcSgtFTj
+000000000001916c T _$s12SimulatorKit24SimDeviceLegacyHIDClientC4send7messageySpySo22IndigoHIDMessageStructVG_tFTj
+00000000000167b8 T _$s12SimulatorKit24SimDeviceLegacyHIDClientC6device17sessionResetQueue0hI7HandlerACSo0cD0C_So17OS_dispatch_queueCSgyycSgtKcfC
+0000000000019110 T _$s12SimulatorKit24SimDeviceLegacyHIDClientC6device17sessionResetQueue0hI7HandlerACSo0cD0C_So17OS_dispatch_queueCSgyycSgtKcfCTj
+000000000001681c T _$s12SimulatorKit24SimDeviceLegacyHIDClientC6device17sessionResetQueue0hI7HandlerACSo0cD0C_So17OS_dispatch_queueCSgyycSgtKcfc
+0000000000016634 T _$s12SimulatorKit24SimDeviceLegacyHIDClientC6deviceACSo0cD0C_tKcfC
+0000000000016678 T _$s12SimulatorKit24SimDeviceLegacyHIDClientC6deviceACSo0cD0C_tKcfc
+00000000000185d0 T _$s12SimulatorKit24SimDeviceLegacyHIDClientCACycfC
+0000000000075fac T _$s12SimulatorKit24SimDeviceLegacyHIDClientCACycfc
+000000000000ae28 T _IndigoHIDGetKeyboardType
+000000000000b938 T _IndigoHIDMessageForButton
+000000000000b9b8 T _IndigoHIDMessageForDeviceMotionLiteEvent
+000000000000b830 T _IndigoHIDMessageForDigitalCrownEvent
+000000000000b8b4 T _IndigoHIDMessageForDigitalDialEvent
+000000000000ba64 T _IndigoHIDMessageForGameControllerEvent
+000000000000b038 T _IndigoHIDMessageForHIDArbitrary
+000000000000afb4 T _IndigoHIDMessageForKeyboardArbitrary
+000000000000ae98 T _IndigoHIDMessageForKeyboardNSEvent
+000000000000b0c4 T _IndigoHIDMessageForModifierKeyBit
+000000000000b174 T _IndigoHIDMessageForMouseNSEvent
+000000000000bf20 T _IndigoHIDMessageForPointerEventFromHIDEventRef
+000000000000b50c T _IndigoHIDMessageForPressureEvent
+000000000000b648 T _IndigoHIDMessageForScrollEvent
+000000000000b6e4 T _IndigoHIDMessageForScrollEventFromHIDEventRef
+000000000000c154 T _IndigoHIDMessageForTrackpadEventFromHIDEventRef
+000000000000be2c T _IndigoHIDMessageForTrackpadMoveEvent
+000000000000bdc0 T _IndigoHIDMessageForWatchGesture
+000000000000cd90 T _IndigoHIDMessageToCreateCarPlayService
+000000000000ccc0 T _IndigoHIDMessageToCreateMouseService
+000000000000cbf0 T _IndigoHIDMessageToCreatePointerService
+000000000000ce04 T _IndigoHIDMessageToRemoveCarPlayService
+000000000000cd28 T _IndigoHIDMessageToRemoveMouseService
+000000000000cc58 T _IndigoHIDMessageToRemovePointerService
+000000000000ce68 T _IndigoHIDStringForKeyUsageCode
+exit 0
