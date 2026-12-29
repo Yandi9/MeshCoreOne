@@ -4,3 +4,5 @@ ff4cc767 Keep the CarPlay directions test from crashing the Swift compiler in Xc
 [14:01:53] built
 ** BUILD SUCCEEDED **
 [14:01:53] boot
+
+[14:04:11] install
