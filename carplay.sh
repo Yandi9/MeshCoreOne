@@ -11,7 +11,6 @@ step "built"
 grep -E "BUILD (SUCCEEDED|FAILED)|error:" "$RUNNER_TEMP/build.txt" | head -20
 app="$RUNNER_TEMP/derived/Build/Products/Debug-iphonesimulator/MC1.app"
 rm -rf "$RUNNER_TEMP/carplay.app"; cp -R "$app" "$RUNNER_TEMP/carplay.app"
-strings - "$app/MC1" | grep -A1 "carplay-communication" | head
 step "boot"
 xcrun simctl boot "$SIM_ID" 2>/dev/null; xcrun simctl bootstatus "$SIM_ID" -b | tail -1
 step "install"
