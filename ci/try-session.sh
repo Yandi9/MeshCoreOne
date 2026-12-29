@@ -22,7 +22,7 @@ while [ $(( $(date +%s) - idle )) -lt 3000 ]; do
     echo "running $now"
     find "$OUT" -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
     limit=$(( $(cat "$in/minutes" 2>/dev/null || echo 40) * 60 )) start=$(date +%s)
-    set -m; ( cd "$in" && exec bash run.sh ) > "$OUT/log.txt" 2>&1 & pid=$!; set +m
+    set -m; ( cd "$in" && exec bash run.sh ) < /dev/null > "$OUT/log.txt" 2>&1 & pid=$!; set +m
     while kill -0 $pid 2>/dev/null; do
       sleep 5; ran=$(( $(date +%s) - start ))
       if [ $ran -ge $limit ]; then
