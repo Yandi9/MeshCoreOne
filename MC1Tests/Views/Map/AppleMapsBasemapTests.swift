@@ -273,7 +273,7 @@ struct AppleMapsBasemapTests {
     defer { host.close() }
     host.turnFarOut(to: 120)
     let target = CLLocationCoordinate2D(latitude: 10, longitude: 30)
-    host.mapView.setCenter(target, zoomLevel: 4, direction: 120, animated: true)
+    host.glide(to: target)
     #expect(host.coordinator.deepestCallback == 1)
 
     try await host.waitForNorth()
@@ -387,6 +387,11 @@ struct AppleMapsBasemapTests {
     /// Far enough out that Apple's map always faces north.
     func turnFarOut(to direction: CLLocationDirection) {
       mapView.setCenter(CLLocationCoordinate2D(latitude: 20, longitude: -40), zoomLevel: 3, direction: direction, animated: false)
+    }
+
+    /// Not inline in the async tests: there, Swift picks the variant that waits for the animation.
+    func glide(to center: CLLocationCoordinate2D) {
+      mapView.setCenter(center, zoomLevel: 4, direction: 120, animated: true)
     }
 
     func waitForNorth() async throws {
