@@ -53,3 +53,72 @@ still resolving after 3 minutes
 80391 80389   03:01 S<   /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project MC1.xcodeproj -scheme MC1 -clonedSourcePackagesDirPath /Users/runner/wo
 xcodebuil 80391 runner  txt      REG               1,10   3742048             1620697 /Library/Developer/PrivateFrameworks/DVTDownloads.framework/Versions/A/DVTDownloads
 xcodebuil 80391 runner   22w     REG               1,10         0             2354170 /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/_Users_runner_Library_Caches_org.swift.swiftpm_artifacts_https___github_com_maplibre_maplibre_native_releases_download_ios_v7_1_0_MapLibre_dynamic_xcframework_zip.lock
+    1842 Thread_189393   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 1842 start  (in dyld) + 6688  [0x18a7bfe80]
+    +   1842 main  (in xcodebuild) + 476  [0x10449906c]
+    +     1842 -[XcodebuildPreIDEHandler runWithArguments:]  (in xcodebuild) + 364  [0x10449951c]
+    +       1842 -[XcodebuildPreIDEHandler loadXcode3ProjectSupportAndRunXcode3CommandLineBuildToolWithArguments:]  (in xcodebuild) + 152  [0x10449b230]
+    +         1842 XcodeBuildMain  (in libxcodebuildLoader.dylib) + 608  [0x10456d4bc]
+    +           1842 -[Xcode3CommandLineBuildTool run]  (in Xcode3Core) + 4556  [0x10b3d8b20]
+    +             1842 -[Xcode3CommandLineBuildTool _resolveInputOptionsWithTimingSection:]  (in Xcode3Core) + 10060  [0x10b3c5e84]
+    +               1842 -[Xcode3CommandLineBuildTool waitForRemoteSourcePackagesToFinishLoading]  (in Xcode3Core) + 208  [0x10b3c2ffc]
+    +                 1842 +[DVTKVOConditionValidator waitForCondition:sourceObject:keyPathAffectingConditionBlock:timeout:]  (in DVTFoundation) + 284  [0x10beaed9c]
+    +                   1842 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536  [0x18ad2f82c]
+    +                     1842 __CFRunLoopRun  (in CoreFoundation) + 1172  [0x18ac55334]
+    +                       1842 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x18ac56aec]
+    1842 Thread_189458   DispatchQueue_12: com.apple.root.utility-qos.cooperative  (concurrent)
+    + 1842 completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  (in libswift_Concurrency.dylib) + 1  [0x2b7492d41]
+    +   1842 <deduplicated_symbol>  (in SwiftPM) + 1  [0x1257c1cb1]
+    +     1842 <deduplicated_symbol>  (in SwiftPM) + 1  [0x1257f771d]
+    +       1842 <deduplicated_symbol>  (in SwiftPM) + 1  [0x125763d0d]
+    +         1842 closure #1 in closure #4 in Workspace.BinaryArtifactsManager.fetch(_:artifactsDirectory:observabilityScope:)  (in SwiftPM) + 1  [0x125d9bb95]
+    +           1842 <deduplicated_symbol>  (in SwiftPM) + 1  [0x125763d0d]
+    +             1842 static FileLock.withLock<A>(fileToLock:lockFilesDirectory:type:blocking:body:)  (in SwiftPM) + 1  [0x125ea709d]
+    +               1842 FileLock.withLock<A>(type:blocking:_:)  (in SwiftPM) + 1  [0x125ea797d]
+    +                 1842 <deduplicated_symbol>  (in SwiftPM) + 1  [0x1257c1cb1]
+    +                   1842 closure #1 in Workspace.BinaryArtifactsManager.fetch(artifact:destination:observabilityScope:progress:)  (in SwiftPM) + 1  [0x125da0be9]
+    +                     1842 Workspace.BinaryArtifactsManager.download(artifact:destination:observabilityScope:progress:)  (in SwiftPM) + 1  [0x125da06a9]
+    +                       1842 HTTPClient.execute(_:observabilityScope:progress:)  (in SwiftPM) + 1476  [0x125888458]
+    +                         1842 <deduplicated_symbol>  (in SwiftPM) + 56  [0x125da6e34]
+    +                           1842 AuthorizationProvider.httpAuthorizationHeader@Sendable (for:)  (in SwiftPM) + 28  [0x12583df98]
+    +                             1842 CompositeAuthorizationProvider.authentication(for:)  (in SwiftPM) + 152  [0x125841808]
+    +                               1842 protocol witness for AuthorizationProvider.authentication(for:) in conformance NetrcAuthorizationProvider  (in SwiftPM) + 20  [0x125841684]
+    +                                 1842 KeychainAuthorizationProvider.authentication(for:)  (in SwiftPM) + 2660  [0x1258407bc]
+    +                                   1842 KeychainAuthorizationProvider.get(protocolHostPort:created:modified:)  (in SwiftPM) + 1136  [0x1258414ac]
+    +                                     1842 SecItemCopyMatching  (in Security) + 344  [0x18e8c8dc8]
+    +                                       1842 SecItemCopyMatching_osx(__CFDictionary const*, void const**)  (in Security) + 2140  [0x18e8c7f68]
+    +                                         1842 AddItemResults(__SecKeychainItem*, __SecIdentity*, SecItemParams*, __CFAllocator const*, __CFArray**, void const**)  (in Security) + 548  [0x18e8cbe9
+    +                                           1842 SecKeychainItemCopyContent  (in Security) + 316  [0x18e8eac1c]
+    +                                             1842 Security::KeychainCore::ItemImpl::getContent(SecItemClass*, SecKeychainAttributeList*, unsigned int*, void**)  (in Security) + 760  [0x18e8a5874]
+    +                                               1842 Security::KeychainCore::ItemImpl::getContent(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*)  (in Security) + 572  [0x18e89f
+    +                                                 1842 Security::CssmClient::SSDbUniqueRecordImpl::get(Security::CssmClient::DbAttributes*, Security::CssmDataContainer*, cssm_access_credentials co
+    +                                                   1842 Security::CssmClient::SSGroupImpl::decodeDataBlob(cssm_data const&, cssm_access_credentials const*, Security::Allocator&, cssm_data&)  (in 
+    +                                                     1842 CSSM_DecryptDataFinal  (in Security) + 172  [0x18e87df24]
+    +                                                       1842 cssm_DecryptDataFinal(long, unsigned long long, cssm_data*)  (in Security) + 208  [0x18e7e7fe4]
+    +                                                         1842 Security::CSPFullPluginSession::CSPContext::final(Security::CssmData&, Security::Allocator&)  (in Security) + 68  [0x18e63619c]
+    +                                                           1842 SSCryptContext::outputSize(bool, unsigned long)  (in Security) + 332  [0x18e7bf590]
+    +                                                             1842 Security::SecurityServer::ClientSession::decrypt(Security::Context const&, unsigned int, Security::CssmData const&, Security::Css
+    1842 Thread_189499
+    + 1842 thread_start  (in libsystem_pthread.dylib) + 8  [0x18ab90cec]
+    +   1842 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18ab95d00]
+    +     1842 __NSThread__start__  (in Foundation) + 732  [0x18c352ca8]
+    +       1842 @objc ThreadImpl.main()  (in SwiftPM) + 44  [0x125ec7064]
+    +         1842 <deduplicated_symbol>  (in SwiftPM) + 28  [0x1257f5ca8]
+    +           1842 closure #1 in Thread.init(task:)  (in SwiftPM) + 100  [0x125ec6f08]
+    +             1842 closure #1 in FSEventStream.start()  (in SwiftPM) + 224  [0x125ef2114]
+    +               1842 CFRunLoopRun  (in CoreFoundation) + 64  [0x18accd4c4]
+    +                 1842 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536  [0x18ad2f82c]
+    +                   1842 __CFRunLoopRun  (in CoreFoundation) + 1172  [0x18ac55334]
+    +                     1842 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x18ac56aec]
+    1842 Thread_198901
+      1842 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x18ab90ce0]
+        1842 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x18ab91fe8]
+diag.sh: line 5: 80391 Killed: 9               xcodebuild -resolvePackageDependencies -project MC1.xcodeproj -scheme MC1 -clonedSourcePackagesDirPath "$P" > "$OUT/resolve.txt" 2>&1
+resolve exit 137
+artifact https://github.com/maplibre/maplibre-native/releases/download/ios-v7.1.0/MapLibre.dynamic.xcframework.zip
+200 166524092 bytes 1.919800s
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project MC1.xcodeproj -scheme MC1 -clonedSourcePackagesDirPath /Users/runner/work/_temp/packages
+
+Resolve Package Graph
+exit 0
