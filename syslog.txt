@@ -1,0 +1,23 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-29 14:38:30.250 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.251 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.251 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.251 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.251 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.251 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.251 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.265 Df CarPlay[65685:6060a] [com.apple.CarPlayApp:Session] willDisconnectIdentity:AirPlay[3-3]
+2026-12-29 14:38:30.269 Df CarPlay[65685:6060a] [com.apple.CarPlayApp:Session] Invalidating screen controller: (null)
+2026-12-29 14:38:30.269 Df CarPlay[65685:6060a] [com.apple.CarPlayApp:Session] Updating session assertions, should hold: YES
+2026-12-29 14:38:30.273 Df CarPlay[65685:6060a] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2026-12-29 14:38:30.339 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.339 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.339 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.339 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.339 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.339 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.340 Df CarPlay[65685:6060a] [com.apple.BackBoard:Display] <compose failure [shared UUID]>
+2026-12-29 14:38:30.342 Df CarPlay[65685:6060a] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2026-12-29 14:38:30.342 Df CarPlay[65685:6060a] [com.apple.UIKit:UIScreen] <compose failure [shared UUID]>
+2026-12-29 14:38:30.357 Df CarPlay[65685:6060a] [com.apple.CarPlayApp:Session] didConnectIdentity:AirPlay[3-5], is car display: NO, is cluster display: NO
