@@ -1,0 +1,3 @@
+link Legal (70.24929682413736, 740.259765625, 28.575266957283034, 10.740234375) hittable=true
+app state 4, Safari state 4 (4 is in front)
+address: []

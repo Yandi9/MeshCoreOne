@@ -1,0 +1,81 @@
+Attributes: Application, 0x109860c80, pid: 12514, label: 'MeshCore One'
+Element subtree:
+ →Application, 0x109860c80, pid: 12514, label: 'MeshCore One'
+    Window (Main), 0x109861cc0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x109860dc0, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x109861180, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x109861540, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x1098612c0, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x109861400, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x109862f80, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x109862d00, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x1098630c0, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x109863340, {{0.0, 0.0}, {390.0, 844.0}}
+                      Other, 0x109863480, {{0.0, 0.0}, {390.0, 844.0}}
+                        Other, 0x109863200, {{0.0, 0.0}, {390.0, 844.0}}
+                          Other, 0x1098635c0, {{0.0, 0.0}, {390.0, 844.0}}
+                            NavigationBar, 0x109863840, {{0.0, 47.0}, {390.0, 54.0}}, identifier: '_TtGC7SwiftUI32NavigationStackHosting'
+                              Button, 0x109863980, {{20.0, 51.0}, {36.0, 36.0}}, label: 'Bluetooth connection status, Sim, Ready'
+                              Button, 0x109863700, {{334.0, 51.0}, {36.0, 36.0}}, identifier: 'arrow.clockwise', label: 'Refresh contacts'
+                            Other, 0x109863ac0, {{0.0, 0.0}, {390.0, 844.0}}
+                              Other, 0x109863d40, {{0.0, 0.0}, {390.0, 844.0}}
+                                Other, 0x109863e80, {{0.0, 0.0}, {390.0, 844.0}}
+                                  Other, 0x109863c00, {{0.0, 0.0}, {390.0, 844.0}}
+                                    Other, 0x109860a00, {{0.0, 0.0}, {390.0, 844.0}}, label: 'Map', value: Zoom 2x
+                                      Button, 0x109860640, {{342.0, 109.0}, {40.0, 40.0}}, label: 'Compass', value: north
+                                      Button, 0x106a7b840, {{-15.0, -15.0}, {52.0, 52.0}}, label: 'You Are Here', value: 0 degree(s) by 0 d...
+                                      Link, 0x106a7b980, {{70.2, 740.3}, {28.6, 10.7}}, label: 'Legal'
+                                    Other, 0x106a7bc00, {{0.0, 101.0}, {390.0, 660.0}}
+                                    Button, 0x106a7bd40, {{330.0, 568.0}, {44.0, 44.0}}, identifier: 'location', label: 'Center on my location'
+                                    Button, 0x106a7bac0, {{330.0, 612.3}, {44.0, 44.0}}, label: 'Filter'
+                                      Button, 0x106a79400, {{342.0, 624.3}, {20.0, 20.0}}
+                                        Image, 0x106a792c0, {{343.3, 625.7}, {17.3, 17.3}}, identifier: 'line.3.horizontal.decrease.circle', label: 'Filter'
+                                    Button, 0x10b3d4000, {{330.0, 656.7}, {44.0, 44.0}}, identifier: 'arrow.up.left.and.arrow.down.right', label: 'Center on all contacts'
+                                    Button, 0x10b3d4140, {{330.0, 701.0}, {44.0, 44.0}}, label: 'Map options'
+                                      Button, 0x10b3d4280, {{342.0, 713.0}, {20.0, 20.0}}
+                                        Image, 0x10b3d43c0, {{343.3, 714.3}, {17.3, 17.3}}, identifier: 'ellipsis.circle', label: 'Map options'
+                            Toolbar, 0x10b3d4500, {{0.0, 0.0}, {390.0, 844.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                              Other, 0x10b3d4640, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x10b3d4780, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x10b3d48c0, {{0.0, 761.0}, {390.0, 83.0}}
+                    Other, 0x10b3d4a00, {{0.0, 0.0}, {390.0, 844.0}}
+                      TabBar, 0x10b3d4b40, {{0.0, 761.0}, {390.0, 83.0}}, label: 'Tab Bar'
+                        Other, 0x10b3d4c80, {{21.0, 761.0}, {348.0, 62.0}}
+                          Other, 0x10b3d4dc0, {{21.0, 761.0}, {84.0, 54.0}}
+                          Other, 0x10b3d4f00, {{21.0, 761.0}, {348.0, 62.0}}
+                            Button, 0x10b3d5040, {{25.0, 765.0}, {84.0, 54.0}}, identifier: 'message.fill', label: 'Chats', value: 68 items
+                              Image, 0x10b3d5180, {{51.7, 771.0}, {30.7, 26.0}}, identifier: 'message.fill', label: 'message'
+                            Button, 0x10b3d52c0, {{89.0, 765.0}, {84.0, 54.0}}, identifier: 'flipphone', label: 'Nodes'
+                              Image, 0x10b3d5400, {{120.0, 771.0}, {22.3, 27.7}}, identifier: 'flipphone', label: 'Flip phone'
+                            Button, 0x10b3d5540, {{153.0, 765.0}, {84.0, 54.0}}, identifier: 'map.fill', label: 'Map', Selected
+                              Image, 0x10b3d5680, {{180.3, 771.7}, {29.7, 26.3}}, identifier: 'map.fill', label: 'show map'
+                            Button, 0x10b3d57c0, {{217.0, 765.0}, {84.0, 54.0}}, identifier: 'wrench.and.screwdriver', label: 'Tools'
+                              Image, 0x10b3d5900, {{242.7, 769.3}, {32.7, 31.7}}, identifier: 'wrench.and.screwdriver.fill', label: 'Wrench and screwdriver, filled'
+                            Button, 0x10b3d5a40, {{281.0, 765.0}, {84.0, 54.0}}, identifier: 'gear', label: 'Settings'
+                              Image, 0x10b3d5b80, {{308.0, 769.7}, {30.3, 30.3}}, identifier: 'gear', label: 'settings'
+                          Other, 0x10b3d5cc0, {{21.0, 761.0}, {348.0, 62.0}}
+                          Other, 0x10b3d5e00, {{153.0, 765.0}, {84.0, 54.0}}
+                            Other, 0x10b3d5f40, {{153.0, 765.0}, {84.0, 54.0}}
+                              Other, 0x10b3d6080, {{153.0, 765.0}, {84.0, 54.0}}
+                              Other, 0x10b3d61c0, {{153.0, 765.0}, {84.0, 54.0}}
+                                Other, 0x10b3d6300, {{153.0, 765.0}, {84.0, 54.0}}
+                                  Other, 0x10b3d6440, {{153.0, 765.0}, {84.0, 54.0}}
+                                    Other, 0x10b3d6580, {{153.0, 765.0}, {84.0, 54.0}}
+                                  Other, 0x10b3d66c0, {{153.0, 765.0}, {84.0, 54.0}}
+                                Other, 0x10b3d6800, {{153.0, 765.0}, {84.0, 54.0}}
+                    Other, 0x10b3d6940, {{0.0, 761.0}, {390.0, 83.0}}
+                      Other, 0x10b3d6a80, {{0.0, 761.0}, {390.0, 83.0}}
+                        Other, 0x10b3d6bc0, {{0.0, 761.0}, {390.0, 83.0}}
+                          Other, 0x10b3d6d00, {{0.0, 761.0}, {390.0, 83.0}}
+                            Other, 0x10b3d6e40, {{0.0, 761.0}, {390.0, 83.0}}
+                              Other, 0x10b3d6f80, {{0.0, 761.0}, {390.0, 83.0}}
+                          Other, 0x10b3d70c0, {{0.0, 761.0}, {390.0, 83.0}}
+                            Other, 0x10b3d7200, {{0.0, 761.0}, {390.0, 83.0}}
+              Other, 0x10b3d7340, {{0.0, 47.0}, {390.0, 763.0}}
+Path to element:
+ →Application, 0x109860c80, pid: 12514, label: 'MeshCore One'
+Query chain:
+ →Find: Target Application 'io.pocketmeshtest.app'
+  Output: {
+    Application, 0x10b3d7480, pid: 12514, label: 'MeshCore One'
+  }
