@@ -1,80 +1,68 @@
-== who mentions it
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/SimulatorKit.framework/Versions/A/SimulatorKit
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/_CodeSignature/CodeResources
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/_CodeSignature/CodeResources
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/MacOS/CarPlaySimulator
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Resources/VehicleConfigs/VehicleDataConfigs/Navigation/Navigation.vdc.json
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Resources/Assets.car
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Frameworks/iAP2MessageKit.framework/Versions/A/iAP2MessageKit
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Frameworks/iAP2MessageKit.framework/Versions/A/Resources/version.plist
-/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Frameworks/iAP2MessageKit.framework/Versions/A/Resources/iap2messages-internal.i2mspecarchive
-/Applications/Xcode_27.1.app/Contents/PlugIns/IDEXCStringsSupport.framework/Versions/A/Resources/Skills/translation/references/styleguide_ko.md.packaged
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/CoreSimulator
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/xros/usr/libexec/CoreSimulatorBridge
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/xros/Library/Frameworks/SimulatorHID.framework/SimulatorHID
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/watchos/usr/libexec/CoreSimulatorBridge
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/iphoneos/usr/libexec/CoreSimulatorBridge
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/iphoneos/Library/Frameworks/SimulatorHID.framework/SimulatorHID
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/appletvos/usr/libexec/CoreSimulatorBridge
-/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl
-/Users/runner/work/_temp/derived/SDKExplicitPrecompiledModules/CarPlay-6YUJ86EYY5WGEHBHC1DP8FANF.pcm
-/Users/runner/work/_temp/carplay/MC1/CarPlay
-/Users/runner/work/_temp/carplay/MC1/CarPlay/CarPlayNearbyTab.swift
-/Users/runner/work/_temp/carplay/MC1/CarPlay/CarPlaySceneDelegate.swift
-/Users/runner/work/_temp/carplay/MC1/MC1-CarPlay.entitlements
-/Users/runner/work/_temp/carplay/MC1Tests/CarPlay
-/Users/runner/work/_temp/carplay/MC1Tests/CarPlay/CarPlayNearbyTabTests.swift
-/Users/runner/work/_temp/carplay/MC1Tests/CarPlay/CarPlayRefreshTests.swift
-/System/Library/PrivateFrameworks/SiriMailInternal.framework/Versions/A/Resources/Templates/dialog/ReadMail.catfamily/UnsupportedLockedInCarPlay.cat
-/System/Library/PrivateFrameworks/SiriPlaybackControlIntents.framework/Versions/A/Resources/Templates/dialog/VolumeControls.catfamily/VolumeLevelUnsupportedOnCarPlay.cat
--- /Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/MacOS/CarPlaySimulator
-_appSupportsCarPlay
-_carPlayUIVisible
-_TtC14CarPlayConfigs10CARPConfig
-_TtC14CarPlayConfigs10LunaConfig
-_TtC14CarPlayConfigs10SiriConfig
-_TtC14CarPlayConfigs11AssetConfig
-_TtC14CarPlayConfigs11AudioConfig
-_TtC14CarPlayConfigs13OEMIconConfig
-_TtC14CarPlayConfigs13VehicleConfig
-_TtC14CarPlayConfigs14ViewAreaConfig
-_TtC14CarPlayConfigs15AccessoryConfig
-_TtC14CarPlayConfigs15EntryExitConfig
-_TtC14CarPlayConfigs15LimitedUIConfig
-_TtC14CarPlayConfigs16ConnectionConfig
-_TtC14CarPlayConfigs17AudioFormatConfig
-_TtC14CarPlayConfigs17VideoPresetConfig
-_TtC14CarPlayConfigs17VideoStreamConfig
-_TtC14CarPlayConfigs18AirPlayModesConfig
-_TtC14CarPlayConfigs18DisplayPanelConfig
-_TtC14CarPlayConfigs18VideoStreamsConfig
-_TtC14CarPlayConfigs19DisplayPanelsConfig
-_TtC14CarPlayConfigs19IAPEnablementConfig
-_TtC14CarPlayConfigs20IAPVehicleInfoConfig
-_TtC14CarPlayConfigs21CARPOverlayViewConfig
-_TtC14CarPlayConfigs21IAPLocationInfoConfig
-_TtC14CarPlayConfigs22IAPDigitalCarKeyConfig
-_TtC14CarPlayConfigs22IAPRouteGuidanceConfig
-_TtC14CarPlayConfigs22IAPVehicleStatusConfig
-_TtC14CarPlayConfigs24CARPOverlayASCViewConfig
-_TtC14CarPlayConfigs27IAPAppDiscoveryUpdateConfig
-_TtC14CarPlayConfigs28IAPCommunicationsListsConfig
-_TtC14CarPlayConfigs29IAPRouteGuidanceDisplayConfig
-_TtC14CarPlayConfigs34IAPExternalAccessoryProtocolConfig
-_TtC14CarPlayConfigs6Config
-_TtC14CarPlayConfigs9HIDConfig
-_TtC14CarPlayConfigs9IAPConfig
-_TtC16CarPlaySimulator10CARPSchema
-_TtC16CarPlaySimulator10NullDevice
-_TtC16CarPlaySimulator11AppSettings
-_TtC16CarPlaySimulator11CARPControl
--- /Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Resources/VehicleConfigs/VehicleDataConfigs/Navigation/Navigation.vdc.json
-                    "Standard Navigation" : "CarPlay Simulator",
-                    "Widescreen Navigation" : "CarPlay Simulator"
--- /Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Info.plist
-%CarPlaySimulator.CPSDeviceKitProviderWAppIcon
-<CarPlay Simulator uses your microphone for Siri interactionsS6.0_
-5CarPlay Simulator uses bluetooth to identify your Mac
-CarPlaySimulatorT2710_
-com.apple.CarPlaySimulator_
-exit 0
+io.pocketmeshtest.app: 39890
+  -[SimDevice launchApplicationAsyncWithID:options:completionHandler:] v40@0:8@16@24@?32
+  -[SimDevice setDisplayBacklightActive:error:] B28@0:8B16^@20
+  -[SimDevice enableCarPlay:error:] B28@0:8B16^@20
+  -[SimDevice applicationIconWithIdentifier:preferredWidth:preferredHeight:preferredScale:error:] @56@0:8@16d24d32d40^@48
+  -[SimDevice launchApplicationAsyncWithID:options:completionQueue:completionHandler:] v48@0:8@16@24@32@?40
+  -[SimDevice launchApplicationWithID:options:error:] i40@0:8@16@24^@32
+  -[SimDevice launchApplicationWithID:options:pid:error:] B48@0:8@16@24^i32^@40
+  -[SimDevice terminateApplicationWithID:error:] B32@0:8@16^@24
+enabled 1
+    (3) Wireless:
+        Screen ID: 3
+        Name: Wireless
+        Unique ID: 1ABF9DA2-AE18-4064-A7AD-6843F1112ED7
+        Device Name: wireless0
+        Seed: 17
+        Screen Type: CarPlay
+        Pixel Size: {720, 480}
+        Dot Pitch: 72
+        Mask URL: (none)
+        Mask ID: (none)
+        Chrome ID: (none)
+        Preferred UI Scale: 1
+        Pixel Format: 'BGRA'
+        Colorspace: sRGB
+run.sh: line 6: timeout: command not found
+run.sh: line 6: timeout: command not found
+run.sh: line 6: timeout: command not found
+run.sh: line 6: timeout: command not found
+Wrote screenshot to: /Users/runner/work/_temp/try-out/phone.png
+4780	0	com.apple.carkitd
+40634	0	com.apple.CarPlayApp
+-	0	com.apple.usbsmartcardreaderd
+        "scene-car-539@3x.styl",
+        "sky20Grey4-6@3x.png",
+        "default-42781@3x.styl",
+        "supportedCountriesEVDirections-23.plist",
+        "routing_features-1476.pb",
+        "lane_change_chevron_gradient-1@3x.png"
+    );
+    "Has Resource Manifest" = YES;
+    "Tile Group Environment" = "<null>";
+    "Tile Group ID" = "<null>";
+}
+2026-12-29 14:21:03.256 A  CarPlay[40634:519a2] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-29 14:21:03.294 Df CarPlay[40634:519a2] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2026-12-29 14:21:03.298 A  CarPlay[40634:519a2] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-29 14:21:03.299 A  CarPlay[40634:519a2] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-29 14:21:03.303 A  CarPlay[40634:519a2] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-29 14:21:03.307 A  CarPlay[40634:519a2] (C54AD6FA-9FF2-3EDB-9C8A-53A82682D342) 
+2026-12-29 14:21:03.310 Df CarPlay[40634:519a2] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2026-12-29 14:21:03.311 Df CarPlay[40634:519a2] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2026-12-29 14:21:03.315 Df CarPlay[40634:519a2] [com.apple.xpc:connection] <compose failure [shared UUID]>
+2026-12-29 14:21:03.602 Df CarPlay[40634:51638] [com.apple.Accessibility:AXCommon] <compose failure [shared UUID]>
+2026-12-29 14:21:03.774 Df CarPlay[40634:519d1] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2026-12-29 14:21:03.774 Df CarPlay[40634:519d1] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2026-12-29 14:21:03.774 Df CarPlay[40634:519d1] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+2026-12-29 14:21:03.774 Df CarPlay[40634:519d1] [com.apple.UIKit:BackgroundTask] <compose failure [shared UUID]>
+== touch input
+000000000003c89c T _$s12SimulatorKit15SimDeviceScreenC12buttonTargetSo15IndigoHIDTargetVvg
+000000000007f544 S _$s12SimulatorKit15SimDeviceScreenC12buttonTargetSo15IndigoHIDTargetVvpMV
+00000000000191a0 T _$s12SimulatorKit24SimDeviceLegacyHIDClientC4send7message12freeWhenDone15completionQueue0L0ySpySo22IndigoHIDMessageStructVG_SbSo17OS_dispatch_queueCSgys5Error_pSgcSgtFTj
+000000000008d05c S _$s12SimulatorKit24SimDeviceLegacyHIDClientC4send7message12freeWhenDone15completionQueue0L0ySpySo22IndigoHIDMessageStructVG_SbSo17OS_dispatch_queueCSgys5Error_pSgcSgtFTq
+000000000001916c T _$s12SimulatorKit24SimDeviceLegacyHIDClientC4send7messageySpySo22IndigoHIDMessageStructVG_tFTj
+000000000008d054 S _$s12SimulatorKit24SimDeviceLegacyHIDClientC4send7messageySpySo22IndigoHIDMessageStructVG_tFTq
+000000000000b174 T _IndigoHIDMessageForMouseNSEvent
+000000000000ccc0 T _IndigoHIDMessageToCreateMouseService
+000000000000cd28 T _IndigoHIDMessageToRemoveMouseService
