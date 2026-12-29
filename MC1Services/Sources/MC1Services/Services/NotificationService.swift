@@ -212,7 +212,7 @@ public final class NotificationService {
 
   /// Space-joined MECP reading, then the sender prefix. Decode runs on `messageText`
   /// alone so a channel body is never parsed as `Ada: MECP/…`. An MCOimg reads as its name.
-  nonisolated static func arrivalBody(
+  public nonisolated static func arrivalBody(
     messageText: String,
     senderName: String? = nil,
     bundle: Bundle = .main
@@ -273,7 +273,11 @@ public final class NotificationService {
       identifier: messageID.uuidString,
       content: decorated(
         content,
-        for: .directMessage(contactID: contactID, senderName: contactName, text: messageText)
+        for: .directMessage(
+          contactID: contactID,
+          senderName: contactName,
+          text: Self.arrivalBody(messageText: messageText)
+        )
       ),
       trigger: nil
     )
@@ -333,7 +337,7 @@ public final class NotificationService {
           channelIndex: channelIndex,
           channelName: channelName,
           senderName: senderName,
-          text: messageText
+          text: Self.arrivalBody(messageText: messageText)
         )
       ),
       trigger: nil

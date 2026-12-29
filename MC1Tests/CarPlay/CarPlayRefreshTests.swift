@@ -13,7 +13,7 @@ struct CarPlayRefreshTests {
 
   @Test func `changes reach the car while the phone app is in the background`() throws {
     let appState = try makeAppState()
-    appState.updateScenePhase(.background)
+    appState.scenePhaseOverride = .background
     let phoneConversations = appState.conversationsVersion
     let phoneContacts = appState.contactsVersion
     let carConversations = appState.conversationsRevision
@@ -28,7 +28,8 @@ struct CarPlayRefreshTests {
     #expect(appState.contactsRevision == carContacts + 1)
 
     // Coming back to the phone is not another change for the car.
-    appState.updateScenePhase(.active)
+    appState.scenePhaseOverride = .active
+    appState.flushDeferredViewRefreshes()
     #expect(appState.conversationsVersion == phoneConversations + 1)
     #expect(appState.contactsVersion == phoneContacts + 1)
     #expect(appState.conversationsRevision == carConversations + 1)

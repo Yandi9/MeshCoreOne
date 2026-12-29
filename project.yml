@@ -74,6 +74,7 @@ targets:
     settings:
       base:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+        # Both files need Siri and Communication Notifications turned on for the App ID.
         # MC1-CarPlay.entitlements adds com.apple.developer.carplay-communication, which Apple
         # must first approve for this App ID (developer.apple.com/carplay). A device build signed
         # with it before then fails, so only the simulator uses it. After approval, use it here

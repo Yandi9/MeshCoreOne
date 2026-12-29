@@ -79,7 +79,7 @@ struct CommunicationNotificationDecorator {
       // the channel through the conversation id instead.
       let name = senderName ?? channelName
       let sender = Self.person(name: name, handle: name, customIdentifier: nil)
-      return INSendMessageIntent(
+      let intent = INSendMessageIntent(
         recipients: nil,
         outgoingMessageType: .outgoingMessageText,
         content: text,
@@ -89,8 +89,16 @@ struct CommunicationNotificationDecorator {
         sender: sender,
         attachments: nil
       )
+      // Without other recipients iOS treats the message as one-to-one and leaves out the
+      // channel's name. A channel has no member list, so this says only "more than one".
+      let metadata = INSendMessageIntentDonationMetadata()
+      metadata.recipientCount = Self.channelRecipientCount
+      intent.donationMetadata = metadata
+      return intent
     }
   }
+
+  private static let channelRecipientCount = 2
 
   private static func person(name: String, handle: String, customIdentifier: String?) -> INPerson {
     INPerson(

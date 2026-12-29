@@ -76,7 +76,8 @@ struct NearbyNode: Equatable {
     return "\(distance) \(offset.direction.abbreviation)"
   }
 
-  /// Opens driving directions in Apple Maps. The fixed format keeps a decimal point in every region.
+  /// Driving directions. In CarPlay, `maps:` opens the navigation app used last, not always Apple Maps.
+  /// The fixed format keeps a decimal point in every region.
   var directionsURL: URL? {
     URL(string: String(format: "maps://?daddr=%.6f,%.6f&dirflg=d", latitude, longitude))
   }

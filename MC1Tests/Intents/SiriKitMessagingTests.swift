@@ -50,14 +50,16 @@ struct SiriKitMessagingTests {
     keyByte: UInt8,
     type: ContactType = .chat,
     unread: Int = 0,
-    lastMessage: Date? = nil
+    lastMessage: Date? = nil,
+    isBlocked: Bool = false,
+    isMuted: Bool = false
   ) -> ContactDTO {
     ContactDTO(
       id: UUID(), radioID: radioID, publicKey: Data(repeating: keyByte, count: 32), name: name,
       typeRawValue: type.rawValue, flags: 0, outPathLength: 0, outPath: Data(),
       lastAdvertTimestamp: 0, latitude: 0, longitude: 0, lastModified: 0,
       lastHeardTimestamp: nil,
-      nickname: nil, isBlocked: false, isMuted: false, isFavorite: false,
+      nickname: nil, isBlocked: isBlocked, isMuted: isMuted, isFavorite: false,
       lastMessageDate: lastMessage, unreadCount: unread
     )
   }
@@ -132,6 +134,44 @@ struct SiriKitMessagingTests {
     let conversations = try await SiriConversationResolver(bridge: harness.bridge).conversations()
 
     #expect(conversations.map(\.displayName) == ["Fresh", "Old"])
+  }
+
+  @Test func `leaves out blocked contacts`() async throws {
+    let harness = try makeHarness()
+    try await harness.store.saveContact(Self.makeContact(name: "Alice", keyByte: 0xA1))
+    try await harness.store.saveContact(Self.makeContact(name: "Pest", keyByte: 0xA2, unread: 1, isBlocked: true))
+
+    #expect(try await SiriConversationResolver(bridge: harness.bridge).conversations().map(\.displayName) == ["Alice"])
+  }
+
+  @Test func `reads a muted conversation only when asked for it`() async throws {
+    let harness = try makeHarness()
+    let alice = Self.makeContact(name: "Alice", keyByte: 0xA1, unread: 1)
+    let muted = Self.makeContact(name: "Chatty", keyByte: 0xA2, unread: 1, isMuted: true)
+    for contact in [alice, muted] {
+      try await harness.store.saveContact(contact)
+      try await harness.store.saveMessage(Self.makeMessage(contactID: contact.id, text: contact.name, secondsAgo: 60))
+    }
+    let handler = SearchForMessagesIntentHandler(bridge: harness.bridge)
+
+    let everything = await handler.handle(intent: INSearchForMessagesIntent())
+    #expect(everything.messages?.map(\.content) == ["Alice"])
+
+    let named = INSearchForMessagesIntent(
+      recipients: nil, senders: nil, searchTerms: nil, attributes: .unread, dateTimeRange: nil,
+      identifiers: nil, notificationIdentifiers: nil, speakableGroupNames: nil,
+      conversationIdentifiers: [MessageTargetEntity(dto: muted).id]
+    )
+    #expect(await handler.handle(intent: named).messages?.map(\.content) == ["Chatty"])
+  }
+
+  /// An emergency code must be read as words, the way the chat and notifications show it.
+  @Test func `reads coded messages as words`() {
+    let code = "MECP/0/M01 M02 T04 3pax 48.8566,2.3522 @1430 @en"
+    let conversation = SiriConversation(contact: Self.makeContact(name: "Alice", keyByte: 0xA1))
+    let message = SiriMessage(message: Self.makeMessage(text: code, secondsAgo: 60), in: conversation)
+    #expect(message.text == NotificationService.arrivalBody(messageText: code))
+    #expect(!message.text.contains("MECP/"))
   }
 
   @Test func `no current radio yields no conversations`() async throws {
@@ -271,6 +311,30 @@ struct SiriKitMessagingTests {
 
     #expect(response.code == .success)
     #expect(try await harness.store.fetchChannel(id: channel.id)?.unreadCount == 0)
+  }
+
+  /// Siri reads oldest first, so stopping it early leaves the newer messages unread.
+  @Test func `marking the oldest message read leaves the newer ones unread`() async throws {
+    let harness = try makeHarness()
+    let alice = Self.makeContact(name: "Alice", keyByte: 0xA1, unread: 3)
+    let channel = Self.makeChannel(index: 0, name: "Public", secretByte: 0x11, unread: 2)
+    try await harness.store.saveContact(alice)
+    try await harness.store.saveChannel(channel)
+    let direct = [300.0, 200, 100].map { Self.makeMessage(contactID: alice.id, text: "m", secondsAgo: $0) }
+    let group = [250.0, 150].map { Self.makeMessage(channelIndex: 0, text: "m", secondsAgo: $0, sender: "Ridge") }
+    for message in direct + group {
+      try await harness.store.saveMessage(message)
+    }
+
+    let intent = INSetMessageAttributeIntent(
+      identifiers: [direct[0].id.uuidString, group[0].id.uuidString],
+      attribute: .read
+    )
+    let response = await SetMessageAttributeIntentHandler(bridge: harness.bridge).handle(intent: intent)
+
+    #expect(response.code == .success)
+    #expect(try await harness.store.fetchContact(id: alice.id)?.unreadCount == 2)
+    #expect(try await harness.store.fetchChannel(id: channel.id)?.unreadCount == 1)
   }
 
   @Test func `marking an unknown message read reports not found`() async throws {

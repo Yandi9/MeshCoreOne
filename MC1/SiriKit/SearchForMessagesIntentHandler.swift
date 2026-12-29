@@ -5,8 +5,9 @@ import os
 private let logger = Logger(subsystem: "com.mc1", category: "SiriKit")
 
 /// Handles SiriKit `INSearchForMessagesIntent`, which is how Siri reads messages
-/// aloud ("read my MeshCore messages", or an announced notification). Only incoming messages are returned; Siri reads them oldest
-/// first and then offers to reply, which arrives as an `INSendMessageIntent`.
+/// aloud ("read my MeshCore messages", or an announced notification). Only
+/// incoming messages are returned; Siri reads them oldest first and then offers to
+/// reply, which arrives as an `INSendMessageIntent`.
 final class SearchForMessagesIntentHandler: NSObject, INSearchForMessagesIntentHandling, Sendable {
   private let bridge: IntentBridge
 
@@ -60,6 +61,9 @@ final class SearchForMessagesIntentHandler: NSObject, INSearchForMessagesIntentH
         }
         let ids = Set(named.map(\.id))
         conversations = conversations.filter { ids.contains($0.id) }
+      } else {
+        // "Read my messages" leaves out what the person muted; asking for it by name does not.
+        conversations = conversations.filter { !$0.isMuted }
       }
       if query.unreadOnly {
         return try await resolver.unreadMessages(in: conversations)

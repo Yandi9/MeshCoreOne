@@ -1014,9 +1014,12 @@ final class AppState {
       bumpServicesVersion()
     }
     services.notificationService.setStringProvider(NotificationStringProviderImpl())
-    services.notificationService.decorateMessageNotification = { [dataStore = services.dataStore] content, context in
-      await CommunicationNotificationDecorator(store: dataStore).decorate(content, for: context)
-    }
+    // Sideloaded builds are re-signed without the Siri and communication entitlements.
+    #if !SIDELOAD
+      services.notificationService.decorateMessageNotification = { [dataStore = services.dataStore] content, context in
+        await CommunicationNotificationDecorator(store: dataStore).decorate(content, for: context)
+      }
+    #endif
     await services.notificationService.setup()
     guard !Task.isCancelled, context.isCurrent(connectionManager) else { return }
     let capturedRadioID = snapshot.device.radioID

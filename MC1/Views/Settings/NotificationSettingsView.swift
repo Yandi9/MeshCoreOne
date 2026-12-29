@@ -17,7 +17,10 @@ struct NotificationSettingsView: View {
           }
         )
       }
-      SiriSettingsSection()
+      // Asking about Siri without its entitlement, which sideloaded builds lack, stops the app.
+      #if !SIDELOAD
+        SiriSettingsSection()
+      #endif
     }
     .themedCanvas(theme)
     .navigationTitle(L10n.Settings.Notifications.header)

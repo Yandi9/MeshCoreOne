@@ -65,6 +65,7 @@ struct CommunicationNotificationTests {
     #expect(intent?.conversationIdentifier == MessageTargetEntity(dto: channel).id)
     #expect(intent?.speakableGroupName?.spokenPhrase == "Public")
     #expect(intent?.sender?.displayName == "RidgeRunner")
+    #expect((intent?.donationMetadata as? INSendMessageIntentDonationMetadata)?.recipientCount == 2)
   }
 
   @Test func `reply to a channel notification resolves back to that channel`() async throws {

@@ -61,7 +61,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
       push: { [weak interfaceController] template in
         interfaceController?.pushTemplate(template, animated: true, completion: nil)
       },
-      // Opening through the CarPlay scene keeps Apple Maps on the car's screen.
+      // Opening through the CarPlay scene keeps the directions on the car's screen.
       open: { [weak templateApplicationScene] url in
         templateApplicationScene?.open(url, options: nil, completionHandler: nil)
       }
@@ -87,17 +87,32 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     self.interfaceController = nil
   }
 
+  /// Another app fills the car's screen from here on, so nothing needs refreshing.
+  func sceneDidEnterBackground(_ scene: UIScene) {
+    refreshTask?.cancel()
+    refreshTask = nil
+  }
+
+  func sceneWillEnterForeground(_ scene: UIScene) {
+    guard let startedAppState else { return }
+    refreshPeriodically(startedAppState)
+    scheduleReload(debounced: false)
+  }
+
   // MARK: - Launch
 
   /// iOS can open the app on the car's screen alone. The phone window, which normally
-  /// starts the app and connects to the radio, does not exist then.
-  /// Runs again for the `AppState` that replaces the before-first-unlock one.
+  /// starts the app and connects to the radio, does not exist then. If the app was opened
+  /// before the first unlock after a restart, only the phone window can start it, and the
+  /// lists show no radio until then.
   private func startAppIfNeeded() {
     guard let appState = bridge.appState, startedAppState !== appState else { return }
     startedAppState = appState
-    refreshPeriodically(appState.locationService)
     Task {
       await appState.startIfNeeded()
+      if interfaceController != nil {
+        refreshPeriodically(appState)
+      }
       await allowNotificationsInCarIfNeeded()
     }
   }
@@ -116,13 +131,21 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
   /// Never asks for location permission: that prompt would appear on the phone while the
   /// person is driving. A new position reaches the lists through `observeConversations()`.
-  private func refreshPeriodically(_ locationService: LocationService) {
+  ///
+  /// Also reconnects a lost radio. The phone app stops trying when it goes to the
+  /// background, and tries again only when someone opens it.
+  private func refreshPeriodically(_ appState: AppState) {
     refreshTask?.cancel()
     refreshTask = Task { [weak self] in
+      let locationService = appState.locationService
       _ = await locationService.resolveAuthorizationStatus()
       while !Task.isCancelled {
         if locationService.isAuthorized {
           locationService.requestLocation()
+        }
+        if appState.connectionState == .disconnected {
+          await appState.connectionManager.checkWiFiConnectionHealth()
+          await appState.connectionManager.checkBLEConnectionHealth()
         }
         try? await Task.sleep(for: Self.refreshInterval)
         guard !Task.isCancelled else { return }
@@ -237,7 +260,10 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
       name = conversation.displayName
       isChannel = conversation.isChannel
       unreadCount = conversation.unreadCount
-      time = conversation.lastMessageDate?.formatted(.relative(presentation: .numeric, unitsStyle: .narrow))
+      // Never less than a minute, or the row would change on every refresh.
+      time = conversation.lastMessageDate.map { date in
+        min(date, .now.addingTimeInterval(-60)).formatted(.relative(presentation: .numeric, unitsStyle: .narrow))
+      }
     }
   }
 
@@ -259,7 +285,8 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
   // MARK: - Siri
 
   /// A tap on a conversation is fulfilled by Siri, which needs the user's
-  /// permission once. The prompt appears on the phone, not the car display.
+  /// permission once. The prompt appears on the phone, not the car display. It is
+  /// asked here all the same, because without it no conversation can be opened.
   private func requestSiriAuthorizationIfNeeded() {
     guard INPreferences.siriAuthorizationStatus() == .notDetermined else { return }
     INPreferences.requestSiriAuthorization { status in

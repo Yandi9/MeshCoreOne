@@ -4,7 +4,7 @@ import MC1Services
 import SwiftUI
 
 /// The CarPlay Nearby tab: mesh nodes with a position, closest first. Selecting one shows a
-/// card with a Directions button that opens Apple Maps on the car's screen.
+/// card with a Directions button that opens the person's navigation app on the car's screen.
 ///
 /// It is a list because Apple gives messaging apps no map screen: CarPlay stops an app that
 /// presents a map or point-of-interest template without the matching entitlement.

@@ -10,6 +10,7 @@ struct SiriConversation: Sendable {
   let displayName: String
   let unreadCount: Int
   let lastMessageDate: Date?
+  let isMuted: Bool
 
   var isChannel: Bool {
     if case .channel = recipient { return true }
@@ -22,6 +23,7 @@ struct SiriConversation: Sendable {
     displayName = contact.displayName
     unreadCount = contact.unreadCount
     lastMessageDate = contact.lastMessageDate
+    isMuted = contact.isMuted
   }
 
   init(channel: ChannelDTO) {
@@ -30,6 +32,7 @@ struct SiriConversation: Sendable {
     displayName = channel.displayName
     unreadCount = channel.unreadCount
     lastMessageDate = channel.lastMessageDate
+    isMuted = channel.isMuted
   }
 }
 
@@ -51,7 +54,7 @@ extension SiriMessage {
   init(message: MessageDTO, in conversation: SiriConversation) {
     id = message.id
     conversationID = conversation.id
-    text = message.text
+    text = NotificationService.arrivalBody(messageText: message.text)
     date = message.sortDate
     if conversation.isChannel {
       senderName = message.senderNodeName ?? conversation.displayName
@@ -74,13 +77,13 @@ struct SiriConversationResolver {
   /// Upper bound on messages handed to Siri for reading aloud in one request.
   static let readAloudLimit = 50
 
-  /// Chat contacts and channels for the current radio, most recent activity
-  /// first. Empty when no radio is selected.
+  /// Unblocked chat contacts and channels for the current radio, most recent
+  /// activity first. Empty when no radio is selected.
   func conversations() async throws -> [SiriConversation] {
     guard let scope = currentRadioScope(bridge) else { return [] }
     let contacts = try await scope.store.fetchContacts(radioID: scope.radioID)
     let channels = try await scope.store.fetchChannels(radioID: scope.radioID)
-    let all = chatContacts(contacts).map(SiriConversation.init(contact:))
+    let all = chatContacts(contacts).filter { !$0.isBlocked }.map(SiriConversation.init(contact:))
       + uniqueChannels(channels).map(SiriConversation.init(channel:))
     return all.sorted { ($0.lastMessageDate ?? .distantPast) > ($1.lastMessageDate ?? .distantPast) }
   }
@@ -111,10 +114,8 @@ struct SiriConversationResolver {
     guard let scope = currentRadioScope(bridge) else { return [] }
     var result: [SiriMessage] = []
     for conversation in conversations where conversation.unreadCount > 0 {
-      let wanted = min(conversation.unreadCount, Self.readAloudLimit)
-      let recent = try await recentMessages(in: conversation, store: scope.store, limit: wanted * 2)
-      let incoming = recent.filter { $0.direction == .incoming }.suffix(wanted)
-      result += incoming.map { SiriMessage(message: $0, in: conversation) }
+      let unread = try await unreadMessages(in: conversation, store: scope.store)
+      result += unread.map { SiriMessage(message: $0, in: conversation) }
     }
     return Array(result.sorted { $0.date < $1.date }.suffix(Self.readAloudLimit))
   }
@@ -132,32 +133,52 @@ struct SiriConversationResolver {
     return Array(result.sorted { $0.date < $1.date }.suffix(Self.readAloudLimit))
   }
 
-  /// Clears unread state for the conversations owning these message ids, the
-  /// same bookkeeping opening the chat performs, then refreshes the Chats list
-  /// and badge. Returns whether any id matched a message on the current radio.
+  /// Marks these messages, and any before them, read: the same bookkeeping
+  /// opening the chat performs, then refreshes the Chats list and badge.
+  /// Messages after them stay unread, because Siri reads oldest first and can be
+  /// interrupted. Returns whether any id matched a message on the current radio.
   func markRead(messageIDs: [UUID]) async throws -> Bool {
     guard let appState = bridge.appState,
           let scope = currentRadioScope(bridge) else { return false }
     let store = scope.store
+    let readIDs = Set(messageIDs)
     var matched = false
-    var clearedContacts = Set<UUID>()
-    var clearedChannels = Set<UInt8>()
-    for id in messageIDs {
+    var contactIDs = Set<UUID>()
+    var channelIndices = Set<UInt8>()
+    for id in readIDs {
       guard let message = try await store.fetchMessage(id: id),
             message.radioID == scope.radioID else { continue }
       matched = true
       try await store.markMessageAsRead(id: id)
-      if let contactID = message.contactID, clearedContacts.insert(contactID).inserted {
-        try await store.clearUnreadCount(contactID: contactID)
-        try await store.clearUnreadMentionCount(contactID: contactID)
-        await appState.services?.notificationService.removeDeliveredNotifications(forContactID: contactID)
-      } else if let index = message.channelIndex, clearedChannels.insert(index).inserted {
-        try await store.clearChannelUnreadCount(radioID: scope.radioID, index: index)
-        await appState.services?.notificationService.removeDeliveredNotifications(
-          forChannelIndex: index,
-          radioID: scope.radioID
-        )
+      if let contactID = message.contactID {
+        contactIDs.insert(contactID)
+      } else if let index = message.channelIndex {
+        channelIndices.insert(index)
       }
+    }
+    for contactID in contactIDs {
+      guard let contact = try await store.fetchContact(id: contactID),
+            let left = try await unreadCount(in: SiriConversation(contact: contact), after: readIDs, store: store) else { continue }
+      try await store.clearUnreadCount(contactID: contactID)
+      for _ in 0..<left {
+        try await store.incrementUnreadCount(contactID: contactID)
+      }
+      guard left == 0 else { continue }
+      try await store.clearUnreadMentionCount(contactID: contactID)
+      await appState.services?.notificationService.removeDeliveredNotifications(forContactID: contactID)
+    }
+    for index in channelIndices {
+      guard let channel = try await store.fetchChannel(radioID: scope.radioID, index: index),
+            let left = try await unreadCount(in: SiriConversation(channel: channel), after: readIDs, store: store) else { continue }
+      try await store.clearChannelUnreadCount(radioID: scope.radioID, index: index)
+      for _ in 0..<left {
+        try await store.incrementChannelUnreadCount(channelID: channel.id)
+      }
+      guard left == 0 else { continue }
+      await appState.services?.notificationService.removeDeliveredNotifications(
+        forChannelIndex: index,
+        radioID: scope.radioID
+      )
     }
     if matched {
       await appState.services?.notificationService.updateBadgeCount()
@@ -167,6 +188,25 @@ struct SiriConversationResolver {
   }
 
   // MARK: - Private
+
+  /// The conversation's unread incoming messages, oldest first, up to `readAloudLimit`.
+  private func unreadMessages(in conversation: SiriConversation, store: PersistenceStore) async throws -> [MessageDTO] {
+    let wanted = min(conversation.unreadCount, Self.readAloudLimit)
+    let recent = try await recentMessages(in: conversation, store: store, limit: wanted * 2)
+    return recent.filter { $0.direction == .incoming }.suffix(wanted)
+  }
+
+  /// How many unread messages came after the last one read. `nil` when none of the
+  /// messages read was unread, so there is nothing to clear.
+  private func unreadCount(
+    in conversation: SiriConversation,
+    after readIDs: Set<UUID>,
+    store: PersistenceStore
+  ) async throws -> Int? {
+    let unread = try await unreadMessages(in: conversation, store: store)
+    guard let last = unread.lastIndex(where: { readIDs.contains($0.id) }) else { return nil }
+    return unread.count - 1 - last
+  }
 
   private func recentMessages(
     in conversation: SiriConversation,
