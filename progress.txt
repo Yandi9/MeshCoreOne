@@ -1,2 +1,2 @@
-3 minutes
-/Users/runner/work/_temp/build.txt:     7343 lines, SwiftCompile normal arm64 Compiling\ RxLogViewModel.swift,\ SNRQuality+Color.swift,\ SavePathRowView.swift,\ SavedPathDetailView.swift,\ SavedPathDetailViewModel.swift,\ SavedPathRow.swift,\ SavedPath
+4 minutes
+/Users/runner/work/_temp/build.txt:     8685 lines, SwiftCompile normal arm64 Compiling\ PointsSummarySectionView.swift,\ PresetLocationPolicy.swift,\ PresetLocationSection.swift,\ PresetLocationSession.swift,\ PresetLocationView.swift,\ PresetStepView
