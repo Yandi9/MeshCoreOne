@@ -1,3 +1,4 @@
+import MC1Services
 import SwiftUI
 import UserNotifications
 
@@ -35,7 +36,7 @@ struct NotificationSettingsView: View {
 
   private func requestAuthorization() async {
     _ = try? await UNUserNotificationCenter.current()
-      .requestAuthorization(options: [.alert, .sound, .badge])
+      .requestAuthorization(options: NotificationService.authorizationOptions)
     await refreshAuthorizationStatus()
   }
 }

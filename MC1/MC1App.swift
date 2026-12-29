@@ -150,10 +150,10 @@ struct MC1App: App {
               if ProcessInfo.processInfo.launchRoute != nil {
                 appState.onboarding.hasCompletedOnboarding = true
               }
-              await appState.initialize()
+              await appState.startIfNeeded()
             }
           #else
-            await appState.initialize()
+            await appState.startIfNeeded()
           #endif
 
           await runInitialForegroundReconciliationIfNeeded()

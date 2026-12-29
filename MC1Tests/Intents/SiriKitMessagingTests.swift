@@ -136,7 +136,7 @@ struct SiriKitMessagingTests {
 
   @Test func `no current radio yields no conversations`() async throws {
     let bridge = IntentBridge()
-    bridge.adopt(AppState(defaults: UserDefaults(suiteName: UUID().uuidString)!))
+    try bridge.adopt(AppState(defaults: #require(UserDefaults(suiteName: UUID().uuidString))))
 
     #expect(try await SiriConversationResolver(bridge: bridge).conversations().isEmpty)
   }
@@ -232,9 +232,9 @@ struct SiriKitMessagingTests {
     #expect(response.messages?.first?.conversationIdentifier == aliceID)
   }
 
-  @Test func `search without a radio asks to open the app`() async {
+  @Test func `search without a radio asks to open the app`() async throws {
     let bridge = IntentBridge()
-    bridge.adopt(AppState(defaults: UserDefaults(suiteName: UUID().uuidString)!))
+    try bridge.adopt(AppState(defaults: #require(UserDefaults(suiteName: UUID().uuidString))))
 
     let response = await SearchForMessagesIntentHandler(bridge: bridge).handle(intent: INSearchForMessagesIntent())
 

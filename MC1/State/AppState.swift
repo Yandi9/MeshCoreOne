@@ -270,6 +270,11 @@ final class AppState {
   /// Incremented when conversations data changes. Views observe this to reload chat lists.
   private(set) var conversationsVersion: Int = 0
 
+  /// Count every change, even while the phone app is in the background, where
+  /// `conversationsVersion` and `contactsVersion` wait. The CarPlay lists observe these.
+  private(set) var conversationsRevision = 0
+  private(set) var contactsRevision = 0
+
   @ObservationIgnored private var pendingConversationsRefresh = false
   @ObservationIgnored private var pendingContactsRefresh = false
   @ObservationIgnored private var unreadRefreshGeneration: UInt64 = 0
@@ -293,6 +298,7 @@ final class AppState {
   func refreshConversations() -> Task<Void, Never> {
     unreadRefreshGeneration &+= 1
     let generation = unreadRefreshGeneration
+    conversationsRevision += 1
     if isInForeground {
       conversationsVersion += 1
     } else {
@@ -317,6 +323,7 @@ final class AppState {
   }
 
   func noteContactsChanged() {
+    contactsRevision += 1
     if isInForeground {
       contactsVersion += 1
     } else {
@@ -342,6 +349,8 @@ final class AppState {
   func notifyDataRestored() -> Task<Void, Never> {
     contactsVersion += 1
     conversationsVersion += 1
+    contactsRevision += 1
+    conversationsRevision += 1
     loadPersistedRegionSelection()
     themeService.refreshFromUserDefaults()
     quickRepliesStore.refreshFromUserDefaults()
@@ -757,6 +766,15 @@ final class AppState {
   }
 
   // MARK: - Lifecycle
+
+  @ObservationIgnored private var startTask: Task<Void, Never>?
+
+  /// Runs `initialize()` once, whether the phone window or the CarPlay screen opens first.
+  func startIfNeeded() async {
+    let task = startTask ?? Task { await initialize() }
+    startTask = task
+    await task.value
+  }
 
   /// Initialize on app launch
   func initialize() async {

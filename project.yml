@@ -74,7 +74,12 @@ targets:
     settings:
       base:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+        # MC1-CarPlay.entitlements adds com.apple.developer.carplay-communication, which Apple
+        # must first approve for this App ID (developer.apple.com/carplay). A device build signed
+        # with it before then fails, so only the simulator uses it. After approval, use it here
+        # too and delete the simulator line; until then the CarPlay screen stays hidden on devices.
         CODE_SIGN_ENTITLEMENTS: MC1/MC1.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": MC1/MC1-CarPlay.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: 1.9.0
         CURRENT_PROJECT_VERSION: 1

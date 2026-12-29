@@ -894,6 +894,23 @@
 /* Button to open system settings */
 "notifications.openSettings" = "설정 열기";
 
+// MARK: - Siri
+
+/* Section header for Siri messaging settings */
+"siri.header" = "Siri";
+
+/* Button that asks for permission to use Siri for messages */
+"siri.enable" = "Siri 허용";
+
+/* Shown when Siri access is granted */
+"siri.enabled" = "Siri 허용됨";
+
+/* Shown when Siri access was declined or is restricted */
+"siri.disabled" = "Siri 허용 안 됨";
+
+/* Footer explaining what Siri can do with mesh messages */
+"siri.footer" = "Siri에게 메시 메시지를 보내거나 읽어 달라고 하고, 알려주는 알림에 손대지 않고 답장하세요.";
+
 /* Message shown when device not connected */
 /* Footer for notifications navigation row */
 // MARK: - Radio Preset Section

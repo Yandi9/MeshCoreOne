@@ -854,6 +854,23 @@
 /* Button to open system settings */
 "notifications.openSettings" = "Open Instellingen";
 
+// MARK: - Siri
+
+/* Section header for Siri messaging settings */
+"siri.header" = "Siri";
+
+/* Button that asks for permission to use Siri for messages */
+"siri.enable" = "Sta Siri toe";
+
+/* Shown when Siri access is granted */
+"siri.enabled" = "Siri toegestaan";
+
+/* Shown when Siri access was declined or is restricted */
+"siri.disabled" = "Siri niet toegestaan";
+
+/* Footer explaining what Siri can do with mesh messages */
+"siri.footer" = "Vraag Siri om handsfree je meshberichten te versturen of voor te lezen, en beantwoord aangekondigde meldingen.";
+
 /* Message shown when device not connected */
 /* Footer for notifications navigation row */
 // MARK: - Radio Preset Section

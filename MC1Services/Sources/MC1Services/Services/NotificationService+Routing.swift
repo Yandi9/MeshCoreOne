@@ -116,21 +116,21 @@ public extension NotificationService {
       identifier: NotificationCategory.directMessage.rawValue,
       actions: [replyAction, markReadAction],
       intentIdentifiers: [],
-      options: [.customDismissAction]
+      options: [.customDismissAction, .allowInCarPlay]
     )
 
     let channelMessageCategory = UNNotificationCategory(
       identifier: NotificationCategory.channelMessage.rawValue,
       actions: [replyAction, markReadAction],
       intentIdentifiers: [],
-      options: [.customDismissAction]
+      options: [.customDismissAction, .allowInCarPlay]
     )
 
     let roomMessageCategory = UNNotificationCategory(
       identifier: NotificationCategory.roomMessage.rawValue,
       actions: [markReadAction],
       intentIdentifiers: [],
-      options: [.customDismissAction]
+      options: [.customDismissAction, .allowInCarPlay]
     )
 
     let reactionCategory = UNNotificationCategory(

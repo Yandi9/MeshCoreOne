@@ -654,3 +654,56 @@
 
 /* Location: KeyGenerationError+UserFacingMessage.swift - Key data is not a valid Ed25519 expanded private key */
 "error.keyGeneration.invalidKey" = "유효한 Ed25519 개인 키가 아닙니다.";
+
+// MARK: - CarPlay
+
+/* CarPlay tab listing direct-message conversations */
+"carplay.tab.chats" = "채팅";
+
+/* CarPlay tab listing channel conversations */
+"carplay.tab.channels" = "채널";
+
+/* CarPlay tab listing mesh nodes with a position, closest first */
+"carplay.tab.nearby" = "주변";
+
+/* CarPlay empty state when the radio has no direct-message conversations */
+"carplay.empty.chats" = "채팅 없음";
+
+/* CarPlay empty state when the radio has no channels */
+"carplay.empty.channels" = "채널 없음";
+
+/* CarPlay empty state when no node has a position */
+"carplay.empty.nearby" = "위치가 있는 노드 없음";
+
+/* CarPlay row shown when no radio has been paired or selected */
+"carplay.noRadio" = "연결된 무선 기기 없음";
+
+/* CarPlay list header when the radio is not connected; sends are unavailable until it reconnects */
+"carplay.radioDisconnected" = "무선 기기 연결 끊김";
+
+/* CarPlay row detail with the conversation's unread count. %d is the count. */
+"carplay.unread" = "읽지 않음 %d개";
+
+/* Compass abbreviation for north, shown after a distance: "3 mi N" */
+"carplay.direction.north" = "북";
+
+/* Compass abbreviation for northeast, shown after a distance: "3 mi NE" */
+"carplay.direction.northEast" = "북동";
+
+/* Compass abbreviation for east, shown after a distance: "3 mi E" */
+"carplay.direction.east" = "동";
+
+/* Compass abbreviation for southeast, shown after a distance: "3 mi SE" */
+"carplay.direction.southEast" = "남동";
+
+/* Compass abbreviation for south, shown after a distance: "3 mi S" */
+"carplay.direction.south" = "남";
+
+/* Compass abbreviation for southwest, shown after a distance: "3 mi SW" */
+"carplay.direction.southWest" = "남서";
+
+/* Compass abbreviation for west, shown after a distance: "3 mi W" */
+"carplay.direction.west" = "서";
+
+/* Compass abbreviation for northwest, shown after a distance: "3 mi NW" */
+"carplay.direction.northWest" = "북서";

@@ -2700,17 +2700,39 @@ public enum L10n {
       public static func unread(_ p1: Int) -> String {
         return L10n.tr("Localizable", "carplay.unread", p1, fallback: "%d unread")
       }
+      public enum Direction {
+        /// Compass abbreviation for east, shown after a distance: "3 mi E"
+        public static let east = L10n.tr("Localizable", "carplay.direction.east", fallback: "E")
+        /// Compass abbreviation for north, shown after a distance: "3 mi N"
+        public static let north = L10n.tr("Localizable", "carplay.direction.north", fallback: "N")
+        /// Compass abbreviation for northeast, shown after a distance: "3 mi NE"
+        public static let northEast = L10n.tr("Localizable", "carplay.direction.northEast", fallback: "NE")
+        /// Compass abbreviation for northwest, shown after a distance: "3 mi NW"
+        public static let northWest = L10n.tr("Localizable", "carplay.direction.northWest", fallback: "NW")
+        /// Compass abbreviation for south, shown after a distance: "3 mi S"
+        public static let south = L10n.tr("Localizable", "carplay.direction.south", fallback: "S")
+        /// Compass abbreviation for southeast, shown after a distance: "3 mi SE"
+        public static let southEast = L10n.tr("Localizable", "carplay.direction.southEast", fallback: "SE")
+        /// Compass abbreviation for southwest, shown after a distance: "3 mi SW"
+        public static let southWest = L10n.tr("Localizable", "carplay.direction.southWest", fallback: "SW")
+        /// Compass abbreviation for west, shown after a distance: "3 mi W"
+        public static let west = L10n.tr("Localizable", "carplay.direction.west", fallback: "W")
+      }
       public enum Empty {
         /// CarPlay empty state when the radio has no channels
         public static let channels = L10n.tr("Localizable", "carplay.empty.channels", fallback: "No Channels")
         /// CarPlay empty state when the radio has no direct-message conversations
         public static let chats = L10n.tr("Localizable", "carplay.empty.chats", fallback: "No Chats")
+        /// CarPlay empty state when no node has a position
+        public static let nearby = L10n.tr("Localizable", "carplay.empty.nearby", fallback: "No Nodes With a Location")
       }
       public enum Tab {
         /// CarPlay tab listing channel conversations
         public static let channels = L10n.tr("Localizable", "carplay.tab.channels", fallback: "Channels")
         /// CarPlay tab listing direct-message conversations
         public static let chats = L10n.tr("Localizable", "carplay.tab.chats", fallback: "Chats")
+        /// CarPlay tab listing mesh nodes with a position, closest first
+        public static let nearby = L10n.tr("Localizable", "carplay.tab.nearby", fallback: "Nearby")
       }
     }
     public enum Common {

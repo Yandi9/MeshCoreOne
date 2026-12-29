@@ -1,4 +1,5 @@
 @preconcurrency import CoreLocation
+import MC1Services
 import UserNotifications
 
 /// Coordinator for managing Location and Notification permission requests and state observation.
@@ -31,7 +32,7 @@ final class PermissionsCoordinator: NSObject, CLLocationManagerDelegate {
     Task {
       do {
         let granted = try await UNUserNotificationCenter.current().requestAuthorization(
-          options: [.alert, .sound, .badge]
+          options: NotificationService.authorizationOptions
         )
         notificationAuthorization = granted ? .authorized : .denied
       } catch {

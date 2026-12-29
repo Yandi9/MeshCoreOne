@@ -142,7 +142,7 @@ final class SendMessageIntentHandler: NSObject, INSendMessageIntentHandling, Sen
 
   @MainActor
   private func lookUp(name: String) async -> [SiriConversation] {
-    (try? await SiriConversationResolver(bridge: bridge).conversations(named: name)) ?? []
+    await (try? SiriConversationResolver(bridge: bridge).conversations(named: name)) ?? []
   }
 
   // MARK: - INPerson mapping

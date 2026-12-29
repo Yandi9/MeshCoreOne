@@ -889,6 +889,23 @@
 /* Button to open system settings */
 "notifications.openSettings" = "打开设置";
 
+// MARK: - Siri
+
+/* Section header for Siri messaging settings */
+"siri.header" = "Siri";
+
+/* Button that asks for permission to use Siri for messages */
+"siri.enable" = "允许使用 Siri";
+
+/* Shown when Siri access is granted */
+"siri.enabled" = "已允许 Siri";
+
+/* Shown when Siri access was declined or is restricted */
+"siri.disabled" = "未允许 Siri";
+
+/* Footer explaining what Siri can do with mesh messages */
+"siri.footer" = "让 Siri 免手动发送或朗读您的网格消息，并回复播报的通知。";
+
 /* Message shown when device not connected */
 /* Footer for notifications navigation row */
 // MARK: - Radio Preset Section

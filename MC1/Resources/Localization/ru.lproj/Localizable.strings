@@ -656,3 +656,56 @@
 
 /* Location: KeyGenerationError+UserFacingMessage.swift - Key data is not a valid Ed25519 expanded private key */
 "error.keyGeneration.invalidKey" = "Ключ не является допустимым закрытым ключом Ed25519.";
+
+// MARK: - CarPlay
+
+/* CarPlay tab listing direct-message conversations */
+"carplay.tab.chats" = "Чаты";
+
+/* CarPlay tab listing channel conversations */
+"carplay.tab.channels" = "Каналы";
+
+/* CarPlay tab listing mesh nodes with a position, closest first */
+"carplay.tab.nearby" = "Рядом";
+
+/* CarPlay empty state when the radio has no direct-message conversations */
+"carplay.empty.chats" = "Нет чатов";
+
+/* CarPlay empty state when the radio has no channels */
+"carplay.empty.channels" = "Нет каналов";
+
+/* CarPlay empty state when no node has a position */
+"carplay.empty.nearby" = "Нет узлов с координатами";
+
+/* CarPlay row shown when no radio has been paired or selected */
+"carplay.noRadio" = "Рация не подключена";
+
+/* CarPlay list header when the radio is not connected; sends are unavailable until it reconnects */
+"carplay.radioDisconnected" = "Рация отключена";
+
+/* CarPlay row detail with the conversation's unread count. %d is the count. */
+"carplay.unread" = "%d непрочитанных";
+
+/* Compass abbreviation for north, shown after a distance: "3 mi N" */
+"carplay.direction.north" = "С";
+
+/* Compass abbreviation for northeast, shown after a distance: "3 mi NE" */
+"carplay.direction.northEast" = "СВ";
+
+/* Compass abbreviation for east, shown after a distance: "3 mi E" */
+"carplay.direction.east" = "В";
+
+/* Compass abbreviation for southeast, shown after a distance: "3 mi SE" */
+"carplay.direction.southEast" = "ЮВ";
+
+/* Compass abbreviation for south, shown after a distance: "3 mi S" */
+"carplay.direction.south" = "Ю";
+
+/* Compass abbreviation for southwest, shown after a distance: "3 mi SW" */
+"carplay.direction.southWest" = "ЮЗ";
+
+/* Compass abbreviation for west, shown after a distance: "3 mi W" */
+"carplay.direction.west" = "З";
+
+/* Compass abbreviation for northwest, shown after a distance: "3 mi NW" */
+"carplay.direction.northWest" = "СЗ";

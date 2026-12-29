@@ -663,11 +663,17 @@
 /* CarPlay tab listing channel conversations */
 "carplay.tab.channels" = "Channels";
 
+/* CarPlay tab listing mesh nodes with a position, closest first */
+"carplay.tab.nearby" = "Nearby";
+
 /* CarPlay empty state when the radio has no direct-message conversations */
 "carplay.empty.chats" = "No Chats";
 
 /* CarPlay empty state when the radio has no channels */
 "carplay.empty.channels" = "No Channels";
+
+/* CarPlay empty state when no node has a position */
+"carplay.empty.nearby" = "No Nodes With a Location";
 
 /* CarPlay row shown when no radio has been paired or selected */
 "carplay.noRadio" = "No Radio Connected";
@@ -677,3 +683,27 @@
 
 /* CarPlay row detail with the conversation's unread count. %d is the count. */
 "carplay.unread" = "%d unread";
+
+/* Compass abbreviation for north, shown after a distance: "3 mi N" */
+"carplay.direction.north" = "N";
+
+/* Compass abbreviation for northeast, shown after a distance: "3 mi NE" */
+"carplay.direction.northEast" = "NE";
+
+/* Compass abbreviation for east, shown after a distance: "3 mi E" */
+"carplay.direction.east" = "E";
+
+/* Compass abbreviation for southeast, shown after a distance: "3 mi SE" */
+"carplay.direction.southEast" = "SE";
+
+/* Compass abbreviation for south, shown after a distance: "3 mi S" */
+"carplay.direction.south" = "S";
+
+/* Compass abbreviation for southwest, shown after a distance: "3 mi SW" */
+"carplay.direction.southWest" = "SW";
+
+/* Compass abbreviation for west, shown after a distance: "3 mi W" */
+"carplay.direction.west" = "W";
+
+/* Compass abbreviation for northwest, shown after a distance: "3 mi NW" */
+"carplay.direction.northWest" = "NW";

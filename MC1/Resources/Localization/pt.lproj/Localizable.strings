@@ -654,3 +654,56 @@
 
 /* Location: KeyGenerationError+UserFacingMessage.swift - Key data is not a valid Ed25519 expanded private key */
 "error.keyGeneration.invalidKey" = "A chave não é uma chave privada Ed25519 válida.";
+
+// MARK: - CarPlay
+
+/* CarPlay tab listing direct-message conversations */
+"carplay.tab.chats" = "Conversas";
+
+/* CarPlay tab listing channel conversations */
+"carplay.tab.channels" = "Canais";
+
+/* CarPlay tab listing mesh nodes with a position, closest first */
+"carplay.tab.nearby" = "Perto";
+
+/* CarPlay empty state when the radio has no direct-message conversations */
+"carplay.empty.chats" = "Sem conversas";
+
+/* CarPlay empty state when the radio has no channels */
+"carplay.empty.channels" = "Sem canais";
+
+/* CarPlay empty state when no node has a position */
+"carplay.empty.nearby" = "Sem nós com localização";
+
+/* CarPlay row shown when no radio has been paired or selected */
+"carplay.noRadio" = "Nenhum rádio ligado";
+
+/* CarPlay list header when the radio is not connected; sends are unavailable until it reconnects */
+"carplay.radioDisconnected" = "Rádio desligado";
+
+/* CarPlay row detail with the conversation's unread count. %d is the count. */
+"carplay.unread" = "%d por ler";
+
+/* Compass abbreviation for north, shown after a distance: "3 mi N" */
+"carplay.direction.north" = "N";
+
+/* Compass abbreviation for northeast, shown after a distance: "3 mi NE" */
+"carplay.direction.northEast" = "NE";
+
+/* Compass abbreviation for east, shown after a distance: "3 mi E" */
+"carplay.direction.east" = "E";
+
+/* Compass abbreviation for southeast, shown after a distance: "3 mi SE" */
+"carplay.direction.southEast" = "SE";
+
+/* Compass abbreviation for south, shown after a distance: "3 mi S" */
+"carplay.direction.south" = "S";
+
+/* Compass abbreviation for southwest, shown after a distance: "3 mi SW" */
+"carplay.direction.southWest" = "SO";
+
+/* Compass abbreviation for west, shown after a distance: "3 mi W" */
+"carplay.direction.west" = "O";
+
+/* Compass abbreviation for northwest, shown after a distance: "3 mi NW" */
+"carplay.direction.northWest" = "NO";

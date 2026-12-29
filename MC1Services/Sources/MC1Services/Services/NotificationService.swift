@@ -165,12 +165,16 @@ public final class NotificationService {
 
   // MARK: - Authorization
 
+  /// Everything the app asks for when it requests notification permission. `.carPlay`
+  /// lets message alerts appear on the car's screen, where iOS hides the message text.
+  public nonisolated static let authorizationOptions: UNAuthorizationOptions = [.alert, .sound, .badge, .carPlay]
+
   /// Requests notification authorization.
   @discardableResult
   public func requestAuthorization() async -> Bool {
     do {
-      let options: UNAuthorizationOptions = [.alert, .sound, .badge]
-      let granted = try await UNUserNotificationCenter.current().requestAuthorization(options: options)
+      let granted = try await UNUserNotificationCenter.current()
+        .requestAuthorization(options: Self.authorizationOptions)
       isAuthorized = granted
       authorizationStatus = granted ? .authorized : .denied
       return granted
