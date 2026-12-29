@@ -4,3 +4,6 @@ Screen 3 power state set to on
 ./lib.sh: line 3: 65213 Terminated: 15          "$@"
 enabled 1
 ./lib.sh: line 3: 66285 Terminated: 15          "$@"
+64305	0	com.apple.carkitd
+65685	0	com.apple.CarPlayApp
+io.pocketmeshtest.app: 67547
