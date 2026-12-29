@@ -97,6 +97,15 @@ public extension NotificationService {
     return [.banner, .sound, .badge]
   }
 
+  /// Messages also show on the car's screen. macOS, where the package tests run, has no such option.
+  private static var messageCategoryOptions: UNNotificationCategoryOptions {
+    #if os(macOS)
+      [.customDismissAction]
+    #else
+      [.customDismissAction, .allowInCarPlay]
+    #endif
+  }
+
   static func registerCategories(stringProvider: (any NotificationStringProvider)? = nil) {
     let replyAction = UNTextInputNotificationAction(
       identifier: NotificationAction.reply.rawValue,
@@ -116,21 +125,21 @@ public extension NotificationService {
       identifier: NotificationCategory.directMessage.rawValue,
       actions: [replyAction, markReadAction],
       intentIdentifiers: [],
-      options: [.customDismissAction, .allowInCarPlay]
+      options: messageCategoryOptions
     )
 
     let channelMessageCategory = UNNotificationCategory(
       identifier: NotificationCategory.channelMessage.rawValue,
       actions: [replyAction, markReadAction],
       intentIdentifiers: [],
-      options: [.customDismissAction, .allowInCarPlay]
+      options: messageCategoryOptions
     )
 
     let roomMessageCategory = UNNotificationCategory(
       identifier: NotificationCategory.roomMessage.rawValue,
       actions: [markReadAction],
       intentIdentifiers: [],
-      options: [.customDismissAction, .allowInCarPlay]
+      options: messageCategoryOptions
     )
 
     let reactionCategory = UNNotificationCategory(
