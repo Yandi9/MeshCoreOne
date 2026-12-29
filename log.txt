@@ -1,1 +1,29 @@
-exit 0
+== who mentions it
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/SimulatorKit.framework/Versions/A/SimulatorKit
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/_CodeSignature/CodeResources
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/_CodeSignature/CodeResources
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/MacOS/CarPlaySimulator
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Resources/VehicleConfigs/VehicleDataConfigs/Navigation/Navigation.vdc.json
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Resources/Assets.car
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Frameworks/iAP2MessageKit.framework/Versions/A/iAP2MessageKit
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Frameworks/iAP2MessageKit.framework/Versions/A/Resources/version.plist
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Frameworks/iAP2MessageKit.framework/Versions/A/Resources/iap2messages-internal.i2mspecarchive
+/Applications/Xcode_27.1.app/Contents/PlugIns/IDEXCStringsSupport.framework/Versions/A/Resources/Skills/translation/references/styleguide_ko.md.packaged
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/CoreSimulator
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/xros/usr/libexec/CoreSimulatorBridge
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/xros/Library/Frameworks/SimulatorHID.framework/SimulatorHID
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/watchos/usr/libexec/CoreSimulatorBridge
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/iphoneos/usr/libexec/CoreSimulatorBridge
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/iphoneos/Library/Frameworks/SimulatorHID.framework/SimulatorHID
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/Platforms/appletvos/usr/libexec/CoreSimulatorBridge
+/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl
+/Users/runner/work/_temp/derived/SDKExplicitPrecompiledModules/CarPlay-6YUJ86EYY5WGEHBHC1DP8FANF.pcm
+/Users/runner/work/_temp/carplay/MC1/CarPlay
+/Users/runner/work/_temp/carplay/MC1/CarPlay/CarPlayNearbyTab.swift
+/Users/runner/work/_temp/carplay/MC1/CarPlay/CarPlaySceneDelegate.swift
+/Users/runner/work/_temp/carplay/MC1/MC1-CarPlay.entitlements
+/Users/runner/work/_temp/carplay/MC1Tests/CarPlay
+/Users/runner/work/_temp/carplay/MC1Tests/CarPlay/CarPlayNearbyTabTests.swift
+/Users/runner/work/_temp/carplay/MC1Tests/CarPlay/CarPlayRefreshTests.swift
+/System/Library/PrivateFrameworks/SiriMailInternal.framework/Versions/A/Resources/Templates/dialog/ReadMail.catfamily/UnsupportedLockedInCarPlay.cat
+/System/Library/PrivateFrameworks/SiriPlaybackControlIntents.framework/Versions/A/Resources/Templates/dialog/VolumeControls.catfamily/VolumeLevelUnsupportedOnCarPlay.cat
