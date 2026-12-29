@@ -1,1 +1,1 @@
-bash carplay.sh
+bash diag.sh
