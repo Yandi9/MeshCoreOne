@@ -57,6 +57,27 @@ final class AppleMapsBasemap {
     static let maximumAttempts = 10
     /// Fraction of the shorter side between the map center and each measured point.
     static let sampleOffset = 0.25
+    /// Largest rotation error left uncorrected, in radians: about half a point at the corner of a phone screen.
+    static let rotationTolerance = 0.001
+  }
+
+  /// The line between two points north and south of the center, as each map draws it.
+  private struct Sample {
+    let expected: CGVector
+    let measured: CGVector
+
+    /// How much larger MapKit draws the map than MapLibre does; 1 when they match.
+    var scale: Double {
+      hypot(measured.dx, measured.dy) / hypot(expected.dx, expected.dy)
+    }
+
+    /// Turn, in radians, that brings MapKit's line onto MapLibre's.
+    var rotation: Double {
+      atan2(
+        measured.dx * expected.dy - measured.dy * expected.dx,
+        measured.dx * expected.dx + measured.dy * expected.dy
+      )
+    }
   }
 
   /// Largest share of the view height the legal label may be lifted by.
@@ -77,6 +98,9 @@ final class AppleMapsBasemap {
   var isDarkMode = false {
     didSet { mapView.overrideUserInterfaceStyle = isDarkMode ? .dark : .light }
   }
+
+  /// True while MapKit does not take the camera's heading. It always faces north when zoomed far out.
+  private(set) var isFacingNorthOnly = false
 
   /// MapKit's eye distance expressed in screen points. It depends only on the view's layout, so
   /// multiplying by meters per screen point gives the camera distance for any zoom and latitude.
@@ -119,6 +143,8 @@ final class AppleMapsBasemap {
     )
     guard layout != lastLayout else { return }
     lastLayout = layout
+    // A view's frame is undefined while it is turned.
+    mapView.transform = .identity
     mapView.frame = layout.bounds
     mapView.layoutMargins = layout.margins
     mapView.layoutIfNeeded()
@@ -154,7 +180,8 @@ final class AppleMapsBasemap {
   func align(with map: MLNMapView, isSettled: Bool = false) {
     guard map.bounds.width > 1, map.bounds.height > 1, eyeDistanceInPoints > 0,
           let viewport = Self.viewport(of: map) else { return }
-    if viewport != lastViewport {
+    let didMove = viewport != lastViewport
+    if didMove {
       lastViewport = viewport
       apply(viewport)
     }
@@ -163,6 +190,9 @@ final class AppleMapsBasemap {
     } else if !isCalibrated, calibrationAttempts < Calibration.maximumAttempts {
       calibrationAttempts += 1
       calibrate(viewport, against: map)
+    }
+    if didMove || isSettled {
+      matchRotation(viewport, against: map)
     }
   }
 
@@ -189,10 +219,21 @@ final class AppleMapsBasemap {
     mapView.setCamera(camera, animated: false)
   }
 
+  /// Turns the whole view by whatever part of the heading MapKit did not take, so pins stay on their
+  /// places while the user rotates a map that is zoomed far out.
+  private func matchRotation(_ viewport: Viewport, against map: MLNMapView) {
+    let rotation = viewport.heading == 0 ? 0 : measure(viewport, against: map)?.rotation ?? 0
+    isFacingNorthOnly = abs(rotation) > Calibration.rotationTolerance
+    let transform = isFacingNorthOnly ? CGAffineTransform(rotationAngle: rotation) : .identity
+    if mapView.transform != transform {
+      mapView.transform = transform
+    }
+  }
+
   /// Corrects `eyeDistanceInPoints` from what MapKit actually shows. A correction that does not bring the
   /// maps closer is undone, so a camera MapKit refuses or has not applied yet cannot skew later frames.
   private func calibrate(_ viewport: Viewport, against map: MLNMapView) {
-    guard let scale = measuredScale(viewport, against: map) else { return }
+    guard let scale = measure(viewport, against: map)?.scale else { return }
     guard abs(scale - 1) > Calibration.scaleTolerance else {
       isCalibrated = true
       return
@@ -201,7 +242,7 @@ final class AppleMapsBasemap {
     eyeDistanceInPoints *= scale
     apply(viewport)
 
-    if let corrected = measuredScale(viewport, against: map), abs(corrected - 1) < abs(scale - 1) {
+    if let corrected = measure(viewport, against: map)?.scale, abs(corrected - 1) < abs(scale - 1) {
       isCalibrated = abs(corrected - 1) <= Calibration.scaleTolerance
     } else {
       eyeDistanceInPoints = previous
@@ -209,8 +250,8 @@ final class AppleMapsBasemap {
     }
   }
 
-  /// How much larger MapKit draws the map than MapLibre does; 1 when they match.
-  private func measuredScale(_ viewport: Viewport, against map: MLNMapView) -> Double? {
+  /// Compares what both maps show around the center. Nil when either map cannot be measured yet.
+  private func measure(_ viewport: Viewport, against map: MLNMapView) -> Sample? {
     let offsetInPoints = Double(min(map.bounds.width, map.bounds.height)) * Calibration.sampleOffset
     let offset = offsetInPoints * viewport.mapPointsPerPoint
     let center = MKMapPoint(viewport.center)
@@ -219,16 +260,15 @@ final class AppleMapsBasemap {
     let south = MKMapPoint(x: center.x, y: center.y + offset).coordinate
     guard CLLocationCoordinate2DIsValid(north), CLLocationCoordinate2DIsValid(south) else { return nil }
 
-    let expected = Self.distance(map.convert(north, toPointTo: map), map.convert(south, toPointTo: map))
-    let measured = Self.distance(
-      mapView.convert(north, toPointTo: mapView),
-      mapView.convert(south, toPointTo: mapView)
+    let sample = Sample(
+      expected: Self.line(map.convert(north, toPointTo: map), map.convert(south, toPointTo: map)),
+      measured: Self.line(mapView.convert(north, toPointTo: mapView), mapView.convert(south, toPointTo: mapView))
     )
-    guard expected.isFinite, measured.isFinite, expected > 0, measured > 0 else { return nil }
-    return measured / expected
+    guard sample.scale.isFinite, sample.scale > 0, sample.rotation.isFinite else { return nil }
+    return sample
   }
 
-  private static func distance(_ a: CGPoint, _ b: CGPoint) -> Double {
-    hypot(Double(a.x - b.x), Double(a.y - b.y))
+  private static func line(_ start: CGPoint, _ end: CGPoint) -> CGVector {
+    CGVector(dx: end.x - start.x, dy: end.y - start.y)
   }
 }

@@ -108,6 +108,10 @@ struct AppleMapsBasemapTests {
     (26.37, -80.1, 15.0, 37.0),
     (-33.9, 151.2, 6.0, 210.0),
     (0.0, 170.0, 5.0, 90.0),
+    (0.0, 170.0, 5.0, 0.0),
+    (47.6, -122.33, 3.0, 0.0),
+    (47.6, -122.33, 7.0, 45.0),
+    (47.6, -122.33, 9.0, 45.0),
     (26.37, -80.1, 19.0, 0.0),
   ])
   func `both maps draw a coordinate at the same point`(
@@ -125,10 +129,46 @@ struct AppleMapsBasemapTests {
     for fraction in [(0.1, 0.1), (0.9, 0.1), (0.5, 0.5), (0.1, 0.9), (0.9, 0.9)] {
       let point = CGPoint(x: host.mapView.bounds.width * fraction.0, y: host.mapView.bounds.height * fraction.1)
       let coordinate = host.mapView.convert(point, toCoordinateFrom: host.mapView)
-      let applePoint = basemap.mapView.convert(coordinate, toPointTo: basemap.mapView)
-      #expect(abs(applePoint.x - point.x) < Self.alignmentTolerance)
-      #expect(abs(applePoint.y - point.y) < Self.alignmentTolerance)
+      let applePoint = Self.point(for: coordinate, on: basemap, in: host.mapView)
+      let offset = hypot(applePoint.x - point.x, applePoint.y - point.y)
+      #expect(
+        offset < Self.alignmentTolerance,
+        "\(offset) points apart, Apple heading \(basemap.mapView.camera.heading), turned \(basemap.isFacingNorthOnly)"
+      )
     }
+  }
+
+  @Test
+  func `a rotated map that Apple keeps facing north turns back to north when it settles`() async throws {
+    let host = Host(size: CGSize(width: 390, height: 700), legalBottomClearance: 0)
+    defer { host.close() }
+    let basemap = try #require(host.coordinator.appleBasemap)
+    host.mapView.setCenter(
+      CLLocationCoordinate2D(latitude: 20, longitude: -40), zoomLevel: 3, direction: 120, animated: false
+    )
+    host.coordinator.mapView(host.mapView, regionDidChangeWith: .gestureRotate, animated: false)
+
+    let deadline = ContinuousClock.now + .seconds(20)
+    while host.mapView.direction != 0, ContinuousClock.now < deadline {
+      try await Task.sleep(for: .milliseconds(50))
+    }
+    #expect(host.mapView.direction == 0)
+    basemap.align(with: host.mapView, isSettled: true)
+    #expect(!basemap.isFacingNorthOnly)
+    #expect(basemap.mapView.transform == .identity)
+  }
+
+  @Test
+  func `a rotated map zoomed in keeps its heading`() throws {
+    let host = Host(size: CGSize(width: 390, height: 700), legalBottomClearance: 0)
+    defer { host.close() }
+    let basemap = try #require(host.coordinator.appleBasemap)
+    host.mapView.setCenter(
+      CLLocationCoordinate2D(latitude: 26.37, longitude: -80.1), zoomLevel: 14, direction: 120, animated: false
+    )
+    host.coordinator.mapView(host.mapView, regionDidChangeWith: .gestureRotate, animated: false)
+    #expect(!basemap.isFacingNorthOnly)
+    #expect(abs(host.mapView.direction - 120) < 0.01)
   }
 
   @Test
@@ -145,9 +185,16 @@ struct AppleMapsBasemapTests {
     basemap.align(with: host.mapView, isSettled: true)
     let corner = CGPoint(x: 650, y: 350)
     let coordinate = host.mapView.convert(corner, toCoordinateFrom: host.mapView)
-    let applePoint = basemap.mapView.convert(coordinate, toPointTo: basemap.mapView)
+    let applePoint = Self.point(for: coordinate, on: basemap, in: host.mapView)
     #expect(abs(applePoint.x - corner.x) < Self.alignmentTolerance)
     #expect(abs(applePoint.y - corner.y) < Self.alignmentTolerance)
+  }
+
+  /// Where the Apple map shows `coordinate`, including any turn of the whole view.
+  private static func point(
+    for coordinate: CLLocationCoordinate2D, on basemap: AppleMapsBasemap, in view: UIView
+  ) -> CGPoint {
+    basemap.mapView.convert(basemap.mapView.convert(coordinate, toPointTo: basemap.mapView), to: view)
   }
 
   @MainActor

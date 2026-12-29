@@ -679,7 +679,13 @@ extension MC1MapView {
 
     func mapView(_ mapView: MLNMapView, regionDidChangeWith reason: MLNCameraChangeReason, animated: Bool) {
       isUserInteracting = false
-      appleBasemap?.align(with: mapView, isSettled: true)
+      if let appleBasemap {
+        appleBasemap.align(with: mapView, isSettled: true)
+        if appleBasemap.isFacingNorthOnly {
+          // Settle the way Apple's Maps app does, instead of leaving its labels tilted.
+          mapView.setDirection(0, animated: true)
+        }
+      }
       syncStyleLayersIfReady(in: mapView)
       wakeFrameRate()
       reportMapGeometry()
