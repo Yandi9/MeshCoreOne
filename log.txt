@@ -20,3 +20,7 @@ enabled 1
 16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
 16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
 16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
+16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
+       2 /Users/runner/work/_temp/try-out/carlog.txt
+       0
+exit 0
