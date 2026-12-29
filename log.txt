@@ -1,2 +1,4 @@
 [15:43:07] device-sync at 3d640f94 Refill a lost store even when an erased radio is still listed
 Build complete! (601.32 sec)
+services.sh: line 10: 26436 Killed: 9               swift test --package-path MC1Services --no-parallel --skip-build > "$RUNNER_TEMP/ui.txt" 2>&1
+[16:03:57] hung, trying again
