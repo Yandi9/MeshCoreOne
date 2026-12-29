@@ -78,6 +78,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
   /// Current device location (nil if unavailable or not yet determined)
   private(set) var currentLocation: CLLocation?
 
+  var onLocationUpdate: (@MainActor () -> Void)?
+
   /// Whether a location request is in progress
   private(set) var isRequestingLocation = false
 
@@ -344,6 +346,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
       self.currentLocation = location
       self.isRequestingLocation = false
       self.logger.info("Location updated: \(location.coordinate.latitude), \(location.coordinate.longitude)")
+      self.onLocationUpdate?()
 
       self.locationTimeoutTask?.cancel()
       self.locationTimeoutTask = nil

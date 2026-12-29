@@ -14,3 +14,15 @@
 
 /* Accessibility: failed DM on the Live Activity */
 "Message not acknowledged" = "Повідомлення не підтверджено";
+
+/* Mesh Map widget: name in the widget gallery */
+"Mesh Map" = "Карта mesh";
+
+/* Mesh Map widget: description in the widget gallery */
+"See your radio and nearby nodes on a map." = "Показує вашу рацію та найближчі вузли на карті.";
+
+/* Mesh Map widget: shown when no node with a location is near */
+"No nodes nearby" = "Поруч немає вузлів";
+
+/* Accessibility: distance to the nearest repeater, such as 2.3 kilometers */
+"Nearest repeater: %@" = "Найближчий ретранслятор: %@";

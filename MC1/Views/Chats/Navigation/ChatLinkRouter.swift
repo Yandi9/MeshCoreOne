@@ -43,8 +43,13 @@ enum ChatLinkRouter {
   /// tab first so the new-contact/new-channel confirmation sheets, which only
   /// present from Chats, have their host; restores the prior tab when nothing
   /// was handled (`meshcoreone://status`, or a malformed `meshcore://` URL).
+  /// A tap on the Mesh Map widget only selects the Map tab.
   @discardableResult
   static func routeExternalOpen(_ url: URL, appState: AppState) -> Bool {
+    if url == MeshMapWidgetInfo.url {
+      appState.navigation.selectedTab = AppTab.map.rawValue
+      return true
+    }
     let previousTab = appState.navigation.selectedTab
     appState.navigation.selectedTab = AppTab.chats.rawValue
     let handled = route(url, appState: appState)

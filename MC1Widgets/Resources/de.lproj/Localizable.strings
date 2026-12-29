@@ -14,3 +14,15 @@
 
 /* Accessibility: failed DM on the Live Activity */
 "Message not acknowledged" = "Nachricht nicht bestätigt";
+
+/* Mesh Map widget: name in the widget gallery */
+"Mesh Map" = "Mesh-Karte";
+
+/* Mesh Map widget: description in the widget gallery */
+"See your radio and nearby nodes on a map." = "Zeigt dein Funkgerät und Knoten in der Nähe auf einer Karte.";
+
+/* Mesh Map widget: shown when no node with a location is near */
+"No nodes nearby" = "Keine Knoten in der Nähe";
+
+/* Accessibility: distance to the nearest repeater, such as 2.3 kilometers */
+"Nearest repeater: %@" = "Nächster Repeater: %@";

@@ -14,3 +14,15 @@
 
 /* Accessibility: failed DM on the Live Activity */
 "Message not acknowledged" = "Wiadomość niepotwierdzona";
+
+/* Mesh Map widget: name in the widget gallery */
+"Mesh Map" = "Mapa mesh";
+
+/* Mesh Map widget: description in the widget gallery */
+"See your radio and nearby nodes on a map." = "Pokazuje Twoje radio i pobliskie węzły na mapie.";
+
+/* Mesh Map widget: shown when no node with a location is near */
+"No nodes nearby" = "Brak węzłów w pobliżu";
+
+/* Accessibility: distance to the nearest repeater, such as 2.3 kilometers */
+"Nearest repeater: %@" = "Najbliższy przekaźnik: %@";

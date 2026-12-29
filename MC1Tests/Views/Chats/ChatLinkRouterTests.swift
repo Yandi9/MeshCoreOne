@@ -140,6 +140,18 @@ struct ChatLinkRouterTests {
   }
 
   @Test
+  func `routeExternalOpen selects the Map tab for the Mesh Map widget`() throws {
+    let appState = makeAppState()
+    let url = try #require(MeshMapWidgetInfo.url)
+
+    let handled = ChatLinkRouter.routeExternalOpen(url, appState: appState)
+
+    #expect(handled)
+    #expect(appState.navigation.selectedTab == AppTab.map.rawValue)
+    #expect(appState.navigation.pendingMapFocus == nil)
+  }
+
+  @Test
   func `routeExternalOpen restores the previous tab for meshcoreone status URLs`() throws {
     let appState = makeAppState()
     appState.navigation.selectedTab = AppTab.nodes.rawValue

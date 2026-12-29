@@ -14,3 +14,15 @@
 
 /* Accessibility: failed DM on the Live Activity */
 "Message not acknowledged" = "消息未确认";
+
+/* Mesh Map widget: name in the widget gallery */
+"Mesh Map" = "Mesh 地图";
+
+/* Mesh Map widget: description in the widget gallery */
+"See your radio and nearby nodes on a map." = "在地图上显示你的电台和附近的节点。";
+
+/* Mesh Map widget: shown when no node with a location is near */
+"No nodes nearby" = "附近没有节点";
+
+/* Accessibility: distance to the nearest repeater, such as 2.3 kilometers */
+"Nearest repeater: %@" = "最近的转发节点：%@";

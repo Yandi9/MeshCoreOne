@@ -16,6 +16,12 @@ settings:
     SWIFT_VERSION: "6.2"
     SWIFT_STRICT_CONCURRENCY: complete
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+  configs:
+    # Shared by the app and its widgets. Must be registered for both App IDs.
+    Debug:
+      APP_GROUP_IDENTIFIER: group.io.pocketmeshtest.app
+    Release:
+      APP_GROUP_IDENTIFIER: group.io.pocketmesh.app
 
 packages:
   MeshCore:
@@ -74,6 +80,7 @@ targets:
     settings:
       base:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+        CODE_SIGN_ENTITLEMENTS: MC1/MC1.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: 1.9.0
         CURRENT_PROJECT_VERSION: 1
@@ -132,6 +139,7 @@ targets:
       - path: Shared
     settings:
       base:
+        CODE_SIGN_ENTITLEMENTS: MC1Widgets/MC1Widgets.entitlements
         MARKETING_VERSION: 1.9.0
         CURRENT_PROJECT_VERSION: 1
         VERSIONING_SYSTEM: apple-generic

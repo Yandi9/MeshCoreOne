@@ -322,6 +322,7 @@ final class AppState {
     } else {
       pendingContactsRefresh = true
     }
+    meshMapWidgetUpdater?.setNeedsUpdate()
   }
 
   func flushDeferredViewRefreshes() {
@@ -358,6 +359,7 @@ final class AppState {
   /// Bumps `servicesVersion` so observing views re-run `performInitialLoad`.
   func bumpServicesVersion() {
     servicesVersion += 1
+    meshMapWidgetUpdater?.setNeedsUpdate()
     if !isInForeground {
       pendingConversationsRefresh = true
     }
@@ -385,6 +387,9 @@ final class AppState {
 
   /// Live Activity lifecycle (start/update/stop on Lock Screen and Dynamic Island)
   let liveActivityManager = LiveActivityManager()
+
+  /// Publishes this radio's nodes to the Mesh Map widget. Nil until `initialize()`, and in builds without the App Group.
+  @ObservationIgnored var meshMapWidgetUpdater: MeshMapWidgetUpdater?
 
   /// Task chain that joins each BLE lifecycle transition before starting the next.
   var bleLifecycleTransitionTask: Task<Void, Never>?
@@ -780,6 +785,7 @@ final class AppState {
     await liveActivityManager.recoverExistingActivity()
     liveActivityManager.startObservingEnablement()
     liveActivityManager.startObservingDeviceLockState()
+    startMeshMapWidgetUpdates()
     await connectionManager.activate()
     // Check if disconnected pill should show (for fresh launch after termination)
     connectionUI.updateDisconnectedPillState(

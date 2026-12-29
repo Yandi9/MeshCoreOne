@@ -67,6 +67,14 @@ extension AppState {
       BatteryRefreshScheduler.scheduleIfNeeded()
     }
 
+    if let meshMapWidgetUpdater {
+      Task {
+        await BackgroundTaskRunner.live.run(named: "UpdateMeshMapWidget") {
+          await meshMapWidgetUpdater.updateNow()
+        }
+      }
+    }
+
     // Stop room keepalives to save battery/bandwidth
     Task {
       await services?.remoteNodeService.stopAllKeepAlives()

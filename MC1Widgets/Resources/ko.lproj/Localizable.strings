@@ -21,3 +21,15 @@
 
 /* Accessibility: failed DM on the Live Activity */
 "Message not acknowledged" = "메시지 수신이 확인되지 않음";
+
+/* Mesh Map widget: name in the widget gallery */
+"Mesh Map" = "메시 지도";
+
+/* Mesh Map widget: description in the widget gallery */
+"See your radio and nearby nodes on a map." = "내 무선 기기와 주변 노드를 지도에 표시합니다.";
+
+/* Mesh Map widget: shown when no node with a location is near */
+"No nodes nearby" = "주변에 노드 없음";
+
+/* Accessibility: distance to the nearest repeater, such as 2.3 kilometers */
+"Nearest repeater: %@" = "가장 가까운 리피터: %@";

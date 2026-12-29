@@ -42,5 +42,25 @@
 			<string>%lld nieprzeczytanych wiadomości</string>
 		</dict>
 	</dict>
+	<key>%lld nodes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld węzeł</string>
+			<key>few</key>
+			<string>%lld węzły</string>
+			<key>many</key>
+			<string>%lld węzłów</string>
+			<key>other</key>
+			<string>%lld węzła</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

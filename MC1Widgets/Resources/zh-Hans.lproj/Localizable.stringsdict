@@ -30,5 +30,19 @@
 			<string>%lld 条未读消息</string>
 		</dict>
 	</dict>
+	<key>%lld nodes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld 个节点</string>
+		</dict>
+	</dict>
 </dict>
 </plist>

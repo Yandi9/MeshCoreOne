@@ -5,6 +5,7 @@ import WidgetKit
 struct MC1WidgetsBundle: WidgetBundle {
   var body: some Widget {
     MeshStatusLiveActivity()
+    MeshMapWidget()
     MC1RadioControl()
   }
 }
