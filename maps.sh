@@ -1,4 +1,4 @@
-set -u
+set -u; step() { echo "[$(date +%H:%M:%S)] $*"; }
 rm -rf /tmp/mc1-legal-tap
 cd "$GITHUB_WORKSPACE"; git fetch -q origin +refs/heads/feature/apple-maps-style:refs/remotes/origin/feature/apple-maps-style
 [ -d "$RUNNER_TEMP/maps" ] || git worktree add --detach "$RUNNER_TEMP/maps" origin/feature/apple-maps-style
@@ -32,6 +32,7 @@ P
 make generate > "$OUT/generate.txt" 2>&1
 xcrun simctl bootstatus "$SIM_ID" -b | tail -1
 xcrun simctl uninstall "$SIM_ID" io.pocketmeshtest.app
+step "build and test"
 xcodebuild test -project MC1.xcodeproj -scheme LegalTap -destination "platform=iOS Simulator,id=$SIM_ID" \
   -derivedDataPath "$RUNNER_TEMP/derived" -clonedSourcePackagesDirPath "$RUNNER_TEMP/packages" \
   ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY="-" COMPILER_INDEX_STORE_ENABLE=NO \

@@ -1,2 +1,1 @@
-echo "##### CarPlay"; bash carplay.sh
-echo "##### Maps"; bash maps.sh
+bash carplay.sh
