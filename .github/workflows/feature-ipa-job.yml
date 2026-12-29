@@ -1,0 +1,52 @@
+name: Feature IPA job
+
+# Builds an unsigned IPA with both feature branches, for sideloading and trying on real devices.
+# Same steps as the project's own build-ipa.yml, without tags or releases.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    name: Test build
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: feature/device-sync
+      - name: Add the map branch
+        run: git -c user.name=ci -c user.email=ci@localhost merge --no-edit origin/feature/apple-maps-style
+      - name: Install tools
+        run: |
+          brew install make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
+      - name: Build
+        run: |
+          make generate
+          status=0
+          xcodebuild build \
+            -project MC1.xcodeproj -scheme MC1 -configuration Release \
+            -destination "generic/platform=iOS" -derivedDataPath ./DerivedData \
+            -xcconfig ci/sideload.xcconfig \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO > build.log 2>&1 || status=$?
+          if [ $status -ne 0 ]; then
+            echo "::error::Release build failed%0A$(grep -E 'error:' build.log | awk '!s[$0]++' | cut -c1-300 | head -20 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit $status
+          fi
+      - name: Package
+        run: |
+          mkdir Payload && cp -r DerivedData/Build/Products/Release-iphoneos/MC1.app Payload/
+          zip -qr MeshCore-One-test-build.ipa Payload
+          echo "::notice::IPA built, $(du -h MeshCore-One-test-build.ipa | cut -f1), sync $(git rev-parse --short origin/feature/device-sync), maps $(git rev-parse --short origin/feature/apple-maps-style)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeshCore-One-test-build
+          path: MeshCore-One-test-build.ipa
+          retention-days: 30
