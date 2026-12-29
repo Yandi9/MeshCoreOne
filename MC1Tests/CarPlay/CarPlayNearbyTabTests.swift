@@ -40,7 +40,8 @@ struct CarPlayNearbyTabTests {
 
     let first = try #require(rows.first)
     var didComplete = false
-    try #require(first.handler)(first) { didComplete = true }
+    let select = try #require(first.handler)
+    select(first) { didComplete = true }
     #expect(didComplete)
     let card = try #require(pushed.first as? CPContactTemplate).contact
     #expect(card.name == "Close")
