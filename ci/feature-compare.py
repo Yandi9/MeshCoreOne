@@ -13,12 +13,12 @@ def read(name):
 def message(level, lines):
     print(f"::{level}::" + "%0A".join(line.replace("%", "%25") for line in lines))
 
-runs = {name: read(name) for name in ("unchanged", "device-sync", "apple-maps-style")}
+runs = {name: read(name) for name in ("unchanged", "features")}
 for name, run in runs.items():
     stuck = [t for t in run["started"] if t not in run["passed"] | run["failed"]]
     message("notice", [f"{name}: {len(run['passed'])} passed, {len(run['failed'])} failed", f"not finished: {stuck[-3:]}"])
 base, status = runs["unchanged"], 0
-for name in ("device-sync", "apple-maps-style"):
+for name in ("features",):
     run = runs[name]
     new = sorted(run["failed"] & (base["passed"] - base["failed"]) - run["passed"])
     unknown = sorted(run["failed"] - base["passed"] - base["failed"])
