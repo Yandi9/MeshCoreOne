@@ -1,0 +1,28 @@
+== frameworks
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/XCTDaemonControlMobileDevice.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DTDeviceKitBase.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/CoreDeviceWeakShim.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/SimulatorKit.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DVTDeviceFoundation.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/RealityToolsDeviceSupport.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DVTDeviceKit.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DTDeviceServices.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DVTDeviceProvisioning.framework
+/Applications/Xcode_27.1.app/Contents/SharedFrameworks/DTDeviceKit.framework
+/Applications/Xcode_27.1.app/Contents/PlugIns/IDEDeviceInteraction.framework
+/Applications/Xcode_27.1.app/Contents/Frameworks/IDESimulatorFoundation.framework
+/Applications/Xcode_27.1.app/Contents/Frameworks/IDEPlaygroundSimulator.framework
+/Applications/Xcode_27.1.app/Contents/Applications/DeviceHub.app/Contents/Resources/en.lproj/InfoPlist.strings
+== defaults
+ com.apple.CoreSimulator
+ com.apple.NewDeviceOutreach
+ com.apple.dt.DeviceKit
+ com.apple.dt.Devices
+ com.apple.icloud.findmydeviced.findmydevice-user-agent
+ com.apple.lighthouse.pnr.PnROnDeviceWorker
+== accessibility
+40:78: execution error: System Events got an error: Can’t get UI elements enabled of process 1 whose frontmost = true. (-1728)
+0, 0, 0
+Apple, Finder, File, Edit, View, Go, Window, Help
