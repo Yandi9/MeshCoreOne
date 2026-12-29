@@ -179,21 +179,13 @@ struct MC1MapView: UIViewRepresentable {
       )
     }
 
-    coordinator.syncAppleBasemap(
-      isActive: mapStyle.usesAppleBasemap(isOffline: isOffline),
+    coordinator.requestedBasemap = Coordinator.BasemapRequest(
+      style: mapStyle,
       isDarkMode: basemapIsDark,
+      isOffline: isOffline,
       legalBottomClearance: legalOrnamentBottomMargin
     )
-
-    // Style URL change — compare against our tracked value, not mapView.styleURL
-    // which MapLibre may transiently nil during layout/rotation.
-    let newStyleURL = mapStyle.styleURL(isDarkMode: basemapIsDark, isOffline: isOffline)
-    if coordinator.lastAppliedStyleURL != newStyleURL {
-      coordinator.lastAppliedStyleURL = newStyleURL
-      coordinator.isStyleLoaded = false
-      coordinator.wakeFrameRate()
-      mapView.styleURL = newStyleURL
-    }
+    coordinator.applyBasemap()
     coordinator.currentMapStyle = mapStyle
 
     // User location
@@ -378,6 +370,8 @@ extension MC1MapView {
     var lastAppliedGridPalette: GridPalette?
     var gridPad: MaidenheadGrid?
     var lastAppliedStyleURL: URL?
+    var requestedBasemap: BasemapRequest?
+    var isReturningToNorth = false
     var currentMapStyle: MapStyleSelection?
     var lastAppliedMapStyle: MapStyleSelection?
     var currentPoints: [MapPoint] = []
@@ -450,6 +444,8 @@ extension MC1MapView {
       syncGrid(in: mapView)
       setIsStyleLoaded?(true)
       reportMapGeometry()
+      // The map may already be turned when Apple Maps is picked, and no camera change follows.
+      settleAppleBasemap()
     }
 
     func syncStyleLayersIfReady(in mapView: MLNMapView) {
@@ -491,6 +487,8 @@ extension MC1MapView {
 
     func handleBoundsSizeChange() {
       wakeFrameRate()
+      // The height decides whether Apple's legal link has room.
+      applyBasemap()
       if appleBasemap != nil {
         updateMinimumZoom()
       }
@@ -679,13 +677,7 @@ extension MC1MapView {
 
     func mapView(_ mapView: MLNMapView, regionDidChangeWith reason: MLNCameraChangeReason, animated: Bool) {
       isUserInteracting = false
-      if let appleBasemap {
-        appleBasemap.align(with: mapView, isSettled: true)
-        if appleBasemap.isFacingNorthOnly {
-          // Settle the way Apple's Maps app does, instead of leaving its labels tilted.
-          mapView.setDirection(0, animated: true)
-        }
-      }
+      settleAppleBasemap()
       syncStyleLayersIfReady(in: mapView)
       wakeFrameRate()
       reportMapGeometry()

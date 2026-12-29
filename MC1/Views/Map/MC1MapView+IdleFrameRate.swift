@@ -36,6 +36,28 @@ extension MC1MapView {
       return hitView
     }
 
+    /// MapLibre lists its own elements for VoiceOver and leaves out subviews, so Apple's map is not read a second
+    /// time. Its legal link takes the place of MapLibre's credits button, which is hidden while Apple's map shows.
+    override func accessibilityElement(at index: Int) -> Any? {
+      let element = super.accessibilityElement(at: index)
+      guard element as? UIView === attributionButton, let legalLink = appleBasemap?.legalLink(in: self) else {
+        return element
+      }
+      legalLink.isAccessibilityElement = true
+      legalLink.accessibilityTraits.insert(.link)
+      if legalLink.accessibilityLabel == nil {
+        legalLink.accessibilityLabel = attributionButton.accessibilityLabel
+      }
+      return legalLink
+    }
+
+    override func index(ofAccessibilityElement element: Any) -> Int {
+      guard let view = element as? UIView, view === appleBasemap?.legalLink(in: self) else {
+        return super.index(ofAccessibilityElement: element)
+      }
+      return super.index(ofAccessibilityElement: attributionButton)
+    }
+
     override func layoutSubviews() {
       super.layoutSubviews()
       if bounds.size != lastBoundsSize {
@@ -90,7 +112,8 @@ extension MC1MapView.Coordinator {
     idleMapView.onWindowChange = nil
   }
 
-  private var canEnterIdleFrameRate: Bool {
+  /// True while neither a gesture nor an animation moves the camera.
+  var isCameraAtRest: Bool {
     guard !isUserInteracting else { return false }
     let hasActiveGesture = mapView.gestureRecognizers?.contains {
       $0.state == .began || $0.state == .changed
@@ -117,8 +140,10 @@ extension MC1MapView.Coordinator {
           return
         }
         guard !Task.isCancelled, !self.isDismantled, self.mapView.window != nil else { return }
-        if self.idleActivityGeneration == observedGeneration, self.canEnterIdleFrameRate {
+        if self.idleActivityGeneration == observedGeneration, self.isCameraAtRest {
           self.mapView.preferredFramesPerSecond = MC1MapView.IdleFrameRate.idleFramesPerSecond
+          // Catches a turned map that came to rest without a final camera callback, as after a scroll wheel.
+          self.settleAppleBasemap()
           return
         }
       }

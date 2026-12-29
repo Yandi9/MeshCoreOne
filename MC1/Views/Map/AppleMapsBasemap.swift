@@ -156,6 +156,12 @@ final class AppleMapsBasemap {
     lastViewport = nil
   }
 
+  /// Whether Apple's logo and legal link fit above the safe area and overlay chrome. The margins below take
+  /// the same space from the top, so a panel near half the view's height leaves no room.
+  static func canShowLegalLink(safeArea: UIEdgeInsets, bottomClearance: CGFloat, height: CGFloat) -> Bool {
+    safeArea.bottom + bottomClearance <= height * maximumMarginFraction
+  }
+
   /// Margins that lift Apple's logo and legal link clear of the safe area and overlay chrome.
   /// Opposite sides match, because MapKit centers its camera within the margins.
   static func layoutMargins(safeArea: UIEdgeInsets, bottomClearance: CGFloat, height: CGFloat) -> UIEdgeInsets {
@@ -171,6 +177,19 @@ final class AppleMapsBasemap {
           hitView.bounds.height <= Self.maximumLegalLinkHeight,
           hitView.bounds.width < mapView.bounds.width / 2 else { return nil }
     return hitView
+  }
+
+  /// Apple's legal link. MapKit has no API for it, so this looks for the view that a tap would reach.
+  func legalLink(in host: UIView) -> UIView? {
+    var views = mapView.subviews
+    while let view = views.popLast() {
+      let center = view.convert(CGPoint(x: view.bounds.midX, y: view.bounds.midY), to: host)
+      if let link = legalLink(at: center, in: host, with: nil) {
+        return link
+      }
+      views += view.subviews
+    }
+    return nil
   }
 
   // MARK: - Camera
