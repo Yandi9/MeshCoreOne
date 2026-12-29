@@ -26,6 +26,9 @@
 /* Location: ContentView.swift - Home footer when the iPhone is out of reach */
 "watch.home.footer.unreachable" = "iPhone inacessível. A mostrar a última atualização.";
 
+/* Location: ContentView.swift - Age of what the home screen shows, when the iPhone has not answered. %@ is a relative time such as "5 minutes ago" */
+"watch.home.footer.updated" = "Atualizado: %@";
+
 // MARK: - Connection
 
 /* Location: ContentView.swift - Radio status when the radio has no name */

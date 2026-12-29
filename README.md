@@ -71,7 +71,7 @@ Download from the App Store or sideload using unsigned IPA files under [Releases
 ## Requirements
 
 -   **iOS/iPadOS 18.0+, or Apple Silicon Mac**
--   **Apple Watch app (optional): watchOS 10.0+, paired with an iPhone running MeshCore One**
+-   **Apple Watch app (optional, not in the sideload IPA): watchOS 10.0+, paired with an iPhone running MeshCore One**
 -   **MeshCore-compatible hardware**
 
 ## Getting Started

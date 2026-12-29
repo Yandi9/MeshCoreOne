@@ -37,13 +37,26 @@ struct WatchSnapshotTests {
     let snapshot = WatchSnapshot(
       connection: .connected,
       deviceName: "Heltec V3",
-      totalUnread: 3,
       conversations: [makeSummary(index: 0, unread: 1), channel, room]
     )
 
     let decoded = try WatchSnapshot(payload: snapshot.payload())
 
     #expect(decoded == snapshot)
+  }
+
+  @Test
+  func `only the content decides whether a snapshot is worth sending again`() {
+    let rows = [makeSummary(index: 0, unread: 1)]
+    let sent = WatchSnapshot(date: Date(timeIntervalSince1970: 1_700_000_000), connection: .connected, deviceName: "Heltec V3", conversations: rows)
+    var rebuilt = sent
+    rebuilt.date = Date(timeIntervalSince1970: 1_700_009_000)
+    var disconnected = rebuilt
+    disconnected.connection = .disconnected
+
+    #expect(rebuilt.hasSameContent(as: sent))
+    #expect(!disconnected.hasSameContent(as: sent))
+    #expect(!sent.hasSameContent(as: nil))
   }
 
   @Test
@@ -68,7 +81,7 @@ struct WatchSnapshotTests {
 
   @Test
   func `application context holds only property-list types`() throws {
-    let snapshot = WatchSnapshot(connection: .disconnected, deviceName: nil, totalUnread: 0, conversations: [])
+    let snapshot = WatchSnapshot(connection: .disconnected, deviceName: nil, conversations: [])
 
     let context = try snapshot.payload()
 
@@ -84,7 +97,7 @@ struct WatchSnapshotTests {
   func `conversations are capped at maxConversations keeping the first rows`() {
     let summaries = (0..<(WatchSnapshot.maxConversations + 5)).map { makeSummary(index: $0) }
 
-    let snapshot = WatchSnapshot(connection: .connected, deviceName: nil, totalUnread: 0, conversations: summaries)
+    let snapshot = WatchSnapshot(connection: .connected, deviceName: nil, conversations: summaries)
 
     #expect(snapshot.conversations.count == WatchSnapshot.maxConversations)
     #expect(snapshot.conversations.first == summaries.first)
@@ -105,7 +118,7 @@ struct WatchSnapshotTests {
         notificationLevel: .mentionsOnly
       )
     }
-    let snapshot = WatchSnapshot(connection: .connecting, deviceName: longName, totalUnread: 99999, conversations: summaries)
+    let snapshot = WatchSnapshot(connection: .connecting, deviceName: longName, conversations: summaries)
 
     let payload = try snapshot.payload()
     let data = try #require(payload[WatchSnapshot.payloadKey] as? Data)

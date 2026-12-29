@@ -113,6 +113,9 @@ targets:
     platform: iOS
     sources:
       - path: MC1Tests
+      # The watch app has no test target. Its logic runs here, against a stand-in for the iPhone.
+      - path: MC1Watch/PhoneLink.swift
+      - path: MC1Watch/PhoneSessioning.swift
       - path: MC1Services/Tests/MC1ServicesTests/Helpers/ConnectionTestRadioTransport.swift
       - path: MC1Services/Tests/MC1ServicesTests/Mocks/MockBLEStateMachine.swift
       - path: MC1Services/Tests/MC1ServicesTests/Mocks/MockConfigurationSession.swift

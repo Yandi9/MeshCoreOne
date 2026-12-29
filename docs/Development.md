@@ -57,7 +57,7 @@ The watch app shows what the iPhone app publishes, so run both in a paired simul
 2. Run the `MC1` scheme on the iPhone simulator. Pass `-screenshotMode` as a launch argument to connect to the demo radio with sample conversations (Debug, simulator only).
 3. Run the `MC1Watch` scheme on the paired watch simulator.
 
-The watch app needs no radio of its own: the iPhone stays the only Bluetooth central.
+The watch app needs no radio of its own: the iPhone stays the only Bluetooth central. `WatchSyncService` publishes a `WatchSnapshot` as the WatchConnectivity application context, which the watch keeps for when the iPhone is out of reach, and answers the watch's `WatchRequest` messages, which wake the iPhone app in the background.
 
 ### Using xcsift
 

@@ -62,6 +62,8 @@ extension AppState {
     activeRecoveryFallbackTask = nil
 
     liveActivityManager.handleEnterBackground()
+    // Covers chat-list edits made without a radio, which announce themselves only to the Chats list.
+    watchSyncService?.publishNow()
     batteryMonitor.stop()
     if connectionState.isConnected {
       BatteryRefreshScheduler.scheduleIfNeeded()

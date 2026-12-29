@@ -318,6 +318,8 @@ final class AppState {
   }
 
   func noteContactsChanged() {
+    // Blocking, renaming, pinning, and deleting a contact change the watch's list too.
+    requestWatchSnapshot()
     if isInForeground {
       contactsVersion += 1
     } else {
@@ -341,6 +343,7 @@ final class AppState {
   /// Re-reads `regionSelection`, which `init` loads once, and publishes shortcut recipients after that commit.
   @discardableResult
   func notifyDataRestored() -> Task<Void, Never> {
+    requestWatchSnapshot()
     contactsVersion += 1
     conversationsVersion += 1
     loadPersistedRegionSelection()

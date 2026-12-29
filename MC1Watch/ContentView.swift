@@ -3,22 +3,30 @@ import SwiftUI
 
 /// Home screen: radio status and the iPhone's most recent conversations.
 struct ContentView: View {
-  let receiver: WatchSnapshotReceiver
+  let phone: PhoneLink
+
+  @Environment(\.scenePhase) private var scenePhase
 
   private var snapshot: WatchSnapshot? {
-    receiver.snapshot
+    phone.snapshot
   }
 
   var body: some View {
     NavigationStack {
       List {
         Section {
-          ConnectionRow(connection: snapshot?.connection ?? .disconnected, deviceName: snapshot?.deviceName)
+          ConnectionRow(
+            connection: snapshot?.connection ?? .disconnected,
+            deviceName: snapshot?.deviceName,
+            isCurrent: phone.isCurrent
+          )
         } footer: {
-          if snapshot == nil {
+          if let snapshot {
+            if !phone.isCurrent, !phone.isRefreshing {
+              SnapshotAge(date: snapshot.date, isPhoneReachable: phone.isPhoneReachable)
+            }
+          } else {
             Text(L10n.Watch.Home.Footer.noData)
-          } else if !receiver.isPhoneReachable {
-            Text(L10n.Watch.Home.Footer.unreachable)
           }
         }
 
@@ -35,33 +43,70 @@ struct ContentView: View {
           }
         }
 
-        if receiver.isPhoneReachable {
+        if phone.isPhoneReachable {
           Section {
-            Button(L10n.Watch.Home.refresh, systemImage: "arrow.clockwise", action: receiver.requestRefresh)
+            Button(L10n.Watch.Home.refresh, systemImage: "arrow.clockwise", action: phone.requestRefresh)
           }
         }
       }
       .navigationTitle(L10n.Watch.Home.title)
     }
+    .onChange(of: scenePhase, initial: true) { _, newPhase in
+      if newPhase == .active {
+        phone.appDidBecomeActive()
+      }
+    }
   }
 }
 
-/// Radio status, in the iPhone's status colors.
+/// Says that the list is a memory and how old it is.
+private struct SnapshotAge: View {
+  let date: Date
+  let isPhoneReachable: Bool
+
+  var body: some View {
+    VStack(alignment: .leading) {
+      if !isPhoneReachable {
+        Text(L10n.Watch.Home.Footer.unreachable)
+      }
+      TimelineView(.everyMinute) { _ in
+        Text(L10n.Watch.Home.Footer.updated(date.relativeText))
+      }
+    }
+  }
+}
+
+/// Radio status, in the iPhone's status colors. Gray when the iPhone has not confirmed it, so an
+/// old "connected" never looks live.
 private struct ConnectionRow: View {
   let connection: WatchSnapshot.Connection
   let deviceName: String?
+  let isCurrent: Bool
 
   var body: some View {
+    label
+      .foregroundStyle(color)
+      .hiddenWhileWristIsDown()
+  }
+
+  private var color: Color {
+    guard isCurrent else { return .secondary }
+    return switch connection {
+    case .connected: .green
+    case .connecting: .blue
+    case .disconnected: .secondary
+    }
+  }
+
+  @ViewBuilder
+  private var label: some View {
     switch connection {
     case .connected:
       Label(deviceName ?? L10n.Watch.Connection.connected, systemImage: "antenna.radiowaves.left.and.right")
-        .foregroundStyle(.green)
     case .connecting:
       Label(L10n.Watch.Connection.connecting, systemImage: "antenna.radiowaves.left.and.right")
-        .foregroundStyle(.blue)
     case .disconnected:
       Label(L10n.Watch.Connection.notConnected, systemImage: "antenna.radiowaves.left.and.right.slash")
-        .foregroundStyle(.secondary)
     }
   }
 }
@@ -80,9 +125,12 @@ private struct ConversationRow: View {
         Text(conversation.name)
           .font(.headline)
           .lineLimit(1)
+          .hiddenWhileWristIsDown()
         HStack(spacing: 4) {
           if let date = conversation.lastMessageDate {
-            Text(date, format: .relative(presentation: .named))
+            TimelineView(.everyMinute) { _ in
+              Text(date.relativeText)
+            }
           }
           NotificationLevelIcon(level: conversation.notificationLevel)
         }

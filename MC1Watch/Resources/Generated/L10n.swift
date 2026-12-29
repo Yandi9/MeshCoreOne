@@ -51,6 +51,10 @@ internal enum L10n {
         internal static let noData = L10n.tr("Watch", "watch.home.footer.noData", fallback: "Open MeshCore One on your iPhone to connect a radio.")
         /// Location: ContentView.swift - Home footer when the iPhone is out of reach
         internal static let unreachable = L10n.tr("Watch", "watch.home.footer.unreachable", fallback: "iPhone not reachable. Showing the last update.")
+        /// Location: ContentView.swift - Age of what the home screen shows, when the iPhone has not answered. %@ is a relative time such as "5 minutes ago"
+        internal static func updated(_ p1: Any) -> String {
+          return L10n.tr("Watch", "watch.home.footer.updated", String(describing: p1), fallback: "Updated %@")
+        }
       }
     }
   }

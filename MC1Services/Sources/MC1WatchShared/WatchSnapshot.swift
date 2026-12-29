@@ -2,9 +2,8 @@ import Foundation
 
 /// Latest-wins summary the iPhone app publishes to its Apple Watch app.
 ///
-/// Carried in a WatchConnectivity application context, so it stays a small payload. Holds no
-/// timestamps of its own, so two snapshots built from unchanged data compare equal and the
-/// publisher can skip a redundant send.
+/// Carried in a WatchConnectivity application context, so it stays a small payload and holds only
+/// what the watch shows.
 public struct WatchSnapshot: WatchConnectivityPayload, Equatable, Sendable {
   /// Radio link state as the watch shows it.
   public enum Connection: String, Codable, Sendable {
@@ -57,21 +56,30 @@ public struct WatchSnapshot: WatchConnectivityPayload, Equatable, Sendable {
 
   public static let payloadKey = "watchSnapshot"
 
+  /// When the iPhone built this. The watch may show it hours later, so it says how old it is.
+  public var date: Date
   public var connection: Connection
   public var deviceName: String?
-  public var totalUnread: Int
   public var conversations: [ConversationSummary]
 
   /// Truncates `conversations` to `maxConversations`; callers pass them already sorted.
   public init(
+    date: Date = .now,
     connection: Connection,
     deviceName: String?,
-    totalUnread: Int,
     conversations: [ConversationSummary]
   ) {
+    self.date = date
     self.connection = connection
     self.deviceName = deviceName
-    self.totalUnread = totalUnread
     self.conversations = Array(conversations.prefix(Self.maxConversations))
+  }
+
+  /// Whether both show the same thing, whenever they were built. Lets the publisher skip a
+  /// redundant send.
+  public func hasSameContent(as other: WatchSnapshot?) -> Bool {
+    guard var other else { return false }
+    other.date = date
+    return self == other
   }
 }

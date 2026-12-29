@@ -6,41 +6,42 @@ import WatchConnectivity
 private let logger = Logger(subsystem: "com.mc1", category: "WatchSyncService")
 
 /// Publishes a `WatchSnapshot` to the paired Apple Watch app through the WatchConnectivity
-/// application context, which is latest-wins and reaches the watch even when its app is not running.
+/// application context, which is latest-wins and reaches the watch even when its app is not running,
+/// and answers the watch's requests.
 ///
-/// One instance lives for the whole process. `MC1App` activates it in `init()` because a refresh
-/// request from the watch can launch this app in the background, and such a launch runs only
-/// `App.init`. Does no work unless a paired watch has the app installed, so users without a watch
-/// pay nothing.
+/// One instance lives for the whole process. `MC1App` activates it in `init()` because a request
+/// from the watch can launch this app in the background, and such a launch runs only `App.init`.
+/// Does no work unless a paired watch has the app installed, so users without a watch pay nothing.
 @MainActor
 final class WatchSyncService: NSObject {
-  /// Minimum spacing between sends. Throttles rather than debounces: the first change goes out at
-  /// once, and a steady stream of changes still reaches the watch at least this often.
-  static let minimumPublishInterval: Duration = .seconds(2)
+  /// Pause after each send while the watch app is open. The first change goes out at once, and a
+  /// steady stream of changes still reaches the watch at least this often.
+  static let openAppInterval: Duration = .seconds(2)
+  /// Pause after each send while the watch app is closed. Only the last context before it opens
+  /// counts then, so a busy mesh must not wake the watch every few seconds.
+  static let closedAppInterval: Duration = .seconds(30)
 
-  /// Called when the watch needs a fresh snapshot: session activation, the watch app becoming
-  /// installed, or a refresh request from the watch. Installed by `adopt(_:)`.
-  private var onSnapshotNeeded: (@MainActor () -> Void)?
-
-  private let session: WCSession? = WCSession.isSupported() ? .default : nil
-  private let clock = ContinuousClock()
+  private let session: (any WatchSessioning)?
+  private let clock: any Clock<Duration>
+  private weak var source: (any WatchDataSource)?
   private var publishTask: Task<Void, Never>?
-  /// Builds the next snapshot; a request that arrives while a send is pending replaces it.
-  private var pendingSnapshot: (@MainActor () async -> WatchSnapshot?)?
-  private var lastPublishAttempt: ContinuousClock.Instant?
+  private var needsPublish = false
   private var lastPublished: WatchSnapshot?
-  /// Set by a refresh request: the next snapshot also goes out as a live message, which reaches
-  /// the running watch app even before `isWatchAppInstalled` reports it.
-  private var answersRefreshRequest = false
+  /// What the watch was told live since `lastPublished`, so it may show that instead.
+  private var lastAnswered: WatchSnapshot?
 
-  /// True when a paired watch has the app installed and the session can deliver.
-  private var canPublish: Bool {
-    guard let session else { return false }
-    return session.activationState == .activated && session.isPaired && session.isWatchAppInstalled
+  /// Uses the real watch link unless a test passes its own.
+  init(
+    session: (any WatchSessioning)? = WCSession.isSupported() ? WCSession.default : nil,
+    clock: any Clock<Duration> = ContinuousClock()
+  ) {
+    self.session = session
+    self.clock = clock
   }
 
   func activate() {
-    guard let session else { return }
+    guard WCSession.isSupported() else { return }
+    let session = WCSession.default
     session.delegate = self
     session.activate()
   }
@@ -49,62 +50,75 @@ final class WatchSyncService: NSObject {
   /// so the before-first-unlock bootstrap state, whose store is a throwaway, never feeds the watch.
   func adopt(_ appState: AppState) {
     appState.watchSyncService = self
-    onSnapshotNeeded = { [weak appState] in
-      appState?.requestWatchSnapshot()
-    }
+    adopt(source: appState)
     appState.observeWatchSnapshotInputs()
-    appState.requestWatchSnapshot()
   }
 
-  /// Schedules a send of the snapshot `makeSnapshot` builds. The snapshot is built when the send
-  /// fires, so it always reflects the latest data.
-  func requestPublish(_ makeSnapshot: @escaping @MainActor () async -> WatchSnapshot?) {
-    guard canPublish || answersRefreshRequest else { return }
-    pendingSnapshot = makeSnapshot
+  func adopt(source: any WatchDataSource) {
+    self.source = source
+    setNeedsPublish()
+  }
+
+  /// Schedules a send. Cheap to call often. The snapshot is built when the send fires, so it always
+  /// reflects the latest data.
+  func setNeedsPublish() {
+    guard session?.canDeliver == true else { return }
+    needsPublish = true
     guard publishTask == nil else { return }
-    publishTask = Task { [weak self] in
-      await self?.drainPendingPublishes()
-    }
+    publishTask = Task { await publishUntilCaughtUp() }
   }
 
-  private func drainPendingPublishes() async {
-    while pendingSnapshot != nil {
-      if let lastPublishAttempt {
-        try? await clock.sleep(until: lastPublishAttempt + Self.minimumPublishInterval)
-      }
-      guard let makeSnapshot = pendingSnapshot else { break }
-      pendingSnapshot = nil
-      lastPublishAttempt = clock.now
-      if let snapshot = await makeSnapshot() {
-        publish(snapshot)
-      }
-    }
+  /// Sends without waiting out the current pause: the watch app just opened, or this app is about to
+  /// be suspended with changes the watch has not seen.
+  func publishNow() {
+    publishTask?.cancel()
     publishTask = nil
+    setNeedsPublish()
   }
 
-  private func publish(_ snapshot: WatchSnapshot) {
-    guard let session, session.activationState == .activated else { return }
-    let context: [String: Any]
+  /// Answers a request from the watch. An empty reply says that this iPhone cannot tell.
+  func answer(_ request: WatchRequest?) async -> [String: Any] {
+    guard let request, let source else { return [:] }
     do {
-      context = try snapshot.payload()
-    } catch {
-      logger.error("Failed to encode watch snapshot: \(error.localizedDescription)")
-      return
-    }
-
-    if answersRefreshRequest {
-      answersRefreshRequest = false
-      if session.isReachable {
-        session.sendMessage(context, replyHandler: nil) { @Sendable error in
-          logger.error("Failed to answer watch refresh: \(error.localizedDescription)")
-        }
+      switch request {
+      case .snapshot:
+        let snapshot = try await source.makeWatchSnapshot()
+        lastAnswered = snapshot
+        // The context backs the answer up for the next time the iPhone is out of reach.
+        setNeedsPublish()
+        return try snapshot.payload()
       }
+    } catch {
+      logger.error("Failed to answer the watch: \(error.localizedDescription)")
+      return [:]
     }
+  }
 
-    guard canPublish, snapshot != lastPublished else { return }
+  private func publishUntilCaughtUp() async {
+    while needsPublish, !Task.isCancelled {
+      needsPublish = false
+      await publish()
+      let isWatchAppOpen = session?.isReachable == true
+      try? await clock.sleep(for: isWatchAppOpen ? Self.openAppInterval : Self.closedAppInterval)
+    }
+    // A cancelled run was replaced by `publishNow()`, which owns `publishTask` now.
+    if !Task.isCancelled {
+      publishTask = nil
+    }
+  }
+
+  private func publish() async {
     do {
-      try session.updateApplicationContext(context)
+      guard let snapshot = try await source?.makeWatchSnapshot(), !Task.isCancelled,
+            let session, session.canDeliver else { return }
+      let isShown = lastAnswered == nil || snapshot.hasSameContent(as: lastAnswered)
+      guard !isShown || !snapshot.hasSameContent(as: lastPublished) else { return }
+      try session.updateApplicationContext(snapshot.payload())
       lastPublished = snapshot
+      // An answer built after this snapshot is still what the watch shows.
+      if let lastAnswered, lastAnswered.date <= snapshot.date {
+        self.lastAnswered = nil
+      }
       logger.info("Published watch snapshot with \(snapshot.conversations.count) conversations")
     } catch {
       logger.error("Failed to publish watch snapshot: \(error.localizedDescription)")
@@ -112,23 +126,18 @@ final class WatchSyncService: NSObject {
   }
 
   private func handleSessionStateChange() {
-    if let session {
-      logger.info(
-        "Watch session: activated=\(session.activationState == .activated), paired=\(session.isPaired), appInstalled=\(session.isWatchAppInstalled)"
-      )
-    }
-    // A reinstalled or newly paired watch starts empty, so the next send must not be deduplicated.
+    // A reinstalled or newly paired watch starts empty, so the next send must not be skipped.
     lastPublished = nil
-    onSnapshotNeeded?()
+    publishNow()
   }
 
-  private func handleRequest(_ request: WatchRequest) {
-    switch request {
-    case .snapshot:
-      logger.info("Watch requested a snapshot")
-      answersRefreshRequest = true
-      lastPublished = nil
-      onSnapshotNeeded?()
+  private nonisolated static func request(from message: [String: Any]) -> WatchRequest? {
+    do {
+      return try WatchRequest(payload: message)
+    } catch {
+      // A newer watch app can ask for something this version does not know.
+      logger.error("Failed to decode watch request: \(error.localizedDescription)")
+      return nil
     }
   }
 }
@@ -149,16 +158,25 @@ extension WatchSyncService: WCSessionDelegate {
     Task { @MainActor in handleSessionStateChange() }
   }
 
-  nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
-    let request: WatchRequest
-    do {
-      guard let decoded = try WatchRequest(payload: message) else { return }
-      request = decoded
-    } catch {
-      logger.error("Failed to decode watch request: \(error.localizedDescription)")
-      return
+  nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
+    guard session.isReachable else { return }
+    Task { @MainActor in publishNow() }
+  }
+
+  nonisolated func session(
+    _ session: WCSession,
+    didReceiveMessage message: [String: Any],
+    replyHandler: @escaping ([String: Any]) -> Void
+  ) {
+    let request = Self.request(from: message)
+    // WatchConnectivity takes the reply on any thread.
+    nonisolated(unsafe) let replyHandler = replyHandler
+    Task { @MainActor in
+      // The watch usually wakes this app in the background, where a suspension could cut the work off.
+      await BackgroundTaskRunner.live.run(named: "AnswerWatch") {
+        await replyHandler(answer(request))
+      }
     }
-    Task { @MainActor in handleRequest(request) }
   }
 
   nonisolated func sessionDidBecomeInactive(_ session: WCSession) {}
