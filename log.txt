@@ -1,26 +1,2 @@
-null
-   CoreFoundation __exceptionPreprocess
-   libobjc.A.dylib objc_exception_throw
-   CoreFoundation +[NSObject(NSObject) instanceMethodSignatureForSelector:]
-   CoreFoundation ___forwarding___
-   CoreFoundation _CF_forwarding_prep_0
-   DashBoard -[DBEnvironmentConfiguration effectiveVehicleAppearancePreference]
-   DashBoard -[DBDashboard _updateWallpaperWithAnimationDuration:delay:]
-   DashBoard -[DBDashboard _updateUserInterfaceStyle]
-   DashBoard -[DBDashboard handleConnect]
-   DashBoard -[DBDisplayManager _setupMainDisplayWithDisplayConfiguration:session:defaultSceneWorkspaceIdentifier:]
-   DashBoard __54-[DBDisplayManager _handleConnectedDisplaysIfPossible]_block_invoke
-   CoreFoundation __NSSET_IS_CALLING_OUT_TO_A_BLOCK__
-   CoreFoundation -[__NSSingleObjectSetI enumerateObjectsWithOptions:usingBlock:]
-   DashBoard -[DBDisplayManager _handleConnectedDisplaysIfPossible]
-/Users/runner/work/_temp/shim.dylib: replacing existing signature
 
-Screen 2 power state set to on
-enabled 1
-16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
-16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
-16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
-16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
-       2 /Users/runner/work/_temp/try-out/carlog.txt
-       0
-exit 0
+3db62cf7 Use the current name of the Siri message search initializer in the tests
