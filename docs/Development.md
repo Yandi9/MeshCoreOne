@@ -6,7 +6,7 @@ This guide provides information for developers who want to contribute to the Mes
 
 ### Prerequisites
 
-- **Xcode 26.0+** (as specified in `project.yml`), with the **watchOS platform** installed (Xcode → Settings → Components, or `xcodebuild -downloadPlatform watchOS`). The iOS app embeds the Apple Watch app, so every build of the `MC1` scheme also builds `MC1Watch`.
+- **Xcode 26.0+** (as specified in `project.yml`), with the **watchOS platform** installed (Xcode → Settings → Components, or `xcodebuild -downloadPlatform watchOS`). The iOS app embeds the Apple Watch app, so every build of the `MC1` scheme also builds `MC1Watch`. Without the watchOS platform, generate the project with `make generate WATCH=NO`, which leaves the watch app out.
 - **Swift 6.2+**
 - **XcodeGen**: Required for project file generation.
   ```bash

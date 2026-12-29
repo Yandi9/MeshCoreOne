@@ -92,8 +92,18 @@ dev.yml:
 	@echo "dev.yml not found, creating empty stub (set DEVELOPMENT_TEAM for local signing)"
 	@echo "$$DEV_YML_STUB" > dev.yml
 
-generate: dev.yml ## Regenerate MC1.xcodeproj from project.yml (xcodegen)
+# WATCH=NO leaves the Apple Watch app out, for a Mac without the watchOS platform.
+WATCH ?= YES
+SPEC_WITHOUT_WATCH := project.no-watch.yml
+
+generate: dev.yml ## Regenerate MC1.xcodeproj from project.yml (xcodegen); WATCH=NO skips the watch app
+ifeq ($(WATCH),NO)
+	sed '/^  - watch\.yml/d' project.yml > $(SPEC_WITHOUT_WATCH)
+	xcodegen generate --spec $(SPEC_WITHOUT_WATCH)
+	rm $(SPEC_WITHOUT_WATCH)
+else
 	xcodegen generate
+endif
 
 mecp-sync: ## Vendor MECP language packs and conformance vectors for VER=vX.Y.Z
 	@test -n "$(VER)" || { echo "usage: make mecp-sync VER=vX.Y.Z" >&2; exit 2; }

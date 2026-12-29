@@ -1,0 +1,62 @@
+# The Apple Watch app, included by project.yml. Kept apart so a build can go without it.
+targets:
+  MC1:
+    dependencies:
+      - target: MC1Watch
+
+  # Apple Watch companion app, embedded in MC1. Shows what the iPhone app
+  # publishes over WatchConnectivity, so it links only MC1WatchShared.
+  MC1Watch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: MC1Watch
+        excludes:
+          - "**/*.md"
+      - path: AppIcon.icon
+    dependencies:
+      - package: MC1Services
+        product: MC1WatchShared
+    preBuildScripts:
+      - name: SwiftGen
+        script: |
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          if ! command -v swiftgen &> /dev/null; then
+              echo "error: SwiftGen not installed. Install with: brew install swiftgen"
+              exit 1
+          fi
+          swiftgen config run --config "${PROJECT_DIR}/swiftgen-watch.yml"
+        inputFiles:
+          - $(PROJECT_DIR)/swiftgen-watch.yml
+          - $(PROJECT_DIR)/MC1Watch/Resources/Localization/en.lproj/Watch.strings
+        outputFiles:
+          - $(PROJECT_DIR)/MC1Watch/Resources/Generated/L10n.swift
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: MC1Watch/Info.plist
+        CURRENT_PROJECT_VERSION: 1
+        VERSIONING_SYSTEM: apple-generic
+        TARGETED_DEVICE_FAMILY: "4"
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: io.pocketmeshtest.app.watchkitapp
+          MC1_COMPANION_BUNDLE_IDENTIFIER: io.pocketmeshtest.app
+        Release:
+          PRODUCT_BUNDLE_IDENTIFIER: io.pocketmesh.app.watchkitapp
+          MC1_COMPANION_BUNDLE_IDENTIFIER: io.pocketmesh.app
+
+schemes:
+  MC1Watch:
+    build:
+      targets:
+        MC1Watch: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
