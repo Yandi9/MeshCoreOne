@@ -1,2 +1,2 @@
-2 minutes
-/Users/runner/work/_temp/build.txt:     5824 lines,     /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool /Users/runner/work/_temp/carplay/AppIcon.icon /Users/runner/work/_temp/carplay/MC1/Resources/Assets.xcassets --compile /Users/runner/
+3 minutes
+/Users/runner/work/_temp/build.txt:     7343 lines, SwiftCompile normal arm64 Compiling\ RxLogViewModel.swift,\ SNRQuality+Color.swift,\ SavePathRowView.swift,\ SavedPathDetailView.swift,\ SavedPathDetailViewModel.swift,\ SavedPathRow.swift,\ SavedPath
