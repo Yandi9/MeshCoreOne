@@ -375,11 +375,11 @@ struct DeviceSyncTests {
     #expect(try await tablet.contact.unreadCount == 0)
   }
 
-  @Test
-  func `only what arrived after a chat was read is unread`() {
+  @Test(arguments: [20.0, 3])
+  func `only what arrived after a chat was read is unread`(secondsAgo: TimeInterval) {
     let now = Date.now
     let first = DeviceSyncIncoming(id: "1", record: "1", arrivedAt: now - 60, isMention: false)
-    let second = DeviceSyncIncoming(id: "2", record: "2", arrivedAt: now - 20, isMention: false)
+    let second = DeviceSyncIncoming(id: "2", record: "2", arrivedAt: now - secondsAgo, isMention: false)
     let before = DeviceSyncUnread(
       DeviceSyncConversation(rowID: UUID(), unreadCount: 1, incoming: [first]), after: nil, arrived: ["1"], now: now - 30
     )
@@ -478,6 +478,62 @@ struct DeviceSyncTests {
     }
     #expect(try await !phone.store.fetchAllMessagesForBackup().contains { $0.text == "twice" })
     #expect(try await tablet.store.fetchAllMessagesForBackup().contains { $0.text == "twice" })
+  }
+
+  @Test
+  func `the same text from two people in the same second is two messages`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed(unreadCount: 0)
+    let other = ContactDTO.testContact(radioID: phone.radioID, publicKey: Data(repeating: 0xC0, count: 32))
+    let copies = try await [phone.contact.id, other.id].map { contactID in
+      MessageDTO.testDirectMessage(
+        radioID: phone.radioID, contactID: contactID, text: "73", timestamp: 1_700_000_000,
+        direction: .incoming, status: .delivered
+      )
+    }
+    try await phone.store.saveContact(other)
+    for copy in copies {
+      try await phone.store.saveMessage(copy)
+    }
+    try await phone.sync()
+    try await tablet.sync()
+
+    try await phone.store.deleteMessage(id: copies[1].id)
+    try await phone.sync()
+    try await tablet.edit(nickname: "Rob")
+    for install in [tablet, phone] {
+      try await install.sync()
+    }
+
+    #expect(try await phone.store.fetchAllMessagesForBackup().filter { $0.text == "73" }.map(\.id) == [copies[0].id])
+    #expect(try await tablet.store.fetchAllMessagesForBackup().count { $0.text == "73" } == 2)
+  }
+
+  @Test
+  func `deleting one of two copies of a channel picture keeps the other and sticks`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed(unreadCount: 0)
+    let first = try phone.picture(ago: 3600), second = try phone.picture(ago: 60)
+    #expect(first.deduplicationKey == second.deduplicationKey)
+    for picture in [first, second] {
+      try await phone.store.saveMessage(picture)
+    }
+    try await phone.sync()
+    try await tablet.sync()
+
+    try await phone.store.deleteMessage(id: first.id)
+    try await phone.sync()
+    try await tablet.edit(nickname: "Rob")
+    for install in [tablet, phone] {
+      try await install.sync()
+    }
+
+    #expect(try await phone.store.fetchAllMessagesForBackup().filter { $0.text == first.text }.map(\.id) == [second.id])
+    #expect(try await tablet.store.fetchAllMessagesForBackup().count { $0.text == first.text } == 2)
   }
 
   @Test(arguments: [true, false])
@@ -890,6 +946,27 @@ struct DeviceSyncTests {
   }
 
   @Test
+  func `restoring an older backup of an erased radio brings the rest back too`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    try await phone.sync()
+    try await tablet.sync()
+    let backup = try await tablet.store.deviceSyncEnvelope()
+    try await phone.receive("newer")
+    try await phone.sync()
+    try await tablet.sync()
+
+    try await tablet.store.deleteDeviceAndData(id: #require(tablet.store.fetchAllDevices().first).id)
+    _ = try await tablet.store.importBackupDatabase(backup)
+    try await tablet.sync()
+
+    let messages = try await tablet.store.fetchAllMessagesForBackup()
+    #expect(Set(messages.map(\.text)) == ["direct", "channel", "newer"])
+  }
+
+  @Test
   func `erasing the only radio sticks here and leaves the other device alone`() async throws {
     let folder = MemorySyncFolder()
     let phone = try await Install(name: "iPhone", folder: folder)
@@ -1071,6 +1148,21 @@ struct DeviceSyncTests {
       if isMention {
         try await store.incrementUnreadMentionCount(contactID: id)
       }
+    }
+
+    /// A channel picture as the radio hands it over, without the time it was sent.
+    func picture(ago: TimeInterval) throws -> MessageDTO {
+      let createdAt = Date.now - ago, sender = "Ada"
+      let text = try MCOImageCodec.text(fromAppPayload: Data([0x14, 0, 0, 0, 0]))
+      var picture = MessageDTO.testChannelMessage(
+        radioID: radioID, channelIndex: 1, text: text, timestamp: UInt32(createdAt.timeIntervalSince1970),
+        createdAt: createdAt, direction: .incoming, status: .delivered, senderNodeName: sender
+      )
+      picture.senderTimestamp = 0
+      picture.deduplicationKey = try DeduplicationKey.channelMCOImage(
+        channelIndex: 1, dataField: MCOImageTransport.dataField(text: text, senderName: sender)
+      )
+      return picture
     }
 
     /// Takes the other device's file, but the app ends before sync remembers that it did.

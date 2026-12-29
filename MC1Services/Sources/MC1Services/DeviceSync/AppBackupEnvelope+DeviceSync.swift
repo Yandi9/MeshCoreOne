@@ -222,12 +222,20 @@ private struct DeviceSyncChannelSlot: Hashable {
 }
 
 private extension MessageDTO {
-  /// The same on every device that has the message. Two devices that each received it gave it their own row
-  /// id, and the importer recognizes it by this key. The contact or slot in front differs between devices.
+  /// The same on every device that has the message, and different from the others in its conversation.
   var deviceSyncID: String {
+    deviceSyncContentID ?? id.uuidString
+  }
+
+  /// Two devices that each received a message gave it their own row id, and the importer recognizes it by this
+  /// key. The contact or slot in front differs between devices. Nil where the row id has to do: for sent
+  /// messages, which keep it everywhere, and for pictures, whose key is the same each time one is sent.
+  var deviceSyncContentID: String? {
     let conversation = channelIndex.map { "\(DeduplicationKey.channelPrefix)\($0)-" }
       ?? "\(DeduplicationKey.directMessagePrefix)\(contactID?.uuidString ?? DeduplicationKey.unknownContactPlaceholder)-"
-    guard direction == .incoming, let key = deduplicationKey, key.hasPrefix(conversation) else { return id.uuidString }
+    guard direction == .incoming, hasWireSendTime, let key = deduplicationKey, key.hasPrefix(conversation) else {
+      return nil
+    }
     return String(key.dropFirst(conversation.count))
   }
 
@@ -261,12 +269,24 @@ private extension MessageDTO {
 private struct DeviceSyncRecordKeys {
   let radio: [UUID: String]
   private let sessionRadio: [UUID: String]
+  private let senders: [UUID: String]
+  private let channels: [DeviceSyncChannelSlot: String]
 
   init(envelope: AppBackupEnvelope) {
     let radio = envelope.deviceSyncRadioKeys
     self.radio = radio
     sessionRadio = Dictionary(
       envelope.remoteNodeSessions.compactMap { session in radio[session.radioID].map { (session.id, $0) } },
+      uniquingKeysWith: { first, _ in first }
+    )
+    senders = Dictionary(
+      envelope.contacts.map { ($0.id, DeviceSyncKey.sender($0.publicKey)) }, uniquingKeysWith: { first, _ in first }
+    )
+    channels = Dictionary(
+      envelope.channels.map { channel in
+        (DeviceSyncChannelSlot(radioID: channel.radioID, index: channel.index),
+         DeviceSyncKey.channel(secret: channel.secret, index: channel.index))
+      },
       uniquingKeysWith: { first, _ in first }
     )
   }
@@ -288,7 +308,13 @@ private struct DeviceSyncRecordKeys {
   }
 
   func message(_ dto: MessageDTO) -> String? {
-    radio[dto.radioID].map { DeviceSyncKey.message(radio: $0, id: dto.deviceSyncID) }
+    radio[dto.radioID].map { radio in
+      // The same text can arrive in two conversations in the same second.
+      let conversation = dto.contactID.flatMap { senders[$0] }
+        ?? dto.channelIndex.flatMap { channels[DeviceSyncChannelSlot(radioID: dto.radioID, index: $0)] }
+      let id = conversation.flatMap { conversation in dto.deviceSyncContentID.map { "\(conversation)-\($0)" } }
+      return DeviceSyncKey.message(radio: radio, id: id ?? dto.id.uuidString)
+    }
   }
 
   func roomMessage(_ dto: RoomMessageDTO) -> String? {

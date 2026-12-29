@@ -43,7 +43,9 @@ struct DeviceSyncUnread: Codable, Equatable, Sendable {
   /// then the message is not known to be read.
   private(set) var uncounted: Set<String> = []
 
-  private static let countingDelay: TimeInterval = 10
+  /// Long enough for the app to count what it just saved. Any longer, and a message that arrives right
+  /// after the chat was read could no longer be told apart from the ones that were read.
+  private static let countingDelay: TimeInterval = 2
 
   static func mayBeUncounted(_ message: DeviceSyncIncoming, at now: Date) -> Bool {
     message.arrivedAt > now.addingTimeInterval(-countingDelay)

@@ -7,11 +7,15 @@ enum DeviceSyncKey {
   static let settingPrefix = "setting|"
   static let devicePrefix = "device|"
 
-  /// Enough of a public key to tell radios apart, short enough to repeat in every message key.
-  private static let radioKeyBytes = 8
+  /// Enough of a public key to tell radios and contacts apart, short enough to repeat in every message key.
+  private static let shortKeyBytes = 8
 
   static func radio(_ publicKey: Data) -> String {
-    publicKey.prefix(radioKeyBytes).uppercaseHexString()
+    publicKey.prefix(shortKeyBytes).uppercaseHexString()
+  }
+
+  static func sender(_ publicKey: Data) -> String {
+    publicKey.prefix(shortKeyBytes).uppercaseHexString()
   }
 
   private static let messageKind = "message"
