@@ -1,0 +1,53 @@
+name: One check job
+
+# Lives only on the ci/build-check branch of this fork. Builds one feature branch and runs the app tests that
+# cover what it changes, plus the package tests the project's own CI runs. The logs go to ci/results-BRANCH.
+on:
+  workflow_call:
+    inputs:
+      branch:
+        required: true
+        type: string
+      tests:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  app:
+    name: ${{ inputs.branch }}
+    runs-on: xcode-27
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Prepare
+        run: |
+          brew install make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
+          command -v swiftlint >/dev/null 2>&1 || brew install swiftlint
+          id=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          found = [(rt, d["name"], d["udid"]) for rt, ds in json.load(sys.stdin)["devices"].items()
+                   if ".iOS-27" in rt for d in ds if d["name"].startswith("iPhone")]
+          found.sort(key=lambda f: (f[1] == "iPhone 17e", f[0]))
+          print(found[-1][2]); print(found[-1], file=sys.stderr)')
+          echo "SIM_ID=$id" >> "$GITHUB_ENV"
+      - name: Check
+        continue-on-error: true
+        run: ci/branch-check.sh "${{ inputs.branch }}" "${{ inputs.tests }}"
+      - name: Save the logs
+        if: "!cancelled()"
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"; cd "$RUNNER_TEMP/logs"
+          find . -size +20M -delete
+          git -C "$RUNNER_TEMP/shared" log -1 --format='%H %s' > commit.txt
+          git init -q -b "ci/results-${{ inputs.branch }}" . && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -q -m "${{ inputs.branch }} ${GITHUB_RUN_ID}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" "ci/results-${{ inputs.branch }}"
