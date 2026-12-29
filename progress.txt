@@ -1,2 +1,2 @@
-3 minutes
-/Users/runner/work/_temp/build.txt:       71 lines, 
+1 minutes
+/Users/runner/work/_temp/build.txt:     2713 lines, SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/derived/SDKExplicitPrecompiledModules/UIKit-AWTGERPFY2DNX8X9SOQSQJ0PL.pcm

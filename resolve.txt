@@ -1,4 +1,0 @@
-Command line invocation:
-    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project MC1.xcodeproj -scheme MC1 -clonedSourcePackagesDirPath /Users/runner/work/_temp/packages
-
-Resolve Package Graph
