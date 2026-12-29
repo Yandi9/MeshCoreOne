@@ -81,7 +81,8 @@ private extension Conversation {
       lastMessageDate: lastMessageDate,
       unreadCount: unreadCount,
       unreadMentionCount: unreadMentionCount,
-      notificationLevel: WatchNotificationLevel(notificationLevel)
+      notificationLevel: WatchNotificationLevel(notificationLevel),
+      channelDigest: watchID.channelDigest
     )
   }
 }

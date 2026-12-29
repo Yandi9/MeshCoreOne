@@ -10,6 +10,13 @@ struct WatchSyncServiceTests {
     var canDeliver = true
     var isReachable = false
     private(set) var contexts: [WatchSnapshot] = []
+    private(set) var pushes: [WatchConversationState] = []
+
+    func push(_ message: [String: Any]) {
+      if let state = try? WatchConversationState(payload: message) {
+        pushes.append(state)
+      }
+    }
 
     func updateApplicationContext(_ applicationContext: [String: Any]) throws {
       if let snapshot = try WatchSnapshot(payload: applicationContext) {
@@ -26,6 +33,17 @@ struct WatchSyncServiceTests {
     var name: String? = "A"
     var isReadable = true
     private(set) var reads = 0
+    var messages: [WatchMessage]? = []
+    private(set) var marks: [UUID] = []
+
+    func watchConversation(_ id: WatchConversationID) async throws -> WatchConversation? {
+      guard isReadable else { throw CocoaError(.fileReadUnknown) }
+      return messages.map { WatchConversation(id: id, name: "Alice", messages: $0) }
+    }
+
+    func markReadFromWatch(_ id: WatchConversationID, through messageID: UUID) async {
+      marks.append(messageID)
+    }
 
     func makeWatchSnapshot() async throws -> WatchSnapshot {
       reads += 1
@@ -162,5 +180,85 @@ struct WatchSyncServiceTests {
     #expect(await service.answer(nil).isEmpty)
     source.isReadable = false
     #expect(await service.answer(.snapshot).isEmpty)
+  }
+
+  // MARK: - Conversations
+
+  private let chat = WatchConversationID(kind: .direct, id: UUID())
+
+  private func open(_ messages: [WatchMessage]?) -> WatchConversationState {
+    .open(WatchConversation(id: chat, name: "Alice", messages: messages ?? []))
+  }
+
+  private func message(_ text: String, status: WatchMessage.Status? = nil) -> WatchMessage {
+    WatchMessage(id: UUID(), text: text, date: Date(timeIntervalSince1970: 1_700_000_000), status: status)
+  }
+
+  @Test
+  func `the open conversation is pushed again only when it changed`() async throws {
+    watch.isReachable = true
+    source.messages = [message("Hi", status: .queued)]
+    service.adopt(source: source)
+    try await settle()
+
+    let answer = try await WatchConversationState(payload: service.answer(.conversation(chat)))
+    #expect(answer == open(source.messages))
+    service.publishNow()
+    try await settle()
+    #expect(watch.pushes.isEmpty)
+
+    source.messages = [message("Hi", status: .sent)]
+    service.messageStatusChanged()
+    clock.advance(by: WatchSyncService.openAppInterval)
+    try await waitUntil { watch.pushes == [open(source.messages)] }
+  }
+
+  @Test
+  func `nothing is pushed to a closed watch app or before it asked`() async throws {
+    source.messages = [message("Hi")]
+    service.adopt(source: source)
+    try await settle()
+    service.messageStatusChanged()
+    clock.advance(by: WatchSyncService.closedAppInterval)
+    try await waitUntil { clock.sleeperCount == 0 }
+    #expect(source.reads == 1)
+
+    _ = await service.answer(.conversation(chat))
+    source.messages = [message("Hi"), message("Again")]
+    service.publishNow()
+    try await settle()
+    #expect(watch.pushes.isEmpty)
+  }
+
+  @Test
+  func `a conversation that is gone is taken off the watch, one that could not be read is not`() async throws {
+    watch.isReachable = true
+    source.messages = [message("Hi")]
+    service.adopt(source: source)
+    try await settle()
+    _ = await service.answer(.conversation(chat))
+
+    source.isReadable = false
+    #expect(await service.answer(.conversation(chat)).isEmpty)
+    service.publishNow()
+    try await waitUntil { source.reads == 2 }
+    try await settle()
+    #expect(watch.pushes.isEmpty)
+
+    source.isReadable = true
+    source.messages = nil
+    service.publishNow()
+    try await waitUntil { watch.pushes == [.gone(chat)] }
+    #expect(try await WatchConversationState(payload: service.answer(.conversation(chat))) == .gone(chat))
+  }
+
+  @Test
+  func `marking read is passed on`() async {
+    service.adopt(source: source)
+    let seen = UUID()
+
+    #expect(await service.answer(.markRead(chat, through: seen)).isEmpty)
+
+    #expect(source.marks == [seen])
   }
 }

@@ -13,6 +13,8 @@ struct AppStateWatchSyncTests {
     let isReachable = false
     private(set) var contexts: [WatchSnapshot] = []
 
+    func push(_ message: [String: Any]) {}
+
     func updateApplicationContext(_ applicationContext: [String: Any]) throws {
       if let snapshot = try WatchSnapshot(payload: applicationContext) {
         contexts.append(snapshot)

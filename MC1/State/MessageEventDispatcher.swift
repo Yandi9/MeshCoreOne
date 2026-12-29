@@ -169,6 +169,7 @@ final class MessageEventDispatcher {
           // The Live Activity shows unseen failed DMs, so a new failure must refresh it.
           appState.refreshConversations()
         }
+        appState.watchSyncService?.messageStatusChanged()
       }
     }
     tasks.append(task)

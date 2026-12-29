@@ -27,6 +27,8 @@ public struct WatchSnapshot: WatchConnectivityPayload, Equatable, Sendable {
     public let unreadCount: Int
     public let unreadMentionCount: Int
     public let notificationLevel: WatchNotificationLevel
+    /// See `WatchConversationID.channelDigest`.
+    public let channelDigest: String?
 
     public init(
       id: UUID,
@@ -35,7 +37,8 @@ public struct WatchSnapshot: WatchConnectivityPayload, Equatable, Sendable {
       lastMessageDate: Date?,
       unreadCount: Int,
       unreadMentionCount: Int = 0,
-      notificationLevel: WatchNotificationLevel = .all
+      notificationLevel: WatchNotificationLevel = .all,
+      channelDigest: String? = nil
     ) {
       self.id = id
       self.kind = kind
@@ -44,10 +47,15 @@ public struct WatchSnapshot: WatchConnectivityPayload, Equatable, Sendable {
       self.unreadCount = unreadCount
       self.unreadMentionCount = unreadMentionCount
       self.notificationLevel = notificationLevel
+      self.channelDigest = channelDigest
     }
 
     public var isMuted: Bool {
       notificationLevel == .muted
+    }
+
+    public var hasUnread: Bool {
+      unreadCount > 0 || unreadMentionCount > 0
     }
   }
 

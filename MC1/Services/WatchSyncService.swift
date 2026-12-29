@@ -7,7 +7,7 @@ private let logger = Logger(subsystem: "com.mc1", category: "WatchSyncService")
 
 /// Publishes a `WatchSnapshot` to the paired Apple Watch app through the WatchConnectivity
 /// application context, which is latest-wins and reaches the watch even when its app is not running,
-/// and answers the watch's requests.
+/// answers the watch's requests, and keeps the conversation open on the watch up to date.
 ///
 /// One instance lives for the whole process. `MC1App` activates it in `init()` because a request
 /// from the watch can launch this app in the background, and such a launch runs only `App.init`.
@@ -29,6 +29,9 @@ final class WatchSyncService: NSObject {
   private var lastPublished: WatchSnapshot?
   /// What the watch was told live since `lastPublished`, so it may show that instead.
   private var lastAnswered: WatchSnapshot?
+  /// The conversation the watch asked for last. Changes to it are pushed while the watch app is open.
+  private var openConversation: WatchConversationID?
+  private var lastPushed: WatchConversationState?
 
   /// Uses the real watch link unless a test passes its own.
   init(
@@ -68,6 +71,12 @@ final class WatchSyncService: NSObject {
     publishTask = Task { await publishUntilCaughtUp() }
   }
 
+  /// A message moved on in its delivery. Only a conversation open on the watch shows that.
+  func messageStatusChanged() {
+    guard openConversation != nil else { return }
+    setNeedsPublish()
+  }
+
   /// Sends without waiting out the current pause: the watch app just opened, or this app is about to
   /// be suspended with changes the watch has not seen.
   func publishNow() {
@@ -87,6 +96,14 @@ final class WatchSyncService: NSObject {
         // The context backs the answer up for the next time the iPhone is out of reach.
         setNeedsPublish()
         return try snapshot.payload()
+      case let .conversation(id):
+        openConversation = id
+        let state = try await conversationState(id, from: source)
+        lastPushed = state
+        return try state.payload()
+      case let .markRead(id, messageID):
+        await source.markReadFromWatch(id, through: messageID)
+        return [:]
       }
     } catch {
       logger.error("Failed to answer the watch: \(error.localizedDescription)")
@@ -98,6 +115,7 @@ final class WatchSyncService: NSObject {
     while needsPublish, !Task.isCancelled {
       needsPublish = false
       await publish()
+      await pushOpenConversation()
       let isWatchAppOpen = session?.isReachable == true
       try? await clock.sleep(for: isWatchAppOpen ? Self.openAppInterval : Self.closedAppInterval)
     }
@@ -123,6 +141,33 @@ final class WatchSyncService: NSObject {
     } catch {
       logger.error("Failed to publish watch snapshot: \(error.localizedDescription)")
     }
+  }
+
+  private func pushOpenConversation() async {
+    guard let id = openConversation, let session, session.isReachable, let source else { return }
+    do {
+      let state = try await conversationState(id, from: source)
+      guard !Task.isCancelled, id == openConversation, session.isReachable, state != lastPushed else { return }
+      try session.push(state.payload())
+      lastPushed = state
+    } catch {
+      logger.error("Failed to push a conversation to the watch: \(error.localizedDescription)")
+    }
+  }
+
+  private func conversationState(
+    _ id: WatchConversationID,
+    from source: any WatchDataSource
+  ) async throws -> WatchConversationState {
+    try await source.watchConversation(id).map { .open($0) } ?? .gone(id)
+  }
+
+  private func handleReachabilityChange() {
+    guard session?.isReachable == true else {
+      openConversation = nil
+      return
+    }
+    publishNow()
   }
 
   private func handleSessionStateChange() {
@@ -159,8 +204,7 @@ extension WatchSyncService: WCSessionDelegate {
   }
 
   nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
-    guard session.isReachable else { return }
-    Task { @MainActor in publishNow() }
+    Task { @MainActor in handleReachabilityChange() }
   }
 
   nonisolated func session(

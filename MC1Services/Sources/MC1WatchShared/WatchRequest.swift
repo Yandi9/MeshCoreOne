@@ -5,6 +5,11 @@ import Foundation
 public enum WatchRequest: WatchConnectivityPayload, Equatable, Sendable {
   /// Answered with the current `WatchSnapshot`.
   case snapshot
+  /// Answered with a `WatchConversationState`. While the watch app stays open, the iPhone also sends
+  /// it again whenever it changes.
+  case conversation(WatchConversationID)
+  /// The user has seen the conversation up to this message. Answered with an empty reply.
+  case markRead(WatchConversationID, through: UUID)
 
   public static let payloadKey = "watchRequest"
 }

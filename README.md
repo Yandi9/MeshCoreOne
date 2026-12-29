@@ -58,7 +58,7 @@ Download from the App Store or sideload using unsigned IPA files under [Releases
 - Repeat mode
 
 ### General
-- Apple Watch companion app (radio status and conversation list)
+- Apple Watch companion app (radio status, conversations, and their messages)
 - Live Activity
 - Themes
 - Offline mesh networking (no internet required)

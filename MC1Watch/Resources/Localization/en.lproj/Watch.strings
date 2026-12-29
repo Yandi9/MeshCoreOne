@@ -39,6 +39,37 @@
 /* Location: ContentView.swift - Radio status when no radio is connected */
 "watch.connection.notConnected" = "Not Connected";
 
+// MARK: - Conversation
+
+/* Location: ConversationView.swift - Shown when a conversation has no messages */
+"watch.conversation.empty" = "No messages yet";
+
+/* Location: ConversationView.swift - Shown when a conversation was deleted or blocked, or is not on the connected radio any more */
+"watch.conversation.unavailable" = "This conversation is no longer available.";
+
+/* Location: ConversationView.swift - Shown when the iPhone is out of reach, so the messages may be old or missing */
+"watch.conversation.unreachable" = "iPhone not reachable.";
+
+/* Location: ConversationView.swift - Shown when the iPhone is in reach but could not give the messages */
+"watch.conversation.notLoaded" = "The iPhone couldn't load the messages.";
+
+// MARK: - Message
+
+/* Location: ConversationView.swift - Status of an own message that waits in the iPhone's queue for the radio */
+"watch.message.queued" = "Queued";
+
+/* Location: ConversationView.swift - Status of an own message being sent or retried */
+"watch.message.sending" = "Sending…";
+
+/* Location: ConversationView.swift - Status of an own message the radio has sent */
+"watch.message.sent" = "Sent";
+
+/* Location: ConversationView.swift - Status of an own message the recipient confirmed */
+"watch.message.delivered" = "Delivered";
+
+/* Location: ConversationView.swift - Status of an own message that could not be sent or was not confirmed */
+"watch.message.failed" = "Failed";
+
 // MARK: - Accessibility
 
 /* Location: ContentView.swift - VoiceOver label for a direct message conversation */

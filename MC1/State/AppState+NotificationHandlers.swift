@@ -107,7 +107,7 @@ extension AppState {
     }
   }
 
-  private func markNotificationAsRead(
+  func markNotificationAsRead(
     systemOperations: NotificationService.SystemOperations,
     work: (PersistenceStore) async -> [String]
   ) async {

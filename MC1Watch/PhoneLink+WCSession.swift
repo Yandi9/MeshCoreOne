@@ -35,6 +35,12 @@ extension PhoneLink: WCSessionDelegate {
     receiveContext(applicationContext)
   }
 
+  /// A change to the conversation this app has open.
+  nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+    guard let state: WatchConversationState = Self.decode(message) else { return }
+    Task { @MainActor in receivedConversation(state) }
+  }
+
   private nonisolated func receiveContext(_ context: [String: Any]) {
     guard let snapshot: WatchSnapshot = Self.decode(context) else { return }
     Task { @MainActor in receivedContext(snapshot) }

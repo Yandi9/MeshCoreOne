@@ -37,6 +37,16 @@ internal enum L10n {
       /// Location: ContentView.swift - Radio status when no radio is connected
       internal static let notConnected = L10n.tr("Watch", "watch.connection.notConnected", fallback: "Not Connected")
     }
+    internal enum Conversation {
+      /// Location: ConversationView.swift - Shown when a conversation has no messages
+      internal static let empty = L10n.tr("Watch", "watch.conversation.empty", fallback: "No messages yet")
+      /// Location: ConversationView.swift - Shown when the iPhone is in reach but could not give the messages
+      internal static let notLoaded = L10n.tr("Watch", "watch.conversation.notLoaded", fallback: "The iPhone couldn't load the messages.")
+      /// Location: ConversationView.swift - Shown when a conversation was deleted or blocked, or is not on the connected radio any more
+      internal static let unavailable = L10n.tr("Watch", "watch.conversation.unavailable", fallback: "This conversation is no longer available.")
+      /// Location: ConversationView.swift - Shown when the iPhone is out of reach, so the messages may be old or missing
+      internal static let unreachable = L10n.tr("Watch", "watch.conversation.unreachable", fallback: "iPhone not reachable.")
+    }
     internal enum Home {
       /// Location: ContentView.swift - Section header for the conversation list
       internal static let conversations = L10n.tr("Watch", "watch.home.conversations", fallback: "Conversations")
@@ -56,6 +66,18 @@ internal enum L10n {
           return L10n.tr("Watch", "watch.home.footer.updated", String(describing: p1), fallback: "Updated %@")
         }
       }
+    }
+    internal enum Message {
+      /// Location: ConversationView.swift - Status of an own message the recipient confirmed
+      internal static let delivered = L10n.tr("Watch", "watch.message.delivered", fallback: "Delivered")
+      /// Location: ConversationView.swift - Status of an own message that could not be sent or was not confirmed
+      internal static let failed = L10n.tr("Watch", "watch.message.failed", fallback: "Failed")
+      /// Location: ConversationView.swift - Status of an own message that waits in the iPhone's queue for the radio
+      internal static let queued = L10n.tr("Watch", "watch.message.queued", fallback: "Queued")
+      /// Location: ConversationView.swift - Status of an own message being sent or retried
+      internal static let sending = L10n.tr("Watch", "watch.message.sending", fallback: "Sending…")
+      /// Location: ConversationView.swift - Status of an own message the radio has sent
+      internal static let sent = L10n.tr("Watch", "watch.message.sent", fallback: "Sent")
     }
   }
 }

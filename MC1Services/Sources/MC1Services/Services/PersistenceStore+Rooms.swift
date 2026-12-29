@@ -499,4 +499,21 @@ public extension PersistenceStore {
     let messages = try modelContext.fetch(descriptor)
     return messages.map { RoomMessageDTO(from: $0) }
   }
+
+  /// The newest `limit` messages of a session, oldest first.
+  func fetchRecentRoomMessages(sessionID: UUID, limit: Int) throws -> [RoomMessageDTO] {
+    let targetSessionID = sessionID
+    let predicate = #Predicate<RoomMessage> { message in
+      message.sessionID == targetSessionID
+    }
+    var descriptor = FetchDescriptor(
+      predicate: predicate,
+      sortBy: [
+        SortDescriptor(\RoomMessage.timestamp, order: .reverse),
+        SortDescriptor(\RoomMessage.createdAt, order: .reverse)
+      ]
+    )
+    descriptor.fetchLimit = limit
+    return try modelContext.fetch(descriptor).reversed().map { RoomMessageDTO(from: $0) }
+  }
 }

@@ -6,7 +6,7 @@ import os
 private let logger = Logger(subsystem: "com.mc1", category: "PhoneLink")
 
 /// The watch app's link to the iPhone app: receives the published `WatchSnapshot` and asks the
-/// iPhone for fresh ones. `PhoneLink+WCSession` connects it to WatchConnectivity.
+/// iPhone for fresh ones and for conversations. `PhoneLink+WCSession` connects it to WatchConnectivity.
 ///
 /// The system persists the last application context, so the most recent snapshot is
 /// available at launch even when the iPhone is out of range.
@@ -29,6 +29,9 @@ final class PhoneLink: NSObject {
 
   /// Whether a request for a fresh snapshot is under way.
   private(set) var isRefreshing = false
+
+  /// Conversations asked for since launch. Kept in memory only.
+  private(set) var conversations: [WatchConversationID: WatchConversationState] = [:]
 
   /// Counts the requests for a snapshot. The system can suspend this app with one under way and
   /// deliver its answer an hour later, so only an answer to the latest one says how things are now.
@@ -80,6 +83,24 @@ final class PhoneLink: NSObject {
       isRefreshing = false
       isCurrent = false
     }
+  }
+
+  /// Asks the iPhone for a conversation's latest messages, and returns whether it could tell. While
+  /// this app stays open, the iPhone then sends them again whenever they change.
+  func loadConversation(_ id: WatchConversationID) async -> Bool {
+    let state: WatchConversationState? = try? await answer(to: .conversation(id))
+    guard let state else { return false }
+    receivedConversation(state)
+    return true
+  }
+
+  func receivedConversation(_ state: WatchConversationState) {
+    conversations[state.id] = state
+  }
+
+  /// Tells the iPhone that the user has seen a conversation up to `messageID`.
+  func markRead(_ id: WatchConversationID, through messageID: UUID) async {
+    let _: WatchConversationState? = try? await answer(to: .markRead(id, through: messageID))
   }
 
   /// Takes over the application context. It leaves `isCurrent` alone: the system also delivers one

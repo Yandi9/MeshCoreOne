@@ -149,4 +149,40 @@ struct PhoneLinkTests {
 
     #expect(!link.isCurrent)
   }
+
+  // MARK: - Conversations
+
+  private let chat = WatchConversationID(kind: .direct, id: UUID())
+
+  private func conversation(_ texts: String...) -> WatchConversationState {
+    .open(WatchConversation(id: chat, name: "Alice", messages: texts.map { WatchMessage(id: UUID(), text: $0, date: .now) }))
+  }
+
+  /// Asks for the conversation and answers the request with `respond`.
+  private func load(respond: @escaping (FakePhone.Request) throws -> Void) async throws -> Bool {
+    let count = phone.requests.count
+    let loading = Task { await link.loadConversation(chat) }
+    try await waitForRequests(count + 1)
+    #expect(phone.requests[count].content == .conversation(chat))
+    try respond(phone.requests[count])
+    return await loading.value
+  }
+
+  @Test
+  func `keeps the messages it has when the iPhone cannot tell, and drops them when they are gone`() async throws {
+    let first = conversation("Hi")
+    let isLoaded = try await load { try $0.reply(first.payload()) }
+    #expect(isLoaded)
+    #expect(link.conversations[chat] == first)
+
+    let isUnclear = try await load { $0.reply([:]) }
+    let isLost = try await load { $0.fail(FakePhone.LostError()) }
+    #expect([isUnclear, isLost] == [false, false])
+    #expect(link.conversations[chat] == first)
+
+    let gone = WatchConversationState.gone(chat)
+    let isGone = try await load { try $0.reply(gone.payload()) }
+    #expect(isGone)
+    #expect(link.conversations[chat] == .gone(chat))
+  }
 }

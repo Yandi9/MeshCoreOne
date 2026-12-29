@@ -37,7 +37,9 @@ struct ContentView: View {
                 .foregroundStyle(.secondary)
             } else {
               ForEach(snapshot.conversations) { conversation in
-                ConversationRow(conversation: conversation)
+                NavigationLink(value: conversation.conversationID) {
+                  ConversationRow(conversation: conversation)
+                }
               }
             }
           }
@@ -50,6 +52,9 @@ struct ContentView: View {
         }
       }
       .navigationTitle(L10n.Watch.Home.title)
+      .navigationDestination(for: WatchConversationID.self) { id in
+        ConversationView(id: id, phone: phone)
+      }
     }
     .onChange(of: scenePhase, initial: true) { _, newPhase in
       if newPhase == .active {
