@@ -1,2 +1,2 @@
-1 minutes
-/Users/runner/work/_temp/build.txt:     2713 lines, SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/_temp/derived/SDKExplicitPrecompiledModules/UIKit-AWTGERPFY2DNX8X9SOQSQJ0PL.pcm
+2 minutes
+/Users/runner/work/_temp/build.txt:     5824 lines,     /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool /Users/runner/work/_temp/carplay/AppIcon.icon /Users/runner/work/_temp/carplay/MC1/Resources/Assets.xcassets --compile /Users/runner/
