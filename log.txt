@@ -12,3 +12,4 @@ ff4cc767 Keep the CarPlay directions test from crashing the Swift compiler in Xc
 [14:05:46] files
 /Applications/Xcode_27.1.app/Contents/Developer/../Applications/DeviceHub.app
 /Applications/Xcode_27.1.app/Contents/Developer/../Applications/DeviceHub.app/Contents/MacOS/DeviceHub
+exit 0
