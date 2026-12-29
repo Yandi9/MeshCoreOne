@@ -16,3 +16,4 @@ null
 /Users/runner/work/_temp/shim.dylib: replacing existing signature
 
 Screen 2 power state set to on
+enabled 1
