@@ -2260,6 +2260,12 @@
 /* Device sync error: the chosen folder cannot be opened */
 "settings.backup.sync.error.folder_unavailable" = "Nie można otworzyć folderu synchronizacji. Wybierz go ponownie.";
 
+/* Device sync error: turning sync off failed because this device's file could not be removed */
+"settings.backup.sync.error.file_not_removed" = "Nie udało się usunąć pliku tego urządzenia z folderu synchronizacji, więc synchronizacja jest nadal włączona. Spróbuj ponownie.";
+
+/* Device sync error: this device's file, with messages and keys, may still be in a folder it no longer uses */
+"settings.backup.sync.error.file_left_behind" = "W poprzednio używanym folderze może nadal znajdować się plik z wiadomościami i kluczami szyfrowania kanałów z tego urządzenia. Możesz go usunąć w aplikacji Pliki.";
+
 /* Device sync error: another device uses a newer sync format */
 "settings.backup.sync.error.newer_version" = "Inne urządzenie używa nowszej wersji MeshCore One. Zaktualizuj aplikację na tym urządzeniu, aby się z nim synchronizować.";
 

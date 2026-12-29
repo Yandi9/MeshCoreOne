@@ -6815,6 +6815,10 @@ public enum L10n {
             public static func failed(_ p1: Any) -> String {
               return L10n.tr("Settings", "settings.backup.sync.error.failed", String(describing: p1), fallback: "The last sync didn't finish: %@")
             }
+            /// Device sync error: this device's file, with messages and keys, may still be in a folder it no longer uses
+            public static let fileLeftBehind = L10n.tr("Settings", "settings.backup.sync.error.file_left_behind", fallback: "A file with this device's messages and channel encryption keys may still be in the folder you used before. You can delete it in the Files app.")
+            /// Device sync error: turning sync off failed because this device's file could not be removed
+            public static let fileNotRemoved = L10n.tr("Settings", "settings.backup.sync.error.file_not_removed", fallback: "This device's file couldn't be removed from the sync folder, so syncing is still on. Try again.")
             /// Device sync error: the chosen folder cannot be opened
             public static let folderUnavailable = L10n.tr("Settings", "settings.backup.sync.error.folder_unavailable", fallback: "The sync folder can't be opened. Choose it again.")
             /// Device sync error: another device uses a newer sync format

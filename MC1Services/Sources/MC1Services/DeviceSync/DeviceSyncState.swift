@@ -24,7 +24,9 @@ struct DeviceSyncRegister: Codable, Equatable, Sendable {
 /// What this device remembers between syncs. Changes and deletions are found by comparing the
 /// store with this memory, so no code that edits the store has to report to sync.
 struct DeviceSyncState: Codable, Equatable, Sendable {
-  let deviceID: UUID
+  private(set) var deviceID: UUID
+  /// The phone or tablet this memory was made on, as iOS identifies it to the app.
+  private var vendorID: UUID?
   private(set) var registers: [String: DeviceSyncRegister] = [:]
   /// Records present after the last sync.
   private(set) var knownRecords: Set<String> = []
@@ -49,6 +51,20 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
 
   init(deviceID: UUID = UUID()) {
     self.deviceID = deviceID
+  }
+
+  /// Ties this memory to the device it is on. Moving to a new phone can copy it there, and two phones
+  /// with one identity would keep overwriting the same file and never see each other. The copy starts
+  /// a new identity and leaves the first phone's file alone.
+  /// - Returns: False when nothing changed.
+  mutating func claim(vendorID: UUID?) -> Bool {
+    guard let vendorID, vendorID != self.vendorID else { return false }
+    if self.vendorID != nil {
+      deviceID = UUID()
+      lastExportDigest = nil
+    }
+    self.vendorID = vendorID
+    return true
   }
 
   /// Records local changes and deletions since the last sync.

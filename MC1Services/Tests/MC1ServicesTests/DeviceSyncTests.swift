@@ -135,7 +135,7 @@ struct DeviceSyncTests {
     #expect(names.count == 2)
     #expect(names.allSatisfy(DeviceSyncFile.isSyncFile))
 
-    await mac.engine.stop()
+    try await mac.engine.stop()
     #expect(try await folder.fileNames().count == 1)
   }
 
@@ -497,6 +497,46 @@ struct DeviceSyncTests {
     }
   }
 
+  // MARK: - Files and identity
+
+  @Test
+  func `a phone set up from another one keeps its own file`() async throws {
+    let folder = MemorySyncFolder()
+    let old = try await Install(name: "iPhone", folder: folder)
+    try await old.seed()
+    try await old.sync()
+    let new = try await Install(name: "New iPhone", folder: folder, copying: old)
+
+    let outcome = try await new.sync()
+
+    #expect(outcome.peers.map(\.name) == ["iPhone"])
+    #expect(try new.fileName != old.fileName)
+    #expect(await folder.fileNames().count == 2)
+    #expect(try await old.sync().peers.map(\.name) == ["New iPhone"])
+  }
+
+  @Test
+  func `a file that cannot be removed is reported and can be removed later`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    try await phone.seed()
+    try await phone.sync()
+
+    await folder.setRemovable(false)
+    await #expect(throws: CocoaError.self) { try await phone.engine.stop() }
+    #expect(try await folder.fileNames() == [phone.fileName])
+
+    await folder.setRemovable(true)
+    try await phone.engine.stop()
+    #expect(await folder.fileNames().isEmpty)
+  }
+
+  @Test(.timeLimit(.minutes(1)))
+  func `files that cannot be downloaded are waited for together`() async throws {
+    let phone = try await Install(name: "iPhone", folder: StuckFolder(count: 3))
+    #expect(try await phone.sync().problem != nil)
+  }
+
   // MARK: - Fixtures
 
   private static let contactRow = DeviceSyncRow.contact(
@@ -524,12 +564,21 @@ struct DeviceSyncTests {
       get throws { try DeviceSyncFile.name(for: state.deviceID) }
     }
 
-    init(name: String, folder: any DeviceSyncStorage) async throws {
+    /// - Parameter copying: Starts with that device's messages and memory, as a phone set up from it can.
+    init(name: String, folder: any DeviceSyncStorage, copying other: Install? = nil) async throws {
       store = try PersistenceStore(modelContainer: PersistenceStore.createContainer(inMemory: true))
-      try await store.saveDevice(.testDevice(id: radioID, radioID: radioID, publicKey: DeviceSyncTests.radioKey))
+      if let other {
+        _ = try await store.importBackupDatabase(other.store.deviceSyncEnvelope())
+      } else {
+        try await store.saveDevice(.testDevice(id: radioID, radioID: radioID, publicKey: DeviceSyncTests.radioKey))
+      }
       stateURL = FileManager.default.temporaryDirectory.appendingPathComponent("\(suiteName)/state.plist")
+      if let other {
+        try FileManager.default.createDirectory(at: stateURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try FileManager.default.copyItem(at: other.stateURL, to: stateURL)
+      }
       engine = DeviceSyncEngine(
-        store: store, storage: folder, stateURL: stateURL, deviceName: name,
+        store: store, storage: folder, stateURL: stateURL, deviceName: name, vendorID: UUID(),
         defaults: { [suiteName] in UserDefaults(suiteName: suiteName) ?? .standard },
         now: { .now }
       )
@@ -574,13 +623,45 @@ private actor FakeRadio {
   }
 }
 
+/// Lists files that never arrive. A read gives up only once all of them are being read.
+private actor StuckFolder: DeviceSyncStorage {
+  private let count: Int
+  private var waiting: [CheckedContinuation<Void, Never>] = []
+
+  init(count: Int) {
+    self.count = count
+  }
+
+  func fileNames() -> [String] {
+    (0..<count).map { "MC1-\($0).mc1sync" }
+  }
+
+  func read(_: String) async throws -> Data {
+    await withCheckedContinuation { continuation in
+      waiting.append(continuation)
+      if waiting.count == count {
+        waiting.forEach { $0.resume() }
+      }
+    }
+    throw CocoaError(.userCancelled)
+  }
+
+  func write(_: Data, to _: String) {}
+  func remove(_: String) {}
+}
+
 private actor MemorySyncFolder: DeviceSyncStorage {
   private var files: [String: Data] = [:]
   private var isReadable = true
+  private var isRemovable = true
   private(set) var writeCount = 0
 
   func setReadable(_ isReadable: Bool) {
     self.isReadable = isReadable
+  }
+
+  func setRemovable(_ isRemovable: Bool) {
+    self.isRemovable = isRemovable
   }
 
   func fileNames() -> [String] {
@@ -597,7 +678,8 @@ private actor MemorySyncFolder: DeviceSyncStorage {
     writeCount += 1
   }
 
-  func remove(_ name: String) {
+  func remove(_ name: String) throws {
+    guard isRemovable else { throw CocoaError(.fileWriteNoPermission) }
     files[name] = nil
   }
 }

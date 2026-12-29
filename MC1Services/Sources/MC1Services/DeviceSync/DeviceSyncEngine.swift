@@ -44,6 +44,7 @@ public actor DeviceSyncEngine {
   private let storage: any DeviceSyncStorage
   private let stateURL: URL
   private let deviceName: String
+  private let vendorID: UUID?
   private let defaults: @Sendable () -> UserDefaults
   private let now: @Sendable () -> Date
   private let logger = PersistentLogger(subsystem: "com.mc1", category: "DeviceSync")
@@ -51,14 +52,16 @@ public actor DeviceSyncEngine {
   /// Fixed so an unchanged store always encodes to the same bytes.
   private static let envelopeDate = Date(timeIntervalSince1970: 0)
 
+  /// - Parameter vendorID: Differs between two phones even when one was set up from the other.
   public init(
     persistenceStore: PersistenceStore,
     storage: any DeviceSyncStorage,
     stateURL: URL,
-    deviceName: String
+    deviceName: String,
+    vendorID: UUID?
   ) {
     self.init(
-      store: persistenceStore, storage: storage, stateURL: stateURL, deviceName: deviceName,
+      store: persistenceStore, storage: storage, stateURL: stateURL, deviceName: deviceName, vendorID: vendorID,
       defaults: { .standard }, now: { .now }
     )
   }
@@ -68,6 +71,7 @@ public actor DeviceSyncEngine {
     storage: any DeviceSyncStorage,
     stateURL: URL,
     deviceName: String,
+    vendorID: UUID?,
     defaults: @escaping @Sendable () -> UserDefaults,
     now: @escaping @Sendable () -> Date
   ) {
@@ -75,6 +79,7 @@ public actor DeviceSyncEngine {
     self.storage = storage
     self.stateURL = stateURL
     self.deviceName = deviceName
+    self.vendorID = vendorID
     self.defaults = defaults
     self.now = now
   }
@@ -161,20 +166,50 @@ public actor DeviceSyncEngine {
     return false
   }
 
-  /// Forgets everything sync remembered and removes this device's file. Synced data stays.
-  public func stop() async {
-    let ownName = DeviceSyncFile.name(for: loadState().deviceID)
-    try? await storage.remove(ownName)
+  /// Removes this device's file and forgets everything sync remembered. Synced data stays.
+  ///
+  /// Throws and forgets nothing when the file cannot be removed. It holds messages and channel keys,
+  /// and without the memory nobody could tell anymore which file is this device's.
+  public func stop() async throws {
+    try await removeOwnFile()
     try? FileManager.default.removeItem(at: stateURL)
+  }
+
+  /// Takes this device's file out of the folder, for one that is no longer used.
+  public func removeOwnFile() async throws {
+    guard try await hasOwnFile() else { return }
+    try await storage.remove(DeviceSyncFile.name(for: loadState().deviceID))
+  }
+
+  public func hasOwnFile() async throws -> Bool {
+    try await storage.fileNames().contains(DeviceSyncFile.name(for: loadState().deviceID))
   }
 
   // MARK: - Import
 
   private func readPeers(_ names: [String], outcome: inout Outcome) async -> [PeerFile] {
+    // All at once, so several files that cannot be downloaded cost one timeout instead of one each.
+    let files = await withTaskGroup(of: (String, Result<DeviceSyncFile, any Error>).self) { group in
+      for name in names {
+        group.addTask { [storage] in
+          do {
+            return try await (name, .success(DeviceSyncFile.decode(storage.read(name))))
+          } catch {
+            return (name, .failure(error))
+          }
+        }
+      }
+      var files: [String: Result<DeviceSyncFile, any Error>] = [:]
+      for await (name, file) in group {
+        files[name] = file
+      }
+      return files
+    }
+
     var peers: [PeerFile] = []
-    for name in names {
+    for name in names.sorted() {
       do {
-        let file = try await DeviceSyncFile.decode(storage.read(name))
+        guard let file = try files[name]?.get() else { continue }
         peers.append(PeerFile(name: name, file: file))
         outcome.peers.append(Peer(name: file.deviceName, savedAt: file.savedAt))
       } catch {
@@ -263,6 +298,15 @@ public actor DeviceSyncEngine {
   // MARK: - State
 
   private func loadState() -> DeviceSyncState {
+    var state = savedState()
+    if state.claim(vendorID: vendorID) {
+      // Right away, so a sync that is cut short cannot leave a file behind under a forgotten identity.
+      try? saveState(state)
+    }
+    return state
+  }
+
+  private func savedState() -> DeviceSyncState {
     guard let data = try? Data(contentsOf: stateURL) else { return DeviceSyncState() }
     do {
       return try PropertyListDecoder().decode(DeviceSyncState.self, from: data)

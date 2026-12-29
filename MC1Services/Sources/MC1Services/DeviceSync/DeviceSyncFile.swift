@@ -78,4 +78,8 @@ public enum DeviceSyncError: Error, Equatable, Sendable {
   case folderUnavailable
   /// Another device runs an app version with a newer sync format.
   case newerVersion
+  /// This device's file could not be removed, so syncing stays on.
+  case fileNotRemoved
+  /// This device's file may still be in a folder it no longer uses.
+  case fileLeftBehind
 }

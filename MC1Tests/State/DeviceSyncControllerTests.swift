@@ -82,6 +82,73 @@ struct DeviceSyncControllerTests {
     #expect(controller.problem as? DeviceSyncError == .folderUnavailable)
     #expect(!controller.isSyncing)
     #expect(!controller.isPreparing)
+
+    await controller.stop()
+    #expect(!controller.isEnabled)
+    #expect(controller.problem as? DeviceSyncError == .fileLeftBehind)
+  }
+
+  @Test
+  func `stopping stays on and says so when the file cannot be removed`() async throws {
+    let fixture = try Fixture()
+    defer { fixture.cleanUp() }
+    let controller = fixture.makeController()
+    await controller.useFolder(fixture.folder)
+
+    try fixture.setWritable(false)
+    await controller.stop()
+    #expect(controller.isEnabled)
+    #expect(controller.problem as? DeviceSyncError == .fileNotRemoved)
+    #expect(try fixture.syncFiles().count == 1)
+
+    try fixture.setWritable(true)
+    await controller.stop()
+    #expect(!controller.isEnabled)
+    #expect(controller.problem == nil)
+    #expect(try fixture.syncFiles().isEmpty)
+  }
+
+  @Test
+  func `choosing another folder takes this device's file out of the old one`() async throws {
+    let fixture = try Fixture()
+    defer { fixture.cleanUp() }
+    let controller = fixture.makeController()
+    await controller.useFolder(fixture.folder)
+
+    await controller.useFolder(fixture.otherFolder)
+    #expect(controller.problem == nil)
+    #expect(try fixture.syncFiles().isEmpty)
+    #expect(try fixture.syncFiles(in: fixture.otherFolder).count == 1)
+
+    // Moved in Files, then chosen again: the file moved along, so nothing was left behind.
+    let moved = fixture.otherFolder.appendingPathExtension("moved")
+    try FileManager.default.moveItem(at: fixture.otherFolder, to: moved)
+    await controller.useFolder(moved)
+    #expect(controller.problem == nil)
+    #expect(try fixture.syncFiles(in: moved).count == 1)
+
+    try FileManager.default.removeItem(at: moved)
+    await controller.useFolder(fixture.folder)
+    #expect(controller.problem as? DeviceSyncError == .fileLeftBehind)
+    #expect(try fixture.syncFiles().count == 1)
+    await controller.stop()
+  }
+
+  @Test
+  func `messages wait while a radio is still connecting`() async throws {
+    let fixture = try Fixture()
+    defer { fixture.cleanUp() }
+    let messageCount = try await fixture.saveFileFromAnotherDevice()
+    let controller = fixture.makeController()
+    fixture.manager.setTestState(connectionState: .connecting)
+
+    await controller.useFolder(fixture.folder)
+    #expect(controller.hasWaitingMessages)
+    #expect(try await fixture.manager.persistenceStore.fetchAllMessagesForBackup().isEmpty)
+
+    fixture.manager.setTestState(connectionState: .disconnected)
+    await controller.syncNow()
+    #expect(try await fixture.manager.persistenceStore.fetchAllMessagesForBackup().count == messageCount)
     await controller.stop()
   }
 
@@ -90,15 +157,18 @@ struct DeviceSyncControllerTests {
   @MainActor
   private struct Fixture {
     let folder: URL
+    let otherFolder: URL
+    let manager: ConnectionManager
     private let root: URL
     private let suiteName: String
     private let defaults: UserDefaults
-    private let manager: ConnectionManager
 
     init() throws {
       root = FileManager.default.temporaryDirectory.appendingPathComponent("sync-\(UUID().uuidString)")
       folder = root.appendingPathComponent("MeshCore One", isDirectory: true)
+      otherFolder = root.appendingPathComponent("Other", isDirectory: true)
       try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+      try FileManager.default.createDirectory(at: otherFolder, withIntermediateDirectories: true)
       suiteName = "device-sync-controller-\(UUID().uuidString)"
       defaults = try #require(UserDefaults(suiteName: suiteName))
       manager = try ConnectionManager(
@@ -112,11 +182,35 @@ struct DeviceSyncControllerTests {
       )
     }
 
-    func syncFiles() throws -> [String] {
-      try FileManager.default.contentsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".mc1sync") }
+    func syncFiles(in directory: URL? = nil) throws -> [String] {
+      try FileManager.default.contentsOfDirectory(atPath: (directory ?? folder).path).filter { $0.hasSuffix(".mc1sync") }
+    }
+
+    /// A folder that cannot be written to does not let go of its files either.
+    func setWritable(_ isWritable: Bool) throws {
+      try FileManager.default.setAttributes([.posixPermissions: isWritable ? 0o755 : 0o555], ofItemAtPath: folder.path)
+    }
+
+    /// - Returns: How many messages the other device has.
+    func saveFileFromAnotherDevice() async throws -> Int {
+      let store = try PersistenceStore(modelContainer: PersistenceStore.createContainer(inMemory: true))
+      let index = MockDataProvider.bayAreaChannelIndex
+      let messages = MockDataProvider.channelMessages(for: index)
+      try await store.saveDevice(MockDataProvider.simulatorDevice)
+      try await store.saveChannel(#require(MockDataProvider.channels.first { $0.index == index }))
+      for message in messages {
+        try await store.saveMessage(message)
+      }
+      let engine = DeviceSyncEngine(
+        persistenceStore: store, storage: DeviceSyncFolder(url: folder, timeoutSeconds: 20),
+        stateURL: root.appendingPathComponent("other-state.plist"), deviceName: "iPhone", vendorID: UUID()
+      )
+      _ = try await engine.sync { .nothing }
+      return messages.count
     }
 
     func cleanUp() {
+      try? setWritable(true)
       try? FileManager.default.removeItem(at: root)
       defaults.removePersistentDomain(forName: suiteName)
     }

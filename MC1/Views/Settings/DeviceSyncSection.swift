@@ -87,6 +87,8 @@ struct DeviceSyncSection: View {
     switch problem as? DeviceSyncError {
     case .folderUnavailable: return Strings.Error.folderUnavailable
     case .newerVersion: return Strings.Error.newerVersion
+    case .fileNotRemoved: return Strings.Error.fileNotRemoved
+    case .fileLeftBehind: return Strings.Error.fileLeftBehind
     case nil: return Strings.Error.failed(problem.userFacingMessage)
     }
   }

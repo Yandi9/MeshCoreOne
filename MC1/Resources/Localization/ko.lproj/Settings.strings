@@ -2265,6 +2265,12 @@
 /* Device sync error: the chosen folder cannot be opened */
 "settings.backup.sync.error.folder_unavailable" = "동기화 폴더를 열 수 없습니다. 다시 선택하세요.";
 
+/* Device sync error: turning sync off failed because this device's file could not be removed */
+"settings.backup.sync.error.file_not_removed" = "동기화 폴더에서 이 기기의 파일을 제거할 수 없어 동기화가 계속 켜져 있습니다. 다시 시도하세요.";
+
+/* Device sync error: this device's file, with messages and keys, may still be in a folder it no longer uses */
+"settings.backup.sync.error.file_left_behind" = "이전에 사용한 폴더에 이 기기의 메시지와 채널 암호화 키가 담긴 파일이 남아 있을 수 있습니다. 파일 앱에서 삭제할 수 있습니다.";
+
 /* Device sync error: another device uses a newer sync format */
 "settings.backup.sync.error.newer_version" = "다른 기기에서 더 새로운 버전의 MeshCore One을 사용 중입니다. 동기화하려면 이 기기의 앱을 업데이트하세요.";
 

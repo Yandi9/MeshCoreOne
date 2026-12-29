@@ -2260,6 +2260,12 @@
 /* Device sync error: the chosen folder cannot be opened */
 "settings.backup.sync.error.folder_unavailable" = "De synchronisatiemap kan niet worden geopend. Kies hem opnieuw.";
 
+/* Device sync error: turning sync off failed because this device's file could not be removed */
+"settings.backup.sync.error.file_not_removed" = "Het bestand van dit apparaat kon niet uit de synchronisatiemap worden verwijderd, dus synchroniseren staat nog aan. Probeer het opnieuw.";
+
+/* Device sync error: this device's file, with messages and keys, may still be in a folder it no longer uses */
+"settings.backup.sync.error.file_left_behind" = "In de map die je eerder gebruikte, staat mogelijk nog een bestand met de berichten en kanaalsleutels van dit apparaat. Je kunt het verwijderen in de app Bestanden.";
+
 /* Device sync error: another device uses a newer sync format */
 "settings.backup.sync.error.newer_version" = "Een ander apparaat gebruikt een nieuwere versie van MeshCore One. Werk de app op dit apparaat bij om ermee te synchroniseren.";
 

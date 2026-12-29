@@ -86,9 +86,16 @@ final class DeviceSyncController {
       if isScoped { url.stopAccessingSecurityScopedResource() }
     }
     do {
-      try defaults.set(url.bookmarkData(), forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
+      let bookmark = try url.bookmarkData()
+      let isMoving = defaults.data(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue) != nil && folderURL != url
+      let previousURL = folderURL
+      defaults.set(bookmark, forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
       folderURL = url
+      let didLeaveFile = if isMoving { await !removeFile(from: previousURL, movingTo: url) } else { false }
       await syncNow()
+      if didLeaveFile {
+        problem = DeviceSyncError.fileLeftBehind
+      }
       startRepeating()
     } catch {
       problem = error
@@ -96,20 +103,49 @@ final class DeviceSyncController {
   }
 
   /// Stops syncing and removes this device's file. Everything already synced stays on every device.
+  ///
+  /// Stays on when the file cannot be removed, so the person can try again. A folder that is gone or no
+  /// longer shared could never succeed, so then it stops and says that the file may still be there.
   func stop() async {
     repeatTask?.cancel()
     repeatTask = nil
-    await lastSyncTask?.value
-    if let engine = makeEngine(timeoutSeconds: Timing.timeoutSeconds) {
-      await engine.stop()
+    await enqueue { [self] in
+      var leftover: DeviceSyncError?
+      do {
+        try await makeEngine(timeoutSeconds: Timing.timeoutSeconds)?.stop()
+      } catch DeviceSyncError.folderUnavailable {
+        leftover = .fileLeftBehind
+      } catch {
+        logger.error("Sync file could not be removed: \(error.localizedDescription)")
+        problem = DeviceSyncError.fileNotRemoved
+        startRepeating()
+        return
+      }
+      defaults.removeObject(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
+      defaults.removeObject(forKey: AppStorageKey.deviceSyncLastDate.rawValue)
+      folderURL = nil
+      lastSyncDate = nil
+      peers = []
+      hasWaitingMessages = false
+      problem = leftover
     }
-    defaults.removeObject(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
-    defaults.removeObject(forKey: AppStorageKey.deviceSyncLastDate.rawValue)
-    folderURL = nil
-    lastSyncDate = nil
-    peers = []
-    hasWaitingMessages = false
-    problem = nil
+  }
+
+  /// Takes this device's file, with its messages and channel keys, out of a folder it no longer uses.
+  /// - Returns: False when the file may still be there.
+  private func removeFile(from previousURL: URL?, movingTo url: URL) async -> Bool {
+    await enqueue { [self] in
+      do {
+        guard let previousURL else { throw DeviceSyncError.folderUnavailable }
+        try await makeEngine(folderURL: previousURL, timeoutSeconds: Timing.timeoutSeconds).removeOwnFile()
+        return true
+      } catch {
+        logger.error("Sync file could not be removed from the previous folder: \(error.localizedDescription)")
+        // Choosing a folder again after it was moved finds the same file in it.
+        let engine = makeEngine(folderURL: url, timeoutSeconds: Timing.timeoutSeconds)
+        return await (try? engine.hasOwnFile()) ?? false
+      }
+    }
   }
 
   // MARK: - Triggers
@@ -194,21 +230,27 @@ final class DeviceSyncController {
     lastSyncDate.map { abs($0.timeIntervalSinceNow) >= interval } ?? true
   }
 
-  /// Runs one sync at a time, in the order they were asked for.
   private func enqueueSync(timeoutSeconds: Int, isSaveOnly: Bool = false) async {
+    await enqueue { [self] in
+      await performSync(timeoutSeconds: timeoutSeconds, isSaveOnly: isSaveOnly)
+    }
+  }
+
+  /// Runs one piece of folder work at a time, in the order it was asked for.
+  private func enqueue<T: Sendable>(_ work: @escaping @MainActor () async -> T) async -> T {
     let previous = lastSyncTask
     let task = Task {
       await previous?.value
-      await performSync(timeoutSeconds: timeoutSeconds, isSaveOnly: isSaveOnly)
+      isSyncing = true
+      defer { isSyncing = false }
+      return await work()
     }
-    lastSyncTask = task
-    await task.value
+    lastSyncTask = Task { _ = await task.value }
+    return await task.value
   }
 
   private func performSync(timeoutSeconds: Int, isSaveOnly: Bool) async {
     guard let engine = makeEngine(timeoutSeconds: timeoutSeconds) else { return }
-    isSyncing = true
-    defer { isSyncing = false }
     // Cleared first, so a change made during the sync is saved by the next one.
     hasUnsavedChanges = false
     do {
@@ -240,12 +282,16 @@ final class DeviceSyncController {
   }
 
   private func makeEngine(timeoutSeconds: Int) -> DeviceSyncEngine? {
-    guard let folderURL else { return nil }
-    return DeviceSyncEngine(
+    folderURL.map { makeEngine(folderURL: $0, timeoutSeconds: timeoutSeconds) }
+  }
+
+  private func makeEngine(folderURL: URL, timeoutSeconds: Int) -> DeviceSyncEngine {
+    DeviceSyncEngine(
       persistenceStore: connectionManager.persistenceStore,
       storage: DeviceSyncFolder(url: folderURL, timeoutSeconds: timeoutSeconds),
       stateURL: stateURL,
-      deviceName: Self.deviceName
+      deviceName: Self.deviceName,
+      vendorID: UIDevice.current.identifierForVendor
     )
   }
 
