@@ -7,3 +7,4 @@ enabled 1
 64305	0	com.apple.carkitd
 65685	0	com.apple.CarPlayApp
 io.pocketmeshtest.app: 67547
+Screen 3 geometry set to 1920x720 (scale 2.0)
