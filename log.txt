@@ -13,3 +13,7 @@ error: Build failed
 error: SwiftCompile normal arm64 /Users/runner/work/_temp/services/MC1Services/Sources/MC1Services/Services/NotificationService+Routing.swift failed with a nonzero exit code. Command line:     cd /Users/runner/work/_temp/services
 services.sh: line 10: 86407 Killed: 9               swift test --package-path MC1Services --no-parallel --skip-build > "$RUNNER_TEMP/ui.txt" 2>&1
 [16:19:29] hung, trying again
+✔ Test run with 2809 tests in 315 suites passed after 172.024 seconds.
+services.sh: line 8: 23753 Terminated: 15          ( sleep 600; pkill -9 -f "MC1ServicesPackageTests|swiftpm-testing-helper|swift-test" )
+[16:22:23] finished
+exit 0
