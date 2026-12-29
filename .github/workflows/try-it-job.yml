@@ -1,0 +1,37 @@
+name: Try it job
+
+# Lives only on the ci/build-check branch of this fork. Builds the app for the simulator, then runs the
+# scripts pushed to the ci/try-in branch one at a time and pushes what they save to ci/try-out.
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  app:
+    name: Session
+    runs-on: xcode-27
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Prepare
+        run: |
+          brew install make
+          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          command -v swiftgen >/dev/null 2>&1 || brew install swiftgen
+          command -v swiftlint >/dev/null 2>&1 || brew install swiftlint
+          id=$(xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          found = [(rt, d["name"], d["udid"]) for rt, ds in json.load(sys.stdin)["devices"].items()
+                   if ".iOS-27" in rt for d in ds if d["name"].startswith("iPhone")]
+          found.sort(key=lambda f: (f[1] == "iPhone 17e", f[0]))
+          print(found[-1][2]); print(found[-1], file=sys.stderr)')
+          echo "SIM_ID=$id" >> "$GITHUB_ENV"
+      - name: Session
+        env:
+          TOKEN: ${{ github.token }}
+        run: ci/try-session.sh

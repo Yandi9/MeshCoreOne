@@ -1,0 +1,219 @@
+name: Try it
+
+# GitHub cancels a job when it has had no free Xcode 27 machine for 15 minutes. Each attempt
+# below runs only if the one before it never got a machine. Test failures don't fail the job, so
+# they don't cause a retry; they are listed in its annotations.
+on:
+  push:
+    branches:
+      - ci/build-check
+    paths:
+      - .github/workflows/try-it*.yml
+      - ci/try-session.sh
+
+concurrency:
+  group: try-it
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  try1:
+    name: Attempt 1
+    uses: ./.github/workflows/try-it-job.yml
+  try2:
+    name: Attempt 2
+    needs: try1
+    if: always() && needs.try1.result != 'success' && needs.try1.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try3:
+    name: Attempt 3
+    needs: try2
+    if: always() && needs.try2.result != 'success' && needs.try2.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try4:
+    name: Attempt 4
+    needs: try3
+    if: always() && needs.try3.result != 'success' && needs.try3.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try5:
+    name: Attempt 5
+    needs: try4
+    if: always() && needs.try4.result != 'success' && needs.try4.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try6:
+    name: Attempt 6
+    needs: try5
+    if: always() && needs.try5.result != 'success' && needs.try5.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try7:
+    name: Attempt 7
+    needs: try6
+    if: always() && needs.try6.result != 'success' && needs.try6.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try8:
+    name: Attempt 8
+    needs: try7
+    if: always() && needs.try7.result != 'success' && needs.try7.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try9:
+    name: Attempt 9
+    needs: try8
+    if: always() && needs.try8.result != 'success' && needs.try8.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try10:
+    name: Attempt 10
+    needs: try9
+    if: always() && needs.try9.result != 'success' && needs.try9.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try11:
+    name: Attempt 11
+    needs: try10
+    if: always() && needs.try10.result != 'success' && needs.try10.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try12:
+    name: Attempt 12
+    needs: try11
+    if: always() && needs.try11.result != 'success' && needs.try11.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try13:
+    name: Attempt 13
+    needs: try12
+    if: always() && needs.try12.result != 'success' && needs.try12.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try14:
+    name: Attempt 14
+    needs: try13
+    if: always() && needs.try13.result != 'success' && needs.try13.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try15:
+    name: Attempt 15
+    needs: try14
+    if: always() && needs.try14.result != 'success' && needs.try14.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try16:
+    name: Attempt 16
+    needs: try15
+    if: always() && needs.try15.result != 'success' && needs.try15.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try17:
+    name: Attempt 17
+    needs: try16
+    if: always() && needs.try16.result != 'success' && needs.try16.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try18:
+    name: Attempt 18
+    needs: try17
+    if: always() && needs.try17.result != 'success' && needs.try17.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try19:
+    name: Attempt 19
+    needs: try18
+    if: always() && needs.try18.result != 'success' && needs.try18.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try20:
+    name: Attempt 20
+    needs: try19
+    if: always() && needs.try19.result != 'success' && needs.try19.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try21:
+    name: Attempt 21
+    needs: try20
+    if: always() && needs.try20.result != 'success' && needs.try20.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try22:
+    name: Attempt 22
+    needs: try21
+    if: always() && needs.try21.result != 'success' && needs.try21.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try23:
+    name: Attempt 23
+    needs: try22
+    if: always() && needs.try22.result != 'success' && needs.try22.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try24:
+    name: Attempt 24
+    needs: try23
+    if: always() && needs.try23.result != 'success' && needs.try23.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try25:
+    name: Attempt 25
+    needs: try24
+    if: always() && needs.try24.result != 'success' && needs.try24.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try26:
+    name: Attempt 26
+    needs: try25
+    if: always() && needs.try25.result != 'success' && needs.try25.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try27:
+    name: Attempt 27
+    needs: try26
+    if: always() && needs.try26.result != 'success' && needs.try26.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try28:
+    name: Attempt 28
+    needs: try27
+    if: always() && needs.try27.result != 'success' && needs.try27.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try29:
+    name: Attempt 29
+    needs: try28
+    if: always() && needs.try28.result != 'success' && needs.try28.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try30:
+    name: Attempt 30
+    needs: try29
+    if: always() && needs.try29.result != 'success' && needs.try29.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try31:
+    name: Attempt 31
+    needs: try30
+    if: always() && needs.try30.result != 'success' && needs.try30.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try32:
+    name: Attempt 32
+    needs: try31
+    if: always() && needs.try31.result != 'success' && needs.try31.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try33:
+    name: Attempt 33
+    needs: try32
+    if: always() && needs.try32.result != 'success' && needs.try32.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try34:
+    name: Attempt 34
+    needs: try33
+    if: always() && needs.try33.result != 'success' && needs.try33.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try35:
+    name: Attempt 35
+    needs: try34
+    if: always() && needs.try34.result != 'success' && needs.try34.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try36:
+    name: Attempt 36
+    needs: try35
+    if: always() && needs.try35.result != 'success' && needs.try35.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try37:
+    name: Attempt 37
+    needs: try36
+    if: always() && needs.try36.result != 'success' && needs.try36.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try38:
+    name: Attempt 38
+    needs: try37
+    if: always() && needs.try37.result != 'success' && needs.try37.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try39:
+    name: Attempt 39
+    needs: try38
+    if: always() && needs.try38.result != 'success' && needs.try38.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
+  try40:
+    name: Attempt 40
+    needs: try39
+    if: always() && needs.try39.result != 'success' && needs.try39.result != 'skipped'
+    uses: ./.github/workflows/try-it-job.yml
