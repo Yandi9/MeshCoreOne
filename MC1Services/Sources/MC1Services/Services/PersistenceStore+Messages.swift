@@ -670,7 +670,7 @@ public extension PersistenceStore {
   }
 
   /// Delete a message and its reactions
-  func deleteMessage(id: UUID) throws {
+  func deleteMessage(id: UUID) async throws {
     _ = try deleteMessageReturningCount(id: id)
   }
 

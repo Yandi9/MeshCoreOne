@@ -28,6 +28,7 @@ struct ChatSendAdmissionTests {
     viewModel.bindCoordinatorForTesting(ChatCoordinator.makeForTesting())
     selectConversation(viewModel, radioID: radioID, isChannel: isChannel)
     if let contact = viewModel.currentContact { try await store.saveContact(contact) }
+    if let channel = viewModel.currentChannel { try await store.saveChannel(channel) }
 
     let reachedService = await submit("Keep one failed Message", to: viewModel, isChannel: isChannel)
 

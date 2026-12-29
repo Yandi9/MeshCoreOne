@@ -480,6 +480,49 @@ struct SendMessageIntentTests {
     #expect(pending.count == 1)
   }
 
+  /// A radio can put another channel into a slot after the recipient was resolved. The slot keeps
+  /// its row, so only the secret tells that the recipient is gone.
+  @Test func `a channel whose slot was taken over is refused and nothing stays behind`() async throws {
+    let appState = AppState()
+    defer { appState.shutdown() }
+    let services = try seedReady(appState, state: .ready)
+    let id = try await services.dataStore.saveChannel(
+      radioID: Self.radioID, from: ChannelInfo(index: 3, name: "Family", secret: Data(repeating: 0x11, count: 16))
+    )
+    let family = try #require(try await services.dataStore.fetchChannel(id: id))
+    _ = try await services.dataStore.saveChannel(
+      radioID: Self.radioID, from: ChannelInfo(index: 3, name: "Public", secret: Data(repeating: 0x22, count: 16))
+    )
+
+    let thrown = await #expect(throws: IntentError.self) {
+      try await SendMessageIntent.performSend(message: "Door code", recipient: .channel(family), in: appState)
+    }
+
+    #expect(try isCase(#require(thrown), .invalidRecipient))
+    #expect(try await services.dataStore.fetchMessages(radioID: Self.radioID, channelIndex: 3).isEmpty)
+    #expect(try await services.dataStore.fetchPendingSends(radioID: Self.radioID).isEmpty)
+  }
+
+  /// A message stored for an empty slot would show up in the next channel saved there.
+  @Test func `a channel whose slot was emptied is refused and nothing stays behind`() async throws {
+    let appState = AppState()
+    defer { appState.shutdown() }
+    let services = try seedReady(appState, state: .ready)
+    let id = try await services.dataStore.saveChannel(
+      radioID: Self.radioID, from: ChannelInfo(index: 3, name: "Family", secret: Data(repeating: 0x11, count: 16))
+    )
+    let family = try #require(try await services.dataStore.fetchChannel(id: id))
+    try await services.dataStore.deleteChannel(id: id)
+
+    let thrown = await #expect(throws: IntentError.self) {
+      try await SendMessageIntent.performSend(message: "Door code", recipient: .channel(family), in: appState)
+    }
+
+    #expect(try isCase(#require(thrown), .invalidRecipient))
+    #expect(try await services.dataStore.fetchMessages(radioID: Self.radioID, channelIndex: 3).isEmpty)
+    #expect(try await services.dataStore.fetchPendingSends(radioID: Self.radioID).isEmpty)
+  }
+
   @Test func `ready channel enqueues over-text-limit v4 MCOimg when firmware supports channel data`() async throws {
     let appState = AppState()
     defer { appState.shutdown() }

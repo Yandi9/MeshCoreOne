@@ -56,6 +56,22 @@ struct ChatSendQueueAdmissionTests {
     await fixture.queue.shutdown()
   }
 
+  /// The lookup is there to notice a slot that was taken over. Its own failure is no reason to refuse.
+  @Test
+  func `a failed slot lookup does not refuse a channel Message`() async throws {
+    let slots = MockPersistenceStore()
+    await slots.setStubbedFetchChannelError(CocoaError(.fileReadUnknown))
+    let fixture = try await Fixture.make(slotStore: slots)
+    let result = try? await fixture.submit(isChannel: true)
+    await fixture.queue.shutdown()
+
+    guard case let .queued(message) = result else {
+      Issue.record("Expected durable queue admission")
+      return
+    }
+    #expect(try await fixture.messages(isChannel: true).map(\.id) == [message.id])
+  }
+
   @Test(arguments: [false, true])
   func `retirement waits for admission repair and preserves inserted work for hydration`(isChannel: Bool) async throws {
     let fixture = try await Fixture.make()
@@ -344,7 +360,10 @@ struct ChatSendQueueAdmissionTests {
     let transport: MockTransport
     let queue: ChatSendQueueService
 
-    static func make(recipientRadioID: UUID? = nil) async throws -> Fixture {
+    /// `slotStore` stands in for the store only where the queue looks up a channel's slot.
+    static func make(
+      recipientRadioID: UUID? = nil, slotStore: (any ChannelPersisting)? = nil
+    ) async throws -> Fixture {
       let radioID = UUID()
       let store = try PersistenceStore(modelContainer: PersistenceStore.createContainer(inMemory: true))
       let contact = ContactDTO.testContact(radioID: recipientRadioID ?? radioID)
@@ -356,7 +375,7 @@ struct ChatSendQueueAdmissionTests {
       let queue = ChatSendQueueService(
         radioID: radioID, dataStore: store,
         messageService: MessageService(session: session, dataStore: store, contactService: nil),
-        channelService: ChannelService(session: session, dataStore: store, rxLogService: nil),
+        channelService: ChannelService(session: session, dataStore: slotStore ?? store, rxLogService: nil),
         reactionService: ReactionService()
       )
       return Fixture(

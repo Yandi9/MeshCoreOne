@@ -54,7 +54,7 @@ public final class ChatSendQueueService {
   private let config: ChatSendQueueConfig
   let dataStore: any MessagePersisting & ContactPersisting
   let messageService: MessageService
-  private let channelService: ChannelService
+  let channelService: ChannelService
   private let reactionService: ReactionService
   private let triggers: BLETransportOpenedSignal
   private let channelFetchFailureCounter = FailureCounter()

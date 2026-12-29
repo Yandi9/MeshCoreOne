@@ -40,6 +40,9 @@ public protocol MessagePersisting: Actor {
   /// Save a new message
   func saveMessage(_ dto: MessageDTO) async throws
 
+  /// Deletes a message with its reactions, repeats, and pending sends.
+  func deleteMessage(id: UUID) async throws
+
   /// Atomically admits one outgoing reaction and its durable send work.
   func admitOutgoingReaction(_ message: MessageDTO) async throws -> MessageDTO?
 
@@ -348,6 +351,10 @@ extension MessagePersisting {
 }
 
 public extension MessagePersisting {
+  /// No-op for lightweight stubs. As with `newestUnreadIncomingMessage`, the store's own method must
+  /// be `async throws`, or callers that hold a `PersistenceStore` get this one.
+  func deleteMessage(id: UUID) async throws {}
+
   func admitOutgoingReaction(_ message: MessageDTO) async throws -> MessageDTO? {
     nil
   }

@@ -79,6 +79,10 @@ public actor MockPersistenceStore: PersistenceStoreProtocol {
     stubbedUpdateContactLastMessageError = error
   }
 
+  public func setStubbedFetchChannelError(_ error: Error?) {
+    stubbedFetchChannelError = error
+  }
+
   public func setStubbedFetchContactError(_ error: Error?) {
     stubbedFetchContactError = error
   }

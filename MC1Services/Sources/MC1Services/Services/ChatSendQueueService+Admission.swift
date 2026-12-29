@@ -36,6 +36,16 @@ public extension ChatSendQueueService {
     let message = try await messageService.createPendingChannelMessage(
       text: text, channelIndex: channel.index, radioID: channel.radioID
     )
+    // The slot may have been emptied or given to another channel since `channel` was read, and the
+    // message is stored by slot. A rewrite from here on takes the stored message with it.
+    // A failed lookup proves nothing, so the message goes ahead.
+    let isTakenOver = try? await channelService.getChannel(
+      radioID: channel.radioID, index: channel.index
+    )?.secret != channel.secret
+    if isTakenOver == true {
+      try await dataStore.deleteMessage(id: message.id)
+      throw MessageServiceError.channelNotFound
+    }
     onMessageCreated?(message)
     do {
       try await enqueueChannel(ChannelMessageEnvelope(
