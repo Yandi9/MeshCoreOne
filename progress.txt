@@ -1,3 +1,3 @@
-25 minutes
+27 minutes
 /Users/runner/work/_temp/build.txt:    11658 lines, 
-/Users/runner/work/_temp/ui.txt:    11649 lines, SwiftCompile normal arm64 Compiling\ DemoModeManagerTests.swift,\ DeviceInfoTelemetryViewModelTests.swift,\ DevicePreferenceStoreTests.swift,\ DeviceSelectionConnectionTests.swift,\ DeviceSelectionShe
+/Users/runner/work/_temp/ui.txt:    12322 lines, SwiftCompile normal arm64 Compiling\ MECPQuantityLineTests.swift,\ MacOSPairingRecoveryTests.swift,\ MacSuspendLockMarkerTests.swift,\ MaidenheadGridBuilderTests.swift,\ MaidenheadGridSquareRowTests.s
