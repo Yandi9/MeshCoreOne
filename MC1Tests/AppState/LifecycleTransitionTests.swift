@@ -52,6 +52,28 @@ struct LifecycleTransitionTests {
   }
 
   @Test
+  func `leaving again before the return finishes keeps the radio in background mode`() async {
+    let appState = AppState()
+    let recorder = TransitionRecorder()
+    defer { appState.shutdown() }
+    appState.setBLELifecycleOverridesForTesting(
+      enterBackground: { await recorder.record("background") },
+      becomeActive: { await recorder.record("foreground") }
+    )
+    appState.updateScenePhase(.background)
+
+    let returning = Task { await appState.handleReturnToForeground() }
+    while !appState.isInForeground {
+      await Task.yield()
+    }
+    appState.handleEnterBackground()
+    await returning.value
+    await appState.bleLifecycleTransitionTask?.value
+
+    #expect(await recorder.events == ["background"])
+  }
+
+  @Test
   func `Explicit disconnect runs the per-session teardown the loss path performs`() async {
     let appState = AppState()
     appState.settingsEventsTask = Task {

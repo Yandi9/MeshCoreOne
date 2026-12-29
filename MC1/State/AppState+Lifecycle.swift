@@ -88,6 +88,9 @@ extension AppState {
     await DebugLogBuffer.shared?.flush()
     try? await connectionManager.persistenceStore.flushDeferredWrites()
     await deviceSync.syncBeforeConnecting()
+    // Syncing can take seconds. Someone who left in the meantime must not get the radio put back into
+    // foreground mode; the next return runs all of this again.
+    guard isInForeground else { return }
 
     // Update badge count from database
     services?.notificationService.scheduleBadgeUpdate()
