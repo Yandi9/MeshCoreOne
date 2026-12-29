@@ -82,8 +82,7 @@ final class AppleMapsBasemap {
 
   /// Largest share of the view height the legal label may be lifted by.
   private static let maximumMarginFraction: CGFloat = 0.4
-  /// The legal link and logo are the only views this small in a map with no annotations or controls.
-  private static let maximumLegalLinkHeight: CGFloat = 44
+  private static let legalLinkName = "AttributionLabel"
   /// Extra room around the legal link for a finger, because its text is only about 11 points high.
   private static let legalLinkTouchSlop: CGFloat = 8
 
@@ -172,24 +171,23 @@ final class AppleMapsBasemap {
     return UIEdgeInsets(top: vertical, left: horizontal, bottom: vertical, right: horizontal)
   }
 
-  /// Apple's legal link. MapKit has no API for it, so this goes by size: only the link and Apple's logo
-  /// are this small in a map without annotations or controls, and the link is the lower of the two.
+  /// Apple's legal link. MapKit has no API for it, so this goes by the name of its view.
   var legalLink: UIView? {
-    mapView.subviews
-      .filter { view in
-        !view.isHidden && view.bounds.width > 1 && view.bounds.height > 1
-          && view.bounds.height <= Self.maximumLegalLinkHeight && view.bounds.width < mapView.bounds.width / 2
-      }
-      .min { $0.bounds.height < $1.bounds.height }
+    mapView.subviews.first { String(describing: type(of: $0)).contains(Self.legalLinkName) && !$0.isHidden }
   }
 
-  /// The part of Apple's map to send a touch to when `point` is on the legal link, the one place where the
+  /// The part of Apple's map to send a tap to when `point` is on the legal link, the one place where the
   /// basemap takes touches. The link does not take them itself; MapKit's own map handles the tap.
   func legalLinkTarget(at point: CGPoint, in host: UIView, with event: UIEvent?) -> UIView? {
-    guard let legalLink else { return nil }
+    guard let legalLink, event.map(Self.canTap) ?? true else { return nil }
     let slop = Self.legalLinkTouchSlop
     guard legalLink.bounds.insetBy(dx: -slop, dy: -slop).contains(host.convert(point, to: legalLink)) else { return nil }
     return mapView.hitTest(host.convert(point, to: mapView), with: event)
+  }
+
+  /// MapKit rotates its map with a trackpad or with modifier keys, which would turn it under the pins.
+  private static func canTap(with event: UIEvent) -> Bool {
+    event.type == .touches && event.modifierFlags.isDisjoint(with: [.shift, .control, .alternate, .command])
   }
 
   // MARK: - Camera
