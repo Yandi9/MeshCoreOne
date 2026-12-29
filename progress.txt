@@ -1,3 +1,3 @@
-30 minutes
+1 minutes
 /Users/runner/work/_temp/build.txt:    11658 lines, 
-/Users/runner/work/_temp/ui.txt:    13184 lines, 2026-12-29 15:41:07.710 xcodebuild[30455:561657] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+/Users/runner/work/_temp/ui.txt:       24 lines, [82 / 124] MC1Services_MC1ServicesTests

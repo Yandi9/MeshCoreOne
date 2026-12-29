@@ -1,8 +1,1 @@
-
-3db62cf7 Use the current name of the Siri message search initializer in the tests
--only-testing:MC1Tests/CarPlayRefreshTests -only-testing:MC1Tests/NearbyNodeTests -only-testing:MC1Tests/CarPlayNearbyTabTests -only-testing:MC1Tests/NotificationQuickReplyWiringTests -only-testing:MC1Tests/SiriKitMessagingTests -only-testing:MC1Tests/CommunicationNotificationTests
-[15:17:19] build and test
-[15:42:31] done
-✔ Test run with 53 tests in 6 suites passed after 12.373 seconds.
-** TEST SUCCEEDED **
-exit 0
+[15:43:07] device-sync at 3d640f94 Refill a lost store even when an erased radio is still listed
