@@ -66,3 +66,4 @@ Wrote screenshot to: /Users/runner/work/_temp/try-out/phone.png
 000000000000b174 T _IndigoHIDMessageForMouseNSEvent
 000000000000ccc0 T _IndigoHIDMessageToCreateMouseService
 000000000000cd28 T _IndigoHIDMessageToRemoveMouseService
+exit 0
