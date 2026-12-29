@@ -1,3 +1,3 @@
-19 minutes
+20 minutes
 /Users/runner/work/_temp/build.txt:    11658 lines, 
-/Users/runner/work/_temp/ui.txt:    10456 lines, 2026-12-29 14:59:54.000 xcodebuild[83070:442184] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+/Users/runner/work/_temp/ui.txt:    10471 lines,     t =    11.77s         Setting up automation session
