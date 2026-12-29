@@ -1,0 +1,158 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project MC1.xcodeproj -scheme MC1 -destination "platform=iOS Simulator,id=E0512A00-C77B-4564-9BF2-EE24E6EBFC23" -derivedDataPath /Users/runner/work/_temp/derived-device-sync -clonedSourcePackagesDirPath /Users/runner/work/_temp/packages "-only-testing:MC1Tests/DeviceSyncControllerTests" "-only-testing:MC1Tests/LifecycleTransitionTests" -parallel-testing-enabled NO -collect-test-diagnostics never
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  SymbolKit: https://github.com/swiftlang/swift-docc-symbolkit @ 1.0.0
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.8.1
+  swift-collections: https://github.com/apple/swift-collections @ 1.7.8
+  MC1Services: /Users/runner/work/_temp/shared/MC1Services
+  MapLibre Native: https://github.com/maplibre/maplibre-gl-native-distribution @ 7.1.0
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 5.0.0
+  MeshCore: /Users/runner/work/_temp/shared/MeshCore
+  SwiftDocCPlugin: https://github.com/apple/swift-docc-plugin @ 1.5.0
+  Emojibase: https://github.com/matrix-org/emojibase-bindings @ 1.5.0
+  RubberBanding: https://github.com/FluidGroup/swift-rubber-banding @ 1.0.0
+  WithPrerender: https://github.com/FluidGroup/swift-with-prerender @ 1.1.0
+  swiftui-messaging-ui: https://github.com/MeshCore-One/swiftui-messaging-ui @ c2d2698
+
+2026-12-29 14:10:59.082 xcodebuild[24529:69054] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-29 14:11:32.908801+0000 MC1[28815:82427] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 14:11:33.612631+0000 MC1[28815:82427] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 14:11:33.663221+0000 MC1[28815:82427] [error] building pipeline primitive_color-fia10ca4feba4 took 0.754836 seconds
+2026-12-29 14:11:33.901294+0000 MC1[28815:82427] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-29 14:11:33.915415+0000 MC1[28815:82427] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 14:11:33.923636+0000 MC1[28815:82427] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 14:11:34.092596+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=becameActive tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:34.092903+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=scenePhase scene=inactive->active tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:34.119604+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:34.202090+0000 MC1[28815:82427] [ConnectionManager] Activating ConnectionManager - connectionIntent: none, lastConnectedDeviceID: none, connectionState: disconnected, bleState: notActivated
+2026-12-29 14:11:34.252687+0000 MC1[28815:83508] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:34.284158+0000 MC1[28815:82427] [ConnectionManager] [BLE] Lifecycle transition: becoming active, transport: none, connectionIntent: none, connectionState: disconnected
+2026-12-29 14:11:34.288753+0000 MC1[28815:83509] [BLEStateMachine] [BLE] App became active, phase: idle
+2026-12-29 14:11:34.307357+0000 MC1[28815:82427] [ConnectionManager] [BLE] Lifecycle transition complete: active health check finished, connectionState: disconnected, bleState: notActivated, blePhase: idle
+2026-12-29 14:11:34.337797+0000 MC1[28815:83508] [RadioIDMigration] radioID migration complete: 0 devices, 0 dedup keys backfilled
+2026-12-29 14:11:34.426459+0000 MC1[28815:82427] [OfflineMapService] Failed to exclude offline database from backup: The file “cache.db” doesn’t exist.
+2026-12-29 14:11:34.431839+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:34.445407+0000 MC1[28815:83508] [ChannelFloodScopeMigration] channel flood-scope migration complete: 0 rows promoted to .specific
+2026-12-29 14:11:34.477479+0000 MC1[28815:82427] [LocationService] Location authorization changed: 0
+2026-12-29 14:11:34.485979+0000 MC1[28815:83508] [RepeaterUnreadMigration] repeater unread migration complete: 0 contacts, 0 sessions cleared
+2026-12-29 14:11:34.499377+0000 MC1[28815:82427] [Store] [IAP] ownedThemeIDs count=0
+2026-12-29 14:11:34.533227+0000 MC1[28815:83508] [ChatPinMigration] chat pin migration complete: 0 favorites pinned
+2026-12-29 14:11:34.536153+0000 MC1[28815:83508] [SortDateBackfillMigration] sortDate backfill complete: 0 messages backfilled
+2026-12-29 14:11:34.542678+0000 MC1[28815:83496] [SortDateResetMigration] sortDate reset complete: 0 messages re-normalized to createdAt
+2026-12-29 14:11:39.732341+0000 MC1[28815:82427] [Store] [IAP] load failed: 0 products returned for 7 IDs
+Test Suite 'Selected tests' started at 2026-12-29 14:11:42.211.
+Test Suite 'MC1Tests.xctest' started at 2026-12-29 14:11:42.214.
+Test Suite 'MC1Tests.xctest' passed at 2026-12-29 14:11:42.215.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 14:11:42.215.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.004) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite "Device sync controller" started.
+◇ Test "sync is off until a folder is chosen" started.
+✔ Test "sync is off until a folder is chosen" passed after 0.018 seconds.
+◇ Test "choosing a folder saves this device's file and is remembered after a restart" started.
+2026-12-29 14:11:42.474275+0000 MC1[28815:83509] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "choosing a folder saves this device's file and is remembered after a restart" passed after 0.229 seconds.
+◇ Test "leaving the app saves this device's file" started.
+2026-12-29 14:11:42.588807+0000 MC1[28815:83508] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "leaving the app saves this device's file" passed after 0.097 seconds.
+◇ Test "a deleted folder is reported and the app still opens" started.
+2026-12-29 14:11:42.689243+0000 MC1[28815:83501] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:42.798143+0000 MC1[28815:82427] [DeviceSync] Device sync failed: The operation couldn’t be completed. (MC1Services.DeviceSyncError error 0.)
+✔ Test "a deleted folder is reported and the app still opens" passed after 0.151 seconds.
+◇ Test "stopping stays on and says so when the file cannot be removed" started.
+2026-12-29 14:11:42.839495+0000 MC1[28815:83501] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:42.861849+0000 MC1[28815:82427] [DeviceSync] Sync file could not be removed: “MC1-D1044A3E-3DDC-4BB4-AB25-411852B78325.mc1sync” couldn’t be removed because you don’t have permission to access it.
+✔ Test "stopping stays on and says so when the file cannot be removed" passed after 0.058 seconds.
+◇ Test "choosing another folder takes this device's file out of the old one" started.
+2026-12-29 14:11:42.922832+0000 MC1[28815:83496] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:42.961872+0000 MC1[28815:82427] [DeviceSync] Sync file could not be removed from the previous folder: The operation couldn’t be completed. (MC1Services.DeviceSyncError error 0.)
+2026-12-29 14:11:42.977771+0000 MC1[28815:82427] [DeviceSync] Sync file could not be removed from the previous folder: The operation couldn’t be completed. (MC1Services.DeviceSyncError error 0.)
+✔ Test "choosing another folder takes this device's file out of the old one" passed after 0.122 seconds.
+◇ Test "the warning about a file left behind stays until the file is gone" started.
+2026-12-29 14:11:43.047473+0000 MC1[28815:83496] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:43.067450+0000 MC1[28815:82427] [DeviceSync] Sync file could not be removed from the previous folder: “MC1-90BA451D-A4F1-41E0-97BE-A5CF0931908B.mc1sync” couldn’t be removed because you don’t have permission to access it.
+✔ Test "the warning about a file left behind stays until the file is gone" passed after 0.101 seconds.
+◇ Test "erasing the only radio sticks when the app restarts before the next sync" started.
+2026-12-29 14:11:43.154738+0000 MC1[28815:83501] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:44.086904+0000 MC1[28815:83508] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:44.173894+0000 MC1[28815:83506] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "erasing the only radio sticks when the app restarts before the next sync" passed after 1.090 seconds.
+◇ Test "messages wait while a radio is still connecting" started.
+2026-12-29 14:11:44.240582+0000 MC1[28815:83509] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:44.264417+0000 MC1[28815:82427] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=connecting
+2026-12-29 14:11:44.278545+0000 MC1[28815:83496] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:44.297983+0000 MC1[28815:82427] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=disconnected
+✔ Test "messages wait while a radio is still connecting" passed after 0.137 seconds.
+✔ Suite "Device sync controller" passed after 2.041 seconds.
+◇ Suite "AppState Lifecycle Transition Tests" started.
+◇ Test "BLE foreground waits for queued background transition" started.
+2026-12-29 14:11:44.375085+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.395210+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.404177+0000 MC1[28815:82427] [LocationService] Location authorization changed: 0
+2026-12-29 14:11:44.407552+0000 MC1[28815:82427] [Store] [IAP] ownedThemeIDs count=0
+2026-12-29 14:11:44.408977+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+✔ Test "BLE foreground waits for queued background transition" passed after 0.054 seconds.
+◇ Test "leaving again before the return finishes keeps the radio in background mode" started.
+2026-12-29 14:11:44.424626+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.428940+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+✔ Test "leaving again before the return finishes keeps the radio in background mode" passed after 0.019 seconds.
+◇ Test "Explicit disconnect runs the per-session teardown the loss path performs" started.
+2026-12-29 14:11:44.451090+0000 MC1[28815:82427] [ConnectionManager] [ConnectionLifecycle] event=disconnectAdmitted, request=8DDA8C92-37F0-42AC-AF58-4B3C3AE591C4, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=8DDA8C92-37F0-42AC-AF58-4B3C3AE591C4, currentLink=none, currentBinding=none, state=disconnected, reason=user initiated disconnect
+2026-12-29 14:11:44.462902+0000 MC1[28815:82427] [ConnectionManager] [ConnectionLifecycle] event=state, request=8DDA8C92-37F0-42AC-AF58-4B3C3AE591C4, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=8DDA8C92-37F0-42AC-AF58-4B3C3AE591C4, currentLink=none, currentBinding=none, state=disconnected
+2026-12-29 14:11:44.464475+0000 MC1[28815:82427] [Store] [IAP] load failed: 0 products returned for 7 IDs
+2026-12-29 14:11:44.473514+0000 MC1[28815:82427] [LocationService] Location authorization changed: 0
+2026-12-29 14:11:44.473667+0000 MC1[28815:83506] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 14:11:44.473681+0000 MC1[28815:83508] [BLEStateMachine] Disconnect requested
+2026-12-29 14:11:44.479545+0000 MC1[28815:83508] [BLEStateMachine] [BLE] cancelCurrentOperation: phase=idle, error=Not connected to a device.
+2026-12-29 14:11:44.480262+0000 MC1[28815:82427] [Store] [IAP] ownedThemeIDs count=0
+2026-12-29 14:11:44.483340+0000 MC1[28815:83508] [BLEStateMachine] [BLE] Transition: idle → idle, device: none, elapsed: 0.03s
+2026-12-29 14:11:44.483701+0000 MC1[28815:83508] [BLEStateMachine] [BLE] Transition: idle → idle, device: none, elapsed: 0.00s
+2026-12-29 14:11:44.483787+0000 MC1[28815:83508] [BLEStateMachine] Disconnect complete
+2026-12-29 14:11:44.501676+0000 MC1[28815:82427] [LiveActivityManager] Ended Live Activity
+2026-12-29 14:11:44.502089+0000 MC1[28815:82427] [Store] [IAP] load failed: 0 products returned for 7 IDs
+✔ Test "Explicit disconnect runs the per-session teardown the loss path performs" passed after 0.072 seconds.
+◇ Test "rapid background-active bounces keep BLE transitions ordered" started.
+2026-12-29 14:11:44.513604+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.514777+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.516560+0000 MC1[28815:82427] [LocationService] Location authorization changed: 0
+2026-12-29 14:11:44.519154+0000 MC1[28815:82427] [Store] [IAP] ownedThemeIDs count=0
+2026-12-29 14:11:44.527348+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.527555+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.527812+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.531418+0000 MC1[28815:82427] [Store] [IAP] load failed: 0 products returned for 7 IDs
+2026-12-29 14:11:44.538778+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.539162+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.539733+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.551412+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.551814+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.552108+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.565041+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.565445+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.566039+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 14:11:44.578540+0000 MC1[28815:82427] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+✔ Test "rapid background-active bounces keep BLE transitions ordered" passed after 0.076 seconds.
+◇ Test "toolbar resume probe names chrome without contact identity" started.
+✔ Test "toolbar resume probe names chrome without contact identity" passed after 0.043 seconds.
+✔ Suite "AppState Lifecycle Transition Tests" passed after 0.271 seconds.
+✔ Test run with 14 tests in 2 suites passed after 2.312 seconds.
+2026-12-29 14:11:44.704 xcodebuild[24529:69054] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 14:11:44.705 xcodebuild[24529:69054] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 14:11:44.706 xcodebuild[24529:69054] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 14:11:45.135 xcodebuild[24529:69054] [MT] IDETestOperationsObserverDebug: 48.182 elapsed -- Testing started completed.
+2026-12-29 14:11:45.138 xcodebuild[24529:69054] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 14:11:45.138 xcodebuild[24529:69054] [MT] IDETestOperationsObserverDebug: 48.182 sec, +48.182 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/derived-shared/Logs/Test/Test-MC1-2026.12.29_14-10-56-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
