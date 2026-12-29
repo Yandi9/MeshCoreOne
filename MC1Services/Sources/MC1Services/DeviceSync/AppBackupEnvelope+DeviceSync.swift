@@ -122,11 +122,40 @@ extension AppBackupEnvelope {
     return (result, result.channels.count == wanted.count)
   }
 
-  /// Messages this device sent that are now delivered according to `other`, but not yet here.
-  func deviceSyncDeliveries(from other: AppBackupEnvelope) -> Set<UUID> {
-    let delivered = Set(other.messages.filter { $0.direction == .outgoing && $0.status == .delivered }.map(\.id))
-    guard !delivered.isEmpty else { return [] }
-    return Set(messages.filter { $0.status != .delivered && delivered.contains($0.id) }.map(\.id))
+  /// How sent messages turned out according to `other`, where that is news here.
+  func deviceSyncSendStatuses(from other: AppBackupEnvelope) -> [UUID: DeviceSyncSendStatus] {
+    let theirs = Dictionary(
+      other.messages.filter { $0.direction == .outgoing }.map { ($0.id, $0) },
+      uniquingKeysWith: { first, _ in first }
+    )
+    var statuses: [UUID: DeviceSyncSendStatus] = [:]
+    for message in messages {
+      guard let other = theirs[message.id], other.isLaterSendStatus(than: message) else { continue }
+      statuses[message.id] = DeviceSyncSendStatus(status: other.status, timestamp: other.timestamp)
+    }
+    return statuses
+  }
+
+  /// Every conversation value that is newer in `state` than here.
+  func deviceSyncChanges(from state: DeviceSyncState) -> [DeviceSyncRow: [DeviceSyncField: String]] {
+    var changes: [DeviceSyncRow: [DeviceSyncField: String]] = [:]
+    for (key, value) in deviceSyncValues() {
+      guard let register = state.registers[key], register.value != value,
+            let (row, field) = DeviceSyncRow.parse(registerKey: key) else { continue }
+      changes[row, default: [:]][field] = register.value
+    }
+    return changes
+  }
+
+  /// `changes` without the values that no longer match `seen`.
+  func unchanged(
+    _ changes: [DeviceSyncRow: [DeviceSyncField: String]],
+    since seen: [String: String]
+  ) -> [DeviceSyncRow: [DeviceSyncField: String]] {
+    let here = deviceSyncValues()
+    return Dictionary(uniqueKeysWithValues: changes.map { row, fields in
+      (row, fields.filter { field, _ in here[row.registerKey(field)] == seen[row.registerKey(field)] })
+    })
   }
 
   /// The channel in each occupied slot, by radio.
@@ -152,6 +181,18 @@ private extension MessageDTO {
     switch status {
     case .pending, .sending, .retrying: false
     case .sent, .delivered, .failed: true
+    }
+  }
+
+  /// Whether this copy of a sent message knows more than `other`. Sending again moves the timestamp, so
+  /// an old failure cannot replace the retry that followed it.
+  func isLaterSendStatus(than other: MessageDTO) -> Bool {
+    switch (status, other.status) {
+    case (.delivered, .delivered): false
+    case (.delivered, _): true
+    case (.failed, .sent): timestamp >= other.timestamp
+    case (.sent, .failed): timestamp > other.timestamp
+    default: false
     }
   }
 }

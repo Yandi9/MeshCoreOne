@@ -2,9 +2,17 @@ import Foundation
 
 /// One synced value, when it last changed, and on which device. The newest change wins everywhere.
 struct DeviceSyncRegister: Codable, Equatable, Sendable {
-  var value: String
-  var changedAt: Date
-  var deviceID: UUID
+  let value: String
+  let changedAt: Date
+  let deviceID: UUID
+
+  init(value: String, changedAt: Date, deviceID: UUID) {
+    self.value = value
+    // Files store seconds since 1970, which rounds the last digit. Rounding up front keeps the date equal
+    // on every device, or two changes at the same moment could each look newest on their own device.
+    self.changedAt = Date(timeIntervalSince1970: changedAt.timeIntervalSince1970)
+    self.deviceID = deviceID
+  }
 
   func wins(over other: DeviceSyncRegister) -> Bool {
     changedAt == other.changedAt
@@ -34,6 +42,10 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
 
   /// Smallest step past a value already seen, so a local change always wins over it even when clocks disagree.
   private static let minimumStep: TimeInterval = 0.001
+  /// Age of a value that was already here when it was first seen, so that nobody knows how old it is.
+  /// It loses to any change made since. Of two such values, the preferred one wins.
+  private static let unknownAge = Date.distantPast
+  private static let preferredUnknownAge = Date.distantPast.addingTimeInterval(1)
 
   init(deviceID: UUID = UUID()) {
     self.deviceID = deviceID
@@ -48,16 +60,18 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
       deletedRecords = []
       importAgain()
     } else {
-      deletedRecords.formUnion(knownRecords.subtracting(records))
+      rememberDeletions(knownRecords.subtracting(records))
       forgetDeletions(revivedBy: records)
     }
     let previousRecords = knownRecords
     knownRecords = records
 
-    let newValueDate = isJoining && !hasObserved ? Date.distantPast : now
+    let isFirstJoin = isJoining && !hasObserved
     for (key, value) in values {
       guard let current = registers[key] else {
-        registers[key] = DeviceSyncRegister(value: value, changedAt: newValueDate, deviceID: deviceID)
+        registers[key] = DeviceSyncRegister(
+          value: value, changedAt: firstSeenDate(key, value, isFirstJoin: isFirstJoin, now: now), deviceID: deviceID
+        )
         continue
       }
       guard current.value != value, !isUntouchedArrival(key, value, previousRecords) else { continue }
@@ -65,6 +79,18 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
       registers[key] = DeviceSyncRegister(value: value, changedAt: changedAt, deviceID: deviceID)
     }
     hasObserved = true
+  }
+
+  /// When a value counts as changed the first time it is seen. A default was not chosen here, so it must
+  /// not replace a nickname, block, or mute set for the same contact on another device, whose file may
+  /// not have arrived yet.
+  private func firstSeenDate(_ key: String, _ value: String, isFirstJoin: Bool, now: Date) -> Date {
+    let field = DeviceSyncRow.parse(registerKey: key)?.field
+    let isDefault = value == field?.defaultValue
+    guard isDefault || isFirstJoin else { return now }
+    // With nothing to tell which is newer, a choice wins over no choice, and read wins over unread.
+    let isPreferred = field?.isUnread == true ? isDefault : !isDefault
+    return isPreferred ? Self.preferredUnknownAge : Self.unknownAge
   }
 
   /// True for a conversation the radio just added, still at its defaults. Those are not the user's
@@ -76,16 +102,26 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
 
   /// Takes every value another device changed more recently.
   mutating func merge(_ incoming: [String: DeviceSyncRegister]) {
-    registers.merge(incoming) { local, remote in remote.wins(over: local) ? remote : local }
+    // A conversation deleted here starts fresh if it is ever added again.
+    let kept = incoming.filter { key, _ in
+      DeviceSyncRow.parse(registerKey: key).map { !isDeleted($0.row.key) } ?? true
+    }
+    registers.merge(kept) { local, remote in remote.wins(over: local) ? remote : local }
   }
 
   /// Remembers records and values that just arrived, without counting them as local changes.
   mutating func adopt(values: [String: String], records: Set<String>) {
-    knownRecords = records
+    // Keeps what is gone by now, so the next sync finds it missing and remembers the deletion.
+    knownRecords.formUnion(records)
     forgetDeletions(revivedBy: records)
     for (key, value) in values where registers[key] == nil {
-      registers[key] = DeviceSyncRegister(value: value, changedAt: .distantPast, deviceID: deviceID)
+      registers[key] = DeviceSyncRegister(value: value, changedAt: Self.unknownAge, deviceID: deviceID)
     }
+  }
+
+  /// Whether `record` was removed here, by itself or with its radio.
+  func isDeleted(_ record: String) -> Bool {
+    deletedRecords.contains(record) || deletedRecords.contains(DeviceSyncKey.device(ofRecord: record))
   }
 
   private mutating func importAgain() {
@@ -93,19 +129,24 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
     triedRevisions = [:]
   }
 
+  private mutating func rememberDeletions(_ removed: Set<String>) {
+    guard !removed.isEmpty else { return }
+    // What went away together with its radio is not listed by itself, so pairing that radio again brings
+    // its history back from the other devices, but not what was deleted before.
+    let removedRadios = Set(removed.filter { $0.hasPrefix(DeviceSyncKey.devicePrefix) })
+    deletedRecords.formUnion(removed.filter { record in
+      removedRadios.contains(record) || !removedRadios.contains(DeviceSyncKey.device(ofRecord: record))
+    })
+    registers = registers.filter { key, _ in
+      DeviceSyncRow.parse(registerKey: key).map { !removed.contains($0.row.key) } ?? true
+    }
+  }
+
   private mutating func forgetDeletions(revivedBy records: Set<String>) {
-    // Pairing a removed radio again brings back its history from the other devices.
-    let revivedRadios = Set(
-      deletedRecords.intersection(records)
-        .filter { $0.hasPrefix(DeviceSyncKey.devicePrefix) }
-        .map { String($0.dropFirst(DeviceSyncKey.devicePrefix.count)) }
-    )
-    deletedRecords.subtract(records)
-    guard !revivedRadios.isEmpty else { return }
-    importAgain()
-    deletedRecords = deletedRecords.filter { record in
-      let parts = record.split(separator: Character(DeviceSyncKey.separator), maxSplits: 2)
-      return parts.count < 2 || !revivedRadios.contains(String(parts[1]))
+    let revived = deletedRecords.intersection(records)
+    deletedRecords.subtract(revived)
+    if revived.contains(where: { $0.hasPrefix(DeviceSyncKey.devicePrefix) }) {
+      importAgain()
     }
   }
 }

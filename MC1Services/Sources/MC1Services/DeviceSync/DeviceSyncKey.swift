@@ -33,6 +33,12 @@ enum DeviceSyncKey {
     devicePrefix + radio
   }
 
+  /// The radio a record belongs to, as that radio's own record key.
+  static func device(ofRecord record: String) -> String {
+    let parts = record.split(separator: Character(separator), maxSplits: 2)
+    return parts.count < 2 ? record : device(radio: String(parts[1]))
+  }
+
   static func record(_ kind: String, radio: String, id: String) -> String {
     [kind, radio, id].joined(separator: separator)
   }
@@ -96,6 +102,10 @@ enum DeviceSyncField: String, Sendable {
   case floodScope
   case unreadCount
   case unreadMentionCount
+
+  var isUnread: Bool {
+    self == .unreadCount || self == .unreadMentionCount
+  }
 
   /// What a conversation holds before anyone changes it.
   var defaultValue: String {

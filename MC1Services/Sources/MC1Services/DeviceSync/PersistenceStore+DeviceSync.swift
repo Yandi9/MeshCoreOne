@@ -26,15 +26,53 @@ extension PersistenceStore: DeviceSyncStore {
     return envelope
   }
 
-  func importDeviceSyncEnvelope(_ envelope: AppBackupEnvelope) throws -> ImportResult {
-    try importBackupDatabase(envelope)
+  func mergeDeviceSync(_ merge: DeviceSyncMerge) throws -> DeviceSyncMergeResult {
+    let plan = try merge.plan(into: deviceSyncEnvelope())
+    var didChangeValues = false
+    // The importer never unmutes, unblocks, or marks anything read. Its result must not be saved
+    // without the newest values, or a crash right after would spread the old ones as if they were new.
+    let imported = try importBackupDatabase(plan.envelope) {
+      let conversations = try deviceSyncConversations()
+      let changes = conversations.deviceSyncChanges(from: plan.state)
+      try stageDeviceSync(changes)
+      try stageSendStatuses(plan.sendStatuses)
+      didChangeValues = !changes.isEmpty || !plan.sendStatuses.isEmpty
+    }
+    return try DeviceSyncMergeResult(
+      state: plan.state, isComplete: plan.isComplete, imported: imported,
+      didChangeValues: didChangeValues, local: deviceSyncEnvelope()
+    )
   }
 
-  func applyDeviceSync(
-    _ changes: [DeviceSyncRow: [DeviceSyncField: String]],
-    seen: [String: String],
-    deliveredMessageIDs: Set<UUID>
-  ) throws {
+  func applyDeviceSync(_ changes: [DeviceSyncRow: [DeviceSyncField: String]], seen: [String: String]) throws {
+    try stageDeviceSync(deviceSyncConversations().unchanged(changes, since: seen))
+    try modelContext.save()
+  }
+
+  /// Conversations without their messages, for comparing settings and read state.
+  private func deviceSyncConversations() throws -> AppBackupEnvelope {
+    try AppBackupEnvelope(
+      appVersion: Bundle.main.appVersion,
+      appBuild: Bundle.main.appBuild,
+      devices: fetchAllDevices(),
+      contacts: fetchAllContacts(),
+      channels: fetchAllChannels(),
+      remoteNodeSessions: fetchAllRemoteNodeSessions()
+    )
+  }
+
+  private func stageSendStatuses(_ statuses: [UUID: DeviceSyncSendStatus]) throws {
+    let messages = try fetchInChunks(keys: Array(statuses.keys)) { chunk in
+      try modelContext.fetch(FetchDescriptor(predicate: #Predicate<Message> { chunk.contains($0.id) }))
+    }
+    for message in messages {
+      guard let update = statuses[message.id] else { continue }
+      message.status = update.status
+      message.timestamp = update.timestamp
+    }
+  }
+
+  private func stageDeviceSync(_ changes: [DeviceSyncRow: [DeviceSyncField: String]]) throws {
     let radioKeys = try Dictionary(
       modelContext.fetch(FetchDescriptor<Device>()).map { ($0.radioID, DeviceSyncKey.radio($0.publicKey)) },
       uniquingKeysWith: { first, _ in first }
@@ -45,8 +83,7 @@ extension PersistenceStore: DeviceSyncStore {
       for contact in try modelContext.fetch(FetchDescriptor<Contact>()) {
         guard let radio = radioKeys[contact.radioID] else { continue }
         let row = DeviceSyncRow.contact(radio: radio, publicKey: contact.publicKey)
-        for (field, value) in changes[row] ?? [:]
-          where isCurrent(field, unread: contact.unreadCount, mentions: contact.unreadMentionCount, row, seen) {
+        for (field, value) in changes[row] ?? [:] {
           apply(field, value, to: contact)
         }
       }
@@ -55,8 +92,7 @@ extension PersistenceStore: DeviceSyncStore {
       for channel in try modelContext.fetch(FetchDescriptor<Channel>()) {
         guard let radio = radioKeys[channel.radioID] else { continue }
         let row = DeviceSyncRow.channel(radio: radio, secret: channel.secret, index: channel.index)
-        for (field, value) in changes[row] ?? [:]
-          where isCurrent(field, unread: channel.unreadCount, mentions: channel.unreadMentionCount, row, seen) {
+        for (field, value) in changes[row] ?? [:] {
           apply(field, value, to: channel)
         }
       }
@@ -65,30 +101,10 @@ extension PersistenceStore: DeviceSyncStore {
       for session in try modelContext.fetch(FetchDescriptor<RemoteNodeSession>()) {
         guard let radio = radioKeys[session.radioID] else { continue }
         let row = DeviceSyncRow.session(radio: radio, publicKey: session.publicKey)
-        for (field, value) in changes[row] ?? [:]
-          where isCurrent(field, unread: session.unreadCount, mentions: 0, row, seen) {
+        for (field, value) in changes[row] ?? [:] {
           apply(field, value, to: session)
         }
       }
-    }
-
-    let delivered = try fetchInChunks(keys: Array(deliveredMessageIDs)) { chunk in
-      try modelContext.fetch(FetchDescriptor(predicate: #Predicate<Message> { chunk.contains($0.id) }))
-    }
-    for message in delivered {
-      message.status = .delivered
-    }
-    try modelContext.save()
-  }
-
-  /// False for an unread count that changed after sync read it.
-  private func isCurrent(
-    _ field: DeviceSyncField, unread: Int, mentions: Int, _ row: DeviceSyncRow, _ seen: [String: String]
-  ) -> Bool {
-    switch field {
-    case .unreadCount: seen[row.registerKey(field)] == String(unread)
-    case .unreadMentionCount: seen[row.registerKey(field)] == String(mentions)
-    default: true
     }
   }
 

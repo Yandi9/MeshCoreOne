@@ -82,7 +82,7 @@ public actor DeviceSyncEngine {
   // MARK: - Sync
 
   /// Takes what other devices saved, then saves this device's data.
-  /// - Parameter mode: Asked right before importing, because a radio can connect while files download.
+  /// - Parameter mode: Asked right before each import, because a radio can connect at any moment.
   public func sync(mode: @Sendable () async -> ImportMode) async throws -> Outcome {
     var outcome = Outcome()
     var state = loadState()
@@ -96,14 +96,18 @@ public actor DeviceSyncEngine {
     let observedValues = try currentValues(local)
     state.observe(
       values: observedValues, records: local.deviceSyncRecords(),
-      isJoining: !peers.isEmpty, at: now()
+      // A file that is listed but not readable yet still means that others were here first.
+      isJoining: fileNames.contains { $0 != ownName }, at: now()
     )
 
-    let importMode = await mode()
-    for peer in peers where state.hasNewData(peer.file, named: peer.name, for: importMode) {
+    var isRadioConnected = false
+    for peer in peers {
+      let importMode = await mode()
+      isRadioConnected = isRadioConnected || importMode == .valuesOnly
+      guard state.hasNewData(peer.file, named: peer.name, for: importMode) else { continue }
       do {
         if importMode == .everything {
-          local = try await importPeer(peer, into: local, state: &state, outcome: &outcome)
+          local = try await importPeer(peer, state: &state, outcome: &outcome)
         } else {
           try mergeValues(from: peer, into: local, state: &state)
         }
@@ -116,7 +120,7 @@ public actor DeviceSyncEngine {
       outcome.didChangeValues = true
       local = try await store.deviceSyncEnvelope()
     }
-    if importMode == .valuesOnly {
+    if isRadioConnected {
       // The radio may settle which slot a channel has, so what was held back is worth another try.
       state.triedRevisions = [:]
       outcome.hasWaitingMessages = peers.contains { peer in
@@ -187,9 +191,13 @@ public actor DeviceSyncEngine {
     into local: AppBackupEnvelope,
     state: inout DeviceSyncState
   ) throws {
-    let localKeys = local.deviceSyncValues()
-    try state.merge(peer.file.decodedRegisters().filter { key, _ in
-      key.hasPrefix(DeviceSyncKey.settingPrefix) || localKeys[key] != nil
+    let localValues = local.deviceSyncValues()
+    try state.merge(peer.file.decodedRegisters().filter { key, register in
+      guard let localValue = localValues[key] else { return key.hasPrefix(DeviceSyncKey.settingPrefix) }
+      guard DeviceSyncRow.parse(registerKey: key)?.field.isUnread == true else { return true }
+      // More unread than here means a message this device does not have yet. Showing the count without
+      // the message would let the person clear it everywhere unseen, so it comes with the message.
+      return (Int(register.value) ?? 0) <= (Int(localValue) ?? 0)
     })
     state.mergedRevisions[peer.name] = peer.file.savedAt
   }
@@ -198,42 +206,34 @@ public actor DeviceSyncEngine {
     guard let incoming = try? parseBackup(data: peer.file.backup) else { return false }
     return incoming.deviceSyncRecords()
       .subtracting(local.deviceSyncRecords())
-      .subtracting(state.deletedRecords)
-      .contains(where: DeviceSyncKey.isMessage)
+      .contains { DeviceSyncKey.isMessage($0) && !state.isDeleted($0) }
   }
 
   private func importPeer(
     _ peer: PeerFile,
-    into local: AppBackupEnvelope,
     state: inout DeviceSyncState,
     outcome: inout Outcome
   ) async throws -> AppBackupEnvelope {
     state.triedRevisions[peer.name] = peer.file.savedAt
-    let incoming = try parseBackup(data: peer.file.backup)
-    let registers = try peer.file.decodedRegisters()
-    let prepared = incoming.preparedForDeviceSync(into: local, deleted: state.deletedRecords)
+    let result = try await store.mergeDeviceSync(DeviceSyncMerge(
+      incoming: parseBackup(data: peer.file.backup), registers: peer.file.decodedRegisters(),
+      state: state, now: now()
+    ))
+    outcome.channelSlotsAffected.merge(result.imported.channelSlotsAffectedByImport) { $0.union($1) }
+    outcome.didImportRecords = outcome.didImportRecords || result.imported.hasRestoredChanges
+    outcome.didChangeValues = outcome.didChangeValues || result.didChangeValues
 
-    let result = try await store.importDeviceSyncEnvelope(prepared.envelope)
-    outcome.channelSlotsAffected.merge(result.channelSlotsAffectedByImport) { $0.union($1) }
-    let deliveries = local.deviceSyncDeliveries(from: prepared.envelope)
-    if !deliveries.isEmpty {
-      try await store.applyDeviceSync([:], seen: [:], deliveredMessageIDs: deliveries)
-    }
-    outcome.didImportRecords = outcome.didImportRecords || result.hasRestoredChanges
-    outcome.didChangeValues = outcome.didChangeValues || !deliveries.isEmpty
-
-    state.merge(registers)
+    state = result.state
     state.mergedRevisions[peer.name] = peer.file.savedAt
-    if prepared.isComplete {
+    if result.isComplete {
       state.importedRevisions[peer.name] = peer.file.savedAt
     } else {
       outcome.hasWaitingMessages = true
     }
-    return try await store.deviceSyncEnvelope()
+    return result.local
   }
 
-  /// Writes every value that is newer than what the store and preferences hold. This also undoes
-  /// the backup importer's one-way rules, which would bring back unread counts and never unmute.
+  /// Writes every value that is newer than what the store and preferences hold.
   /// - Parameter observed: The values this sync started from. A setting that differs by now was just
   ///   changed by the user, so it stays and counts as a change next time.
   private func applyNewestValues(
@@ -242,18 +242,12 @@ public actor DeviceSyncEngine {
     observed: [String: String]
   ) async throws -> Bool {
     let current = try currentValues(local)
-    var changes: [DeviceSyncRow: [DeviceSyncField: String]] = [:]
-    var settings: [String: String] = [:]
-    for (key, register) in state.registers where current[key] != register.value {
-      if key.hasPrefix(DeviceSyncKey.settingPrefix) {
-        guard current[key] == observed[key] else { continue }
-        settings[key] = register.value
-      } else if current[key] != nil, let (row, field) = DeviceSyncRow.parse(registerKey: key) {
-        changes[row, default: [:]][field] = register.value
-      }
-    }
+    let changes = local.deviceSyncChanges(from: state)
+    let settings = state.registers.filter { key, register in
+      key.hasPrefix(DeviceSyncKey.settingPrefix) && current[key] != register.value && current[key] == observed[key]
+    }.mapValues(\.value)
     if !changes.isEmpty {
-      try await store.applyDeviceSync(changes, seen: current, deliveredMessageIDs: [])
+      try await store.applyDeviceSync(changes, seen: current)
     }
     BackupUserDefaults.applyDeviceSyncValues(settings, to: defaults())
     return !changes.isEmpty || !settings.isEmpty

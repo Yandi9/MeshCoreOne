@@ -186,7 +186,8 @@ final class DeviceSyncController {
   // MARK: - Sync
 
   private var importMode: DeviceSyncEngine.ImportMode {
-    connectionManager.connectionState.isConnected ? .valuesOnly : .everything
+    // A radio that is still connecting can start changing contacts and channels at any moment.
+    connectionManager.connectionState == .disconnected ? .everything : .valuesOnly
   }
 
   private func hasElapsed(_ interval: TimeInterval) -> Bool {

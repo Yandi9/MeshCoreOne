@@ -11,12 +11,9 @@ public protocol DeviceSyncStorage: Sendable {
 /// The part of the message store that sync uses.
 protocol DeviceSyncStore: Sendable {
   func deviceSyncEnvelope() async throws -> AppBackupEnvelope
-  func importDeviceSyncEnvelope(_ envelope: AppBackupEnvelope) async throws -> ImportResult
-  /// - Parameter seen: The values `changes` was worked out from, by register key. An unread count that
-  ///   differs by now is left alone, because a message arrived in between.
-  func applyDeviceSync(
-    _ changes: [DeviceSyncRow: [DeviceSyncField: String]],
-    seen: [String: String],
-    deliveredMessageIDs: Set<UUID>
-  ) async throws
+  /// Adds another device's records and gives every conversation its newest values, in one save.
+  func mergeDeviceSync(_ merge: DeviceSyncMerge) async throws -> DeviceSyncMergeResult
+  /// - Parameter seen: The values `changes` was worked out from, by register key. A value that differs
+  ///   by now is left alone, because the person or a new message changed it in between.
+  func applyDeviceSync(_ changes: [DeviceSyncRow: [DeviceSyncField: String]], seen: [String: String]) async throws
 }

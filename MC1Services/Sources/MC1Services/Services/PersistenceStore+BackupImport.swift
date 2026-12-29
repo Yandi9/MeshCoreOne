@@ -133,8 +133,14 @@ public extension PersistenceStore {
   /// live-store writes from interleaving between awaited hops, and the `defer`
   /// cleanup guarantees autosave state is restored even if the batch fails.
   @discardableResult
+  internal func importBackupDatabase(_ envelope: AppBackupEnvelope) throws -> ImportResult {
+    try importBackupDatabase(envelope, beforeSave: {})
+  }
+
+  /// - Parameter beforeSave: Runs once everything is staged, for changes that must land in the same save.
   internal func importBackupDatabase(
-    _ envelope: AppBackupEnvelope
+    _ envelope: AppBackupEnvelope,
+    beforeSave: () throws -> Void
   ) throws -> ImportResult {
     var result = ImportResult()
     let originalAutosaveEnabled = modelContext.autosaveEnabled
@@ -356,6 +362,8 @@ public extension PersistenceStore {
       roomMessages: roomMessages,
       affectedRoomSessionIDs: roomMsgResult.affectedSessionIDs
     )
+
+    try beforeSave()
 
     try Task.checkCancellation()
     #if DEBUG
