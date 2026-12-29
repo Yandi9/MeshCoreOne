@@ -2,3 +2,6 @@
 Build complete! (601.32 sec)
 services.sh: line 10: 26436 Killed: 9               swift test --package-path MC1Services --no-parallel --skip-build > "$RUNNER_TEMP/ui.txt" 2>&1
 [16:03:57] hung, trying again
+✔ Test run with 2809 tests in 315 suites passed after 222.808 seconds.
+services.sh: line 8: 66744 Terminated: 15          ( sleep 600; pkill -9 -f "MC1ServicesPackageTests|swiftpm-testing-helper|swift-test" )
+[16:07:46] carplay at 492db902 Use the current name of the Siri message search initializer in the tests
