@@ -158,7 +158,7 @@ struct SiriKitMessagingTests {
     #expect(everything.messages?.map(\.content) == ["Alice"])
 
     let named = INSearchForMessagesIntent(
-      recipients: nil, senders: nil, searchTerms: nil, attributes: .unread, dateTimeRange: nil,
+      recipients: nil, senders: nil, searchTerms: nil, attributes: .unread, dateTime: nil,
       identifiers: nil, notificationIdentifiers: nil, speakableGroupNames: nil,
       conversationIdentifiers: [MessageTargetEntity(dto: muted).id]
     )
