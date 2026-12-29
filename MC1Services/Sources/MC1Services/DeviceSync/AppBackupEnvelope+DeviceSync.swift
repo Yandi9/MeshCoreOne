@@ -41,7 +41,7 @@ extension AppBackupEnvelope {
       guard let row = message.contactID.flatMap({ contactRows[$0] }) ?? slot.flatMap({ channelRows[$0] }),
             let record = keys.message(message) else { continue }
       conversations[row]?.incoming.append(DeviceSyncIncoming(
-        id: message.id.uuidString, record: record, arrivedAt: message.createdAt, isMention: message.containsSelfMention
+        id: message.deviceSyncID, record: record, arrivedAt: message.createdAt, isMention: message.containsSelfMention
       ))
     }
     for message in roomMessages where !message.isFromSelf {
@@ -54,7 +54,10 @@ extension AppBackupEnvelope {
     for row in conversations.keys {
       conversations[row]?.incoming.sort { ($0.arrivedAt, $0.id) < ($1.arrivedAt, $1.id) }
     }
-    return DeviceSyncSnapshot(values: deviceSyncValues(), records: deviceSyncRecords(), conversations: conversations)
+    return DeviceSyncSnapshot(
+      radioIDs: Dictionary(grouping: devices, by: keys.device).mapValues { Set($0.map(\.radioID)) },
+      values: deviceSyncValues(), records: deviceSyncRecords(), conversations: conversations
+    )
   }
 
   /// Per-conversation settings, by register key.
@@ -219,6 +222,15 @@ private struct DeviceSyncChannelSlot: Hashable {
 }
 
 private extension MessageDTO {
+  /// The same on every device that has the message. Two devices that each received it gave it their own row
+  /// id, and the importer recognizes it by this key. The contact or slot in front differs between devices.
+  var deviceSyncID: String {
+    let conversation = channelIndex.map { "\(DeduplicationKey.channelPrefix)\($0)-" }
+      ?? "\(DeduplicationKey.directMessagePrefix)\(contactID?.uuidString ?? DeduplicationKey.unknownContactPlaceholder)-"
+    guard direction == .incoming, let key = deduplicationKey, key.hasPrefix(conversation) else { return id.uuidString }
+    return String(key.dropFirst(conversation.count))
+  }
+
   /// False while the sending device may still change the message. It arrives with a later file.
   var isSettledForDeviceSync: Bool {
     switch status {
@@ -276,7 +288,7 @@ private struct DeviceSyncRecordKeys {
   }
 
   func message(_ dto: MessageDTO) -> String? {
-    radio[dto.radioID].map { DeviceSyncKey.message(radio: $0, id: dto.id) }
+    radio[dto.radioID].map { DeviceSyncKey.message(radio: $0, id: dto.deviceSyncID) }
   }
 
   func roomMessage(_ dto: RoomMessageDTO) -> String? {

@@ -59,6 +59,7 @@ extension PersistenceStore: DeviceSyncStore {
       }
       result = try DeviceSyncMergeResult(state: plan.state, local: didChangeValues ? deviceSyncEnvelope() : before)
     }
+    erasedRadios = []
     result.isComplete = plan.isComplete
     result.didChangeValues = didChangeValues
     result.state.adopt(result.local.deviceSyncSnapshot())

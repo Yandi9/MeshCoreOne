@@ -45,6 +45,7 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
   /// Records removed on this device. They stay removed here even while other devices keep them.
   private(set) var deletedRecords: Set<String> = []
   private var rowIDs: [String: UUID] = [:]
+  private var radioIDs: [String: Set<UUID>] = [:]
   /// Conversations that were deleted here at some point. Settings other devices had for them until they
   /// were added again stay away.
   private var freshSince: [String: Date] = [:]
@@ -103,7 +104,7 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
     at now: Date
   ) {
     takePending(local, settings: settings, at: now)
-    observeRecords(local.records, erasedRadios: erasedRadios)
+    observeRecords(local, erased: Set(erasedRadios.map { DeviceSyncKey.device(radio: $0) }))
     let previousRecords = knownRecords
     knownRecords = local.records
     var arrivals = Set(local.conversations.keys).subtracting(previousRecords)
@@ -170,10 +171,22 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
     return isPreferred ? Self.preferredUnknownAge : Self.unknownAge
   }
 
-  private mutating func observeRecords(_ records: Set<String>, erasedRadios: Set<String>) {
+  private mutating func observeRecords(_ local: DeviceSyncSnapshot, erased: Set<String>) {
+    // A radio that was erased and paired again since the last look was gone in between, with all it had.
+    let returned = Set(local.radioIDs.filter { radioIDs[$0.key]?.isDisjoint(with: $0.value) == true }.keys)
+    if !returned.isEmpty {
+      let others = local.records.filter { !returned.contains(DeviceSyncKey.device(ofRecord: $0)) }
+      observeRecords(others, erased: erased.union(returned))
+      knownRecords = others
+    }
+    radioIDs = local.radioIDs
+    observeRecords(local.records, erased: erased)
+  }
+
+  private mutating func observeRecords(_ records: Set<String>, erased: Set<String>) {
     let removed = knownRecords.subtracting(records)
     let removedRadios = Set(removed.filter { $0.hasPrefix(DeviceSyncKey.devicePrefix) })
-    if records.isEmpty, removedRadios.isDisjoint(with: erasedRadios.map { DeviceSyncKey.device(radio: $0) }) {
+    if records.isEmpty, removedRadios.isDisjoint(with: erased) {
       // Everything is gone and nobody erased it, so the store was lost. It fills up again from the others.
       guard !removed.isEmpty else { return }
       deletedRecords = []
@@ -264,12 +277,15 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
       let known = Set(here?.incoming.map(\.id) ?? [])
       let unreadThere = theirUnread[row] ?? []
       let read = before.messages.intersection(theirs[row]?.incoming.map(\.id) ?? []).subtracting(unreadThere)
-      let new = Set(added[row]?.incoming.map(\.id) ?? []).subtracting(known).intersection(unreadThere)
+      let new = Set(added[row]?.incoming.map(\.id) ?? []).subtracting(known).subtracting(before.messages)
+        .intersection(unreadThere)
 
       let reminder = registers[DeviceSyncKey.register(.unreadReminder, of: row)].flatMap { Int($0.value) } ?? 0
       let messages = before.messages.subtracting(read).union(new)
-      let count = max(0, before.count - before.reminder - read.count) + new.count + reminder
-      unread[row] = DeviceSyncUnread(messages: messages, count: count, uncounted: before.uncounted)
+      // What the app has not counted yet cannot come off the number either, or another message would be hidden.
+      let uncountedRead = min(max(0, before.messages.count - before.count), read.intersection(before.uncounted).count)
+      let count = max(0, before.count - before.reminder - read.count + uncountedRead) + new.count + reminder
+      unread[row] = DeviceSyncUnread(messages: messages, count: count, uncounted: before.uncounted.subtracting(read))
 
       let mentionsRead = here?.incoming.count { $0.isMention && read.contains($0.id) } ?? 0
       let newMentions = added[row]?.incoming.count { $0.isMention && new.contains($0.id) } ?? 0
@@ -283,6 +299,7 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
   /// Remembers what is here after a merge, without counting it as a local change.
   mutating func adopt(_ local: DeviceSyncSnapshot) {
     knownRecords = local.records
+    radioIDs = local.radioIDs
     rowIDs = local.conversations.mapValues(\.rowID)
     forgetDeletions(revivedBy: local.records)
     for (key, value) in local.values where registers[key] == nil {

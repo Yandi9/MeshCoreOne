@@ -17,8 +17,8 @@ enum DeviceSyncKey {
   private static let messageKind = "message"
   private static let roomMessageKind = "room"
 
-  static func message(radio: String, id: UUID) -> String {
-    record(messageKind, radio: radio, id: id.uuidString)
+  static func message(radio: String, id: String) -> String {
+    record(messageKind, radio: radio, id: id)
   }
 
   static func roomMessage(radio: String, id: UUID) -> String {

@@ -104,6 +104,11 @@ public actor DeviceSyncEngine {
     let fileNames = try await storage.fileNames().filter(DeviceSyncFile.isSyncFile)
     let peers = await readPeers(fileNames.filter { $0 != ownName }, outcome: &outcome)
 
+    var newest: [String: DeviceSyncRegister] = [:]
+    for peer in peers {
+      try? newest.merge(peer.file.decodedRegisters()) { $1.wins(over: $0) ? $1 : $0 }
+    }
+
     // Settings live outside the store, so what this device had at the start is kept to notice when the
     // person changes one during the sync.
     var settings = try currentSettings()
@@ -111,15 +116,12 @@ public actor DeviceSyncEngine {
       settings: settings,
       // A file that is listed but not readable yet still means that others were here first.
       isJoining: fileNames.contains { $0 != ownName },
+      newestBlocks: newest.filter { DeviceSyncRow.parse(registerKey: $0.key)?.field == .isBlocked },
       erasedRadios: erasedRadios, state: state, now: now(), remember: remember
     ), into: &state, outcome: &outcome)
     var local = own.local
     try applySettings(from: state, over: &settings, outcome: &outcome)
 
-    var newest: [String: DeviceSyncRegister] = [:]
-    for peer in peers {
-      try? newest.merge(peer.file.decodedRegisters()) { $1.wins(over: $0) ? $1 : $0 }
-    }
     var isRadioConnected = false
     for peer in peers {
       let importMode = await mode()

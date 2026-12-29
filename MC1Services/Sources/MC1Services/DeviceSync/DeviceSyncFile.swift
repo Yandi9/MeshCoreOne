@@ -4,8 +4,8 @@ import Foundation
 /// What one device saves to the shared folder. Each device writes only its own file,
 /// so two devices never edit the same one.
 struct DeviceSyncFile: Codable, Sendable {
-  /// 2 lists unread messages instead of counting them.
-  static let currentVersion = 2
+  /// 2 lists unread messages instead of counting them. 3 gives a message one name on every device.
+  static let currentVersion = 3
   static let fileExtension = "mc1sync"
   private static let namePrefix = "MC1-"
 
@@ -64,8 +64,8 @@ struct DeviceSyncFile: Codable, Sendable {
     return try DeviceSyncMerge.Peer(
       envelope: envelope,
       registers: registers,
-      // Version 1 had only the counts, which stand for the newest messages.
-      unread: unread.map { try Self.decode([String: Set<String>].self, from: $0) }
+      // Before version 3 only the counts can be used, which stand for the newest messages.
+      unread: (formatVersion < Self.currentVersion ? nil : unread).map { try Self.decode([String: Set<String>].self, from: $0) }
         ?? envelope.deviceSyncSnapshot().conversations.mapValues {
           DeviceSyncUnread($0, after: nil, arrived: [], now: savedAt).messages
         }

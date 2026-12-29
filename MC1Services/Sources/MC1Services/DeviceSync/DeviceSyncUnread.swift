@@ -2,6 +2,8 @@ import Foundation
 
 /// What sync compares between two looks at the store.
 struct DeviceSyncSnapshot: Sendable {
+  /// The row ids this install gave each radio. They change when a radio is erased and paired again.
+  var radioIDs: [String: Set<UUID>] = [:]
   /// Settings of each conversation, by register key.
   var values: [String: String] = [:]
   /// Every record that can be deleted, so a deletion shows up as a missing key.
@@ -36,11 +38,12 @@ struct DeviceSyncUnread: Codable, Equatable, Sendable {
   /// The number the app showed when this was worked out.
   var count = 0
 
-  /// Messages this device received so recently that the app may not have counted them yet. It saves a
-  /// message a moment before it counts it, and until then the message is not known to be read.
+  /// Messages that may not be part of `count`, mostly because this device received them so recently that
+  /// the app may not have counted them yet. It saves a message a moment before it counts it, and until
+  /// then the message is not known to be read.
   private(set) var uncounted: Set<String> = []
 
-  private static let countingDelay: TimeInterval = 2
+  private static let countingDelay: TimeInterval = 10
 
   static func mayBeUncounted(_ message: DeviceSyncIncoming, at now: Date) -> Bool {
     message.arrivedAt > now.addingTimeInterval(-countingDelay)
@@ -78,12 +81,12 @@ struct DeviceSyncUnread: Codable, Equatable, Sendable {
     // If nobody opened the chat, everything unread before is still in the number, and so is what arrived.
     let certain = (previous?.messages ?? []).subtracting(recent).subtracting(settled)
     let spare = count - certain.count - (previous?.reminder ?? 0) - counted.count
-    if previous != nil, count > 0, spare >= 0 {
-      messages = certain.union(counted).union(settled.suffix(spare))
-    } else {
-      // Opening a chat clears the number, so what it shows now arrived after that.
-      messages = Set(counted.suffix(count))
-    }
+    let isUnopened = previous != nil && count > 0 && spare >= 0
+    // Opening a chat clears the number, so what it shows now arrived after that.
+    let likely = Set(isUnopened ? settled.suffix(spare) : counted.suffix(count))
+    messages = isUnopened ? certain.union(counted).union(likely) : likely
+    // As long as newer ones may not be counted yet, the number may also stand for those instead.
+    if !recent.isEmpty { uncounted.formUnion(likely) }
     messages.formUnion(recent)
   }
 }

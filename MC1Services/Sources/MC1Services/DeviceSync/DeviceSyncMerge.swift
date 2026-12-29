@@ -19,6 +19,9 @@ struct DeviceSyncMerge: Sendable {
   var addsRecords = false
   var settings: [String: String] = [:]
   var isJoining = false
+  /// Every file's newest word on who is blocked. A block that was lifted elsewhere must not take effect
+  /// here once more and clear what arrived since.
+  var newestBlocks: [String: DeviceSyncRegister] = [:]
   var erasedRadios: Set<String> = []
   /// What this device remembered before.
   let state: DeviceSyncState
@@ -42,6 +45,7 @@ struct DeviceSyncMerge: Sendable {
     let here = local.deviceSyncSnapshot()
     state.observe(here, settings: settings, isJoining: isJoining, erasedRadios: erasedRadios, at: now)
     guard let peer else {
+      state.merge(newestBlocks)
       let counts = state.mergeUnread(into: here.conversations, from: [:], unread: [:], adding: [:])
       return Plan(counts: counts, state: state)
     }

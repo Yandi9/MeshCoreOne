@@ -379,7 +379,7 @@ struct DeviceSyncTests {
   func `only what arrived after a chat was read is unread`() {
     let now = Date.now
     let first = DeviceSyncIncoming(id: "1", record: "1", arrivedAt: now - 60, isMention: false)
-    let second = DeviceSyncIncoming(id: "2", record: "2", arrivedAt: now - 10, isMention: false)
+    let second = DeviceSyncIncoming(id: "2", record: "2", arrivedAt: now - 20, isMention: false)
     let before = DeviceSyncUnread(
       DeviceSyncConversation(rowID: UUID(), unreadCount: 1, incoming: [first]), after: nil, arrived: ["1"], now: now - 30
     )
@@ -409,6 +409,26 @@ struct DeviceSyncTests {
     #expect(read.messages.isEmpty)
   }
 
+  @Test
+  func `a chat read between two arrivals does not hide the last one`() {
+    let now = Date.now
+    let incoming = [("1", 100.0), ("2", 50), ("3", 1), ("4", 0)].map { id, ago in
+      DeviceSyncIncoming(id: id, record: id, arrivedAt: now - ago, isMention: false)
+    }
+    func look(_ count: Int) -> DeviceSyncConversation {
+      DeviceSyncConversation(rowID: UUID(), unreadCount: count, incoming: incoming)
+    }
+    // Read after the second message. The third is counted already, the fourth not yet.
+    let before = DeviceSyncUnread(
+      look(1), after: DeviceSyncUnread(messages: ["1"], count: 1), arrived: ["2", "3", "4"], now: now
+    )
+    // Sync looks again for every file it takes in.
+    let again = DeviceSyncUnread(look(1), after: before, arrived: [], now: now)
+    let after = DeviceSyncUnread(look(2), after: again, arrived: [], now: now + 60)
+    #expect(again.messages.isSuperset(of: ["3", "4"]))
+    #expect(after.messages == ["3", "4"])
+  }
+
   @Test(arguments: [(2, ["3", "4"]), (3, ["2", "3", "4"]), (4, ["1", "2", "3", "4"])] as [(Int, Set<String>)])
   func `a message read as it arrived does not make others look read`(count: Int, expected: Set<String>) {
     let now = Date.now
@@ -421,6 +441,82 @@ struct DeviceSyncTests {
       DeviceSyncConversation(rowID: UUID(), unreadCount: count, incoming: incoming), after: before, arrived: [], now: now
     )
     #expect(after.messages == expected)
+  }
+
+  @Test
+  func `a message both devices received counts once, is read everywhere, and stays deleted`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    // Each has its own row for the contact and for the message.
+    for install in [phone, tablet] {
+      try await install.seed(unreadCount: 0)
+      try await install.receive("twice", ago: 20, timestamp: 1_700_000_000)
+    }
+    for install in [phone, tablet, phone, tablet] {
+      try await install.sync()
+    }
+    for install in [phone, tablet] {
+      #expect(try await !install.sync().didSave)
+      #expect(try await install.contact.unreadCount == 1)
+    }
+
+    try await phone.edit(isRead: true)
+    for install in [phone, tablet, phone] {
+      try await install.sync()
+    }
+    for install in [phone, tablet] {
+      #expect(try await install.contact.unreadCount == 0)
+    }
+
+    let copy = try #require(try await phone.store.fetchAllMessagesForBackup().first { $0.text == "twice" })
+    try await phone.store.deleteMessage(id: copy.id)
+    try await phone.sync()
+    try await tablet.edit(nickname: "Rob")
+    for install in [tablet, phone] {
+      try await install.sync()
+    }
+    #expect(try await !phone.store.fetchAllMessagesForBackup().contains { $0.text == "twice" })
+    #expect(try await tablet.store.fetchAllMessagesForBackup().contains { $0.text == "twice" })
+  }
+
+  @Test(arguments: [true, false])
+  func `a message read elsewhere right after it arrived does not hide another one`(isCounted: Bool) {
+    let now = Date.now, row = Self.contactRow.key
+    let old = DeviceSyncIncoming(id: "1", record: "1", arrivedAt: now - 100, isMention: false)
+    let new = DeviceSyncIncoming(id: "2", record: "2", arrivedAt: now, isMention: false)
+    func look(_ count: Int, _ messages: [DeviceSyncIncoming]) -> DeviceSyncSnapshot {
+      DeviceSyncSnapshot(records: Set([row] + messages.map(\.record)), conversations: [
+        row: DeviceSyncConversation(rowID: Self.contactRowID, unreadCount: count, incoming: messages)
+      ])
+    }
+    var state = DeviceSyncState()
+    state.observe(look(1, [old]), at: now - 50)
+    var count = isCounted ? 2 : 1
+    // Two other devices have read it.
+    for _ in 1...2 {
+      let local = look(count, [old, new])
+      state.observe(local, at: now)
+      let theirs = [row: DeviceSyncConversation(rowID: UUID(), incoming: [new])]
+      count = state.mergeUnread(into: local.conversations, from: theirs, unread: [:], adding: [:])[row]?.unread ?? 0
+    }
+    state.observe(look(count, [old, new]), at: now)
+    #expect(count == 1)
+    #expect(state.unread[row]?.messages == ["1"])
+  }
+
+  @Test
+  func `a message the importer skips is not counted again on every merge`() {
+    let row = Self.contactRow.key
+    let theirs = [row: DeviceSyncConversation(rowID: UUID(), incoming: [
+      DeviceSyncIncoming(id: "1", record: "1", arrivedAt: .now, isMention: false)
+    ])]
+    let local = [row: DeviceSyncConversation(rowID: Self.contactRowID)]
+    var state = DeviceSyncState()
+    let counts = (1...3).map { _ in
+      state.mergeUnread(into: local, from: theirs, unread: [row: ["1"]], adding: theirs)[row]?.unread
+    }
+    #expect(counts == [1, 1, 1])
   }
 
   @Test(arguments: [true, false])
@@ -482,6 +578,28 @@ struct DeviceSyncTests {
       #expect(try await !install.contact.isBlocked)
       #expect(try await install.contact.unreadCount == 1)
     }
+  }
+
+  @Test
+  func `a block that was lifted again does not clear what a contact added again sends`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed(unreadCount: 0)
+    try await phone.edit(isBlocked: true)
+    try await phone.sync()
+    try await tablet.sync()
+    try await phone.edit(isBlocked: false)
+    try await phone.sync(mode: .nothing)
+
+    // It starts out unblocked here, before sync says that it was blocked.
+    try await tablet.store.deleteContact(id: tablet.contact.id)
+    try await tablet.store.saveContact(.testContact(radioID: tablet.radioID, publicKey: Self.contactKey))
+    try await tablet.receive("new")
+    try await tablet.sync()
+
+    #expect(try await !tablet.contact.isBlocked)
+    #expect(try await tablet.contact.unreadCount == 1)
   }
 
   @Test
@@ -596,10 +714,10 @@ struct DeviceSyncTests {
     try await phone.seed(unreadCount: 0)
     try await phone.sync()
     try await tablet.sync()
-    try await phone.receive("both", ago: 10)
+    try await phone.receive("both", ago: 20)
     try await phone.sync()
     try await tablet.sync()
-    try await tablet.receive("only here", ago: 10)
+    try await tablet.receive("only here", ago: 20)
     try await tablet.sync(mode: .nothing)
     try await phone.edit(isRead: true)
     try await phone.sync(mode: .nothing)
@@ -607,10 +725,10 @@ struct DeviceSyncTests {
     try await tablet.mergeAndEnd(phone, in: folder)
     #expect(try await tablet.contact.unreadCount == 1)
     if isCounted {
-      try await tablet.receive("later", ago: 10)
+      try await tablet.receive("later", ago: 20)
     } else {
-      // Sync runs between saving and counting it.
-      try await tablet.receive("later", isCounted: false)
+      // Sync runs between saving and counting it. Dated ahead, so a slow test machine cannot make it look long counted.
+      try await tablet.receive("later", isCounted: false, ago: -60)
       try await tablet.sync(mode: .nothing)
       try await tablet.store.incrementUnreadCount(contactID: tablet.contact.id)
     }
@@ -750,6 +868,25 @@ struct DeviceSyncTests {
       #expect(message.status == .failed)
       #expect(message.timestamp == sent.timestamp + 60)
     }
+  }
+
+  @Test
+  func `a radio erased and paired again before a sync gets its history back`() async throws {
+    let folder = MemorySyncFolder()
+    let phone = try await Install(name: "iPhone", folder: folder)
+    let tablet = try await Install(name: "iPad", folder: folder)
+    try await phone.seed()
+    try await phone.sync()
+    try await tablet.sync()
+
+    try await tablet.store.deleteDeviceAndData(id: #require(tablet.store.fetchAllDevices().first).id)
+    try await tablet.store.saveDevice(.testDevice(id: UUID(), radioID: UUID(), publicKey: Self.radioKey))
+    try await tablet.sync()
+
+    let messages = try await tablet.store.fetchAllMessagesForBackup()
+    #expect(Set(messages.map(\.text)) == ["direct", "channel"])
+    #expect(try await tablet.contact.nickname == "Bobby")
+    #expect(await tablet.store.erasedRadios.isEmpty)
   }
 
   @Test
@@ -921,11 +1058,12 @@ struct DeviceSyncTests {
 
     /// Saves a message and then counts it, like the app.
     func receive(
-      _ text: String, isMention: Bool = false, isCounted: Bool = true, ago: TimeInterval = 0
+      _ text: String, isMention: Bool = false, isCounted: Bool = true, ago: TimeInterval = 0,
+      timestamp: UInt32 = UInt32(Date.now.timeIntervalSince1970)
     ) async throws {
       let id = try await contact.id
       try await store.saveMessage(.testDirectMessage(
-        radioID: radioID, contactID: id, text: text, createdAt: .now - ago, direction: .incoming, status: .delivered,
+        radioID: radioID, contactID: id, text: text, timestamp: timestamp, createdAt: .now - ago, direction: .incoming, status: .delivered,
         containsSelfMention: isMention
       ))
       guard isCounted else { return }
