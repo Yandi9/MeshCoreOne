@@ -21,3 +21,5 @@ Invalid argument
 enabled 1
 Screen 2 power state set to on
 77731	0	com.apple.carkitd 78968	0	UIKitApplication:com.apple.CarPlayWallpaper[7081][rb-legacy] 80573	-6	com.apple.CarPlayApp 
+77731	0	com.apple.carkitd 78968	0	UIKitApplication:com.apple.CarPlayWallpaper[7081][rb-legacy] 81511	-6	com.apple.CarPlayApp 
+./lib.sh: line 3: 81864 Terminated: 15          "$@"
