@@ -22,6 +22,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
   private weak var startedAppState: AppState?
   private var reloadTask: Task<Void, Never>?
   private var refreshTask: Task<Void, Never>?
+  private var isOnScreen = false
   private var shownChats: ConversationList?
   private var shownChannels: ConversationList?
 
@@ -50,6 +51,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
   ) {
     logger.info("CarPlay connected")
     self.interfaceController = interfaceController
+    isOnScreen = templateApplicationScene.activationState != .background
     chatsTemplate.tabImage = UIImage(systemName: "person.fill")
     channelsTemplate.tabImage = UIImage(systemName: "person.3.fill")
     chatsTemplate.emptyViewTitleVariants = [L10n.Localizable.Carplay.Empty.chats]
@@ -89,12 +91,14 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
 
   /// Another app fills the car's screen from here on, so nothing needs refreshing.
   func sceneDidEnterBackground(_ scene: UIScene) {
+    isOnScreen = false
     refreshTask?.cancel()
     refreshTask = nil
   }
 
   func sceneWillEnterForeground(_ scene: UIScene) {
-    guard let startedAppState else { return }
+    isOnScreen = true
+    guard interfaceController != nil, let startedAppState else { return }
     refreshPeriodically(startedAppState)
     scheduleReload(debounced: false)
   }
@@ -110,7 +114,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     startedAppState = appState
     Task {
       await appState.startIfNeeded()
-      if interfaceController != nil {
+      if interfaceController != nil, isOnScreen {
         refreshPeriodically(appState)
       }
       await allowNotificationsInCarIfNeeded()
@@ -144,8 +148,12 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
           locationService.requestLocation()
         }
         if appState.connectionState == .disconnected {
-          await appState.connectionManager.checkWiFiConnectionHealth()
-          await appState.connectionManager.checkBLEConnectionHealth()
+          // In its own task: leaving the CarPlay screen cancels this loop, and would cancel the
+          // connection attempt with it.
+          await Task {
+            await appState.connectionManager.checkWiFiConnectionHealth()
+            await appState.connectionManager.checkBLEConnectionHealth()
+          }.value
         }
         try? await Task.sleep(for: Self.refreshInterval)
         guard !Task.isCancelled else { return }

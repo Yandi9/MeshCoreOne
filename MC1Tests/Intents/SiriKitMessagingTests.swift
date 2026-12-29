@@ -320,6 +320,7 @@ struct SiriKitMessagingTests {
     let channel = Self.makeChannel(index: 0, name: "Public", secretByte: 0x11, unread: 2)
     try await harness.store.saveContact(alice)
     try await harness.store.saveChannel(channel)
+    try await harness.store.incrementChannelUnreadMentionCount(channelID: channel.id)
     let direct = [300.0, 200, 100].map { Self.makeMessage(contactID: alice.id, text: "m", secondsAgo: $0) }
     let group = [250.0, 150].map { Self.makeMessage(channelIndex: 0, text: "m", secondsAgo: $0, sender: "Ridge") }
     for message in direct + group {
@@ -334,7 +335,33 @@ struct SiriKitMessagingTests {
 
     #expect(response.code == .success)
     #expect(try await harness.store.fetchContact(id: alice.id)?.unreadCount == 2)
-    #expect(try await harness.store.fetchChannel(id: channel.id)?.unreadCount == 1)
+    let left = try await harness.store.fetchChannel(id: channel.id)
+    #expect(left?.unreadCount == 1)
+    #expect(left?.unreadMentionCount == 1)
+  }
+
+  /// Replies sent after an unread message must not push it out of reach.
+  @Test func `finds an unread message behind the person's own replies`() async throws {
+    let harness = try makeHarness()
+    let alice = Self.makeContact(name: "Alice", keyByte: 0xA1, unread: 1)
+    try await harness.store.saveContact(alice)
+    try await harness.store.saveMessage(Self.makeMessage(contactID: alice.id, text: "question", secondsAgo: 300))
+    for secondsAgo in [200.0, 100, 50] {
+      let reply = Self.makeMessage(contactID: alice.id, text: "reply", secondsAgo: secondsAgo, incoming: false)
+      try await harness.store.saveMessage(reply)
+    }
+
+    let response = await SearchForMessagesIntentHandler(bridge: harness.bridge).handle(intent: INSearchForMessagesIntent())
+
+    #expect(response.messages?.map(\.content) == ["question"])
+  }
+
+  @Test func `a message that arrives while others are marked read stays unread`() async throws {
+    let harness = try makeHarness()
+    let alice = Self.makeContact(name: "Alice", keyByte: 0xA1, unread: 3)
+    try await harness.store.saveContact(alice)
+    #expect(try await harness.store.reduceUnreadCount(contactID: alice.id, by: 2) == 1)
+    #expect(try await harness.store.reduceUnreadCount(contactID: alice.id, by: 5) == 0)
   }
 
   @Test func `marking an unknown message read reports not found`() async throws {

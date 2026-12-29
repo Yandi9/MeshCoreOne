@@ -85,6 +85,38 @@ struct CommunicationNotificationTests {
     #expect(resolved.map(\.id) == [channel.id])
   }
 
+  private final class ReceivedTexts {
+    var texts: [String] = []
+  }
+
+  /// An emergency code reaches the notification as words, with or without Siri's changes to it.
+  @Test func `notifications hand over coded messages as words`() async throws {
+    let suite = "test.communication-notification.\(UUID().uuidString)"
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    let service = NotificationService(notificationDefaults: defaults, systemOperations: .live)
+    service.setAuthorizedForTesting(true)
+    let received = ReceivedTexts()
+    service.decorateMessageNotification = { content, context in
+      switch context {
+      case let .directMessage(_, _, text), let .channelMessage(_, _, _, _, text): received.texts.append(text)
+      }
+      return content
+    }
+    let code = "MECP/0/M01 M02 T04 3pax 48.8566,2.3522 @1430 @en"
+
+    await service.postDirectMessageNotification(from: "Alice", contactID: UUID(), messageText: code, messageID: UUID())
+    await service.postChannelMessageNotification(
+      channelName: "Public", channelIndex: 2, radioID: Self.radioID, senderName: "Alice", messageText: code,
+      messageID: UUID(), notificationLevel: .all, hasSelfMention: false,
+      scope: ReceiveScope(radioID: Self.radioID, link: .init(), partition: .init())
+    )
+
+    let words = NotificationService.arrivalBody(messageText: code)
+    #expect(!words.contains("MECP/"))
+    #expect(received.texts == [words, words])
+  }
+
   @Test func `unknown conversation leaves the notification unchanged`() async throws {
     let store = try makeStore()
     let content = UNMutableNotificationContent()

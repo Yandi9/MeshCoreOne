@@ -443,6 +443,22 @@ public extension PersistenceStore {
     }
   }
 
+  /// Takes read messages off the unread count and returns what is left. A message that
+  /// arrived meanwhile stays counted, which clearing the count would lose.
+  func reduceChannelUnreadCount(channelID: UUID, by count: Int) throws -> Int {
+    let targetID = channelID
+    var descriptor = FetchDescriptor(predicate: #Predicate<Channel> { $0.id == targetID })
+    descriptor.fetchLimit = 1
+
+    guard let channel = try modelContext.fetch(descriptor).first else { return 0 }
+    channel.unreadCount = max(0, channel.unreadCount - count)
+    if channel.unreadCount == 0 {
+      channel.unreadMentionCount = 0
+    }
+    try modelContext.save()
+    return channel.unreadCount
+  }
+
   /// Clear unread count for a channel by radioID and index
   /// More efficient than fetching the full channel DTO when only clearing unread
   func clearChannelUnreadCount(radioID: UUID, index: UInt8) throws {

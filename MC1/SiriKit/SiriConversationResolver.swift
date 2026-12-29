@@ -158,23 +158,14 @@ struct SiriConversationResolver {
     }
     for contactID in contactIDs {
       guard let contact = try await store.fetchContact(id: contactID),
-            let left = try await unreadCount(in: SiriConversation(contact: contact), after: readIDs, store: store) else { continue }
-      try await store.clearUnreadCount(contactID: contactID)
-      for _ in 0..<left {
-        try await store.incrementUnreadCount(contactID: contactID)
-      }
-      guard left == 0 else { continue }
-      try await store.clearUnreadMentionCount(contactID: contactID)
+            let read = try await unreadCount(in: SiriConversation(contact: contact), through: readIDs, store: store),
+            try await store.reduceUnreadCount(contactID: contactID, by: read) == 0 else { continue }
       await appState.services?.notificationService.removeDeliveredNotifications(forContactID: contactID)
     }
     for index in channelIndices {
       guard let channel = try await store.fetchChannel(radioID: scope.radioID, index: index),
-            let left = try await unreadCount(in: SiriConversation(channel: channel), after: readIDs, store: store) else { continue }
-      try await store.clearChannelUnreadCount(radioID: scope.radioID, index: index)
-      for _ in 0..<left {
-        try await store.incrementChannelUnreadCount(channelID: channel.id)
-      }
-      guard left == 0 else { continue }
+            let read = try await unreadCount(in: SiriConversation(channel: channel), through: readIDs, store: store),
+            try await store.reduceChannelUnreadCount(channelID: channel.id, by: read) == 0 else { continue }
       await appState.services?.notificationService.removeDeliveredNotifications(
         forChannelIndex: index,
         radioID: scope.radioID
@@ -192,20 +183,22 @@ struct SiriConversationResolver {
   /// The conversation's unread incoming messages, oldest first, up to `readAloudLimit`.
   private func unreadMessages(in conversation: SiriConversation, store: PersistenceStore) async throws -> [MessageDTO] {
     let wanted = min(conversation.unreadCount, Self.readAloudLimit)
-    let recent = try await recentMessages(in: conversation, store: store, limit: wanted * 2)
-    return recent.filter { $0.direction == .incoming }.suffix(wanted)
+    // The person's own later messages share the window, so it reaches past the unread ones.
+    let recent = try await recentMessages(in: conversation, store: store, limit: wanted + Self.readAloudLimit)
+    return recent.filter { $0.direction == .incoming }.sorted { $0.sortDate < $1.sortDate }.suffix(wanted)
   }
 
-  /// How many unread messages came after the last one read. `nil` when none of the
+  /// How many unread messages there are up to the last one read. `nil` when none of the
   /// messages read was unread, so there is nothing to clear.
   private func unreadCount(
     in conversation: SiriConversation,
-    after readIDs: Set<UUID>,
+    through readIDs: Set<UUID>,
     store: PersistenceStore
   ) async throws -> Int? {
     let unread = try await unreadMessages(in: conversation, store: store)
     guard let last = unread.lastIndex(where: { readIDs.contains($0.id) }) else { return nil }
-    return unread.count - 1 - last
+    // Unread messages past the window are older, so they count as read too.
+    return conversation.unreadCount - (unread.count - 1 - last)
   }
 
   private func recentMessages(

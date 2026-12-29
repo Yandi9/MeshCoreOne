@@ -748,6 +748,22 @@ public extension PersistenceStore {
     }
   }
 
+  /// Takes read messages off the unread count and returns what is left. A message that
+  /// arrived meanwhile stays counted, which clearing the count would lose.
+  func reduceUnreadCount(contactID: UUID, by count: Int) throws -> Int {
+    let targetID = contactID
+    var descriptor = FetchDescriptor(predicate: #Predicate<Contact> { $0.id == targetID })
+    descriptor.fetchLimit = 1
+
+    guard let contact = try modelContext.fetch(descriptor).first else { return 0 }
+    contact.unreadCount = max(0, contact.unreadCount - count)
+    if contact.unreadCount == 0 {
+      contact.unreadMentionCount = 0
+    }
+    try modelContext.save()
+    return contact.unreadCount
+  }
+
   // MARK: - Mention Tracking
 
   func incrementUnreadMentionCount(contactID: UUID) throws {
