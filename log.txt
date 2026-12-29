@@ -18,3 +18,5 @@ ls: /Users/runner/Library/Developer/CoreSimulator/Devices/E0512A00-C77B-4564-9BF
 An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=22):
 No mode found with scale factor 2.0 that supports size 800x480
 Invalid argument
+enabled 1
+Screen 2 power state set to on
