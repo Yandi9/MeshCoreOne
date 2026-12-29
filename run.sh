@@ -1,9 +1,12 @@
 . ./lib.sh; tool() { "$RUNNER_TEMP/carplaytool" "$SIM_ID" "$D" "$@" | tail -1; }
-geo() { limited 25 xcrun simctl io "$SIM_ID" screenConfig --display=wireless0 "$@" 2>&1 | tail -1; }
-simctl shutdown "$SIM_ID"; simctl boot "$SIM_ID"; simctl bootstatus "$SIM_ID" -b | tail -1; date
-geo power on; geo geometry 800x480@2; tool; sleep 25; car car1
-simctl spawn "$SIM_ID" launchctl list | grep -iE "carplay|carkit"
-simctl launch "$SIM_ID" $app_id -screenshotMode; sleep 15; car car2
-geo geometry 1920x720@2; sleep 10; car car3
-simctl io "$SIM_ID" enumerate | grep -B12 -A9 "IOSurface port" | grep -E "Class|width|height|Port"
-simctl spawn "$SIM_ID" log show --last 90s --style compact --predicate 'process == "carkitd" OR process == "CarPlay" OR (process == "SpringBoard" AND eventMessage CONTAINS[c] "carplay")' > "$OUT/syslog.txt" 2>&1; wc -l "$OUT/syslog.txt"; grep -iE "scene|display|connect|session|screen" "$OUT/syslog.txt" | grep -v "compose failure" | cut -c1-240 | tail -50
+simctl list runtimes | grep iOS
+simctl shutdown "$SIM_ID"; simctl boot "$SIM_ID"; simctl bootstatus "$SIM_ID" -b | tail -1
+p=$(xcrun simctl getenv "$SIM_ID" SIMULATOR_EXTENDED_DISPLAY_PROPERTIES); echo "file: $p"; ls -la "$p" 2>&1 | tail -1
+if [ -n "$p" ]; then mkdir -p "$(dirname "$p")"; plutil -create xml1 "$p"; plutil -insert stark -bool true "$p"; plutil -insert hasTouchScreen -bool true "$p"; cat "$p"; fi
+limited 25 xcrun simctl io "$SIM_ID" screenConfig --display=external-0 geometry 800x480@2 | tail -1; tool; limited 25 xcrun simctl io "$SIM_ID" screenConfig --display=external-0 power on | tail -1
+for i in 1 2 3; do sleep 12; limited 30 xcrun simctl io "$SIM_ID" screenshot --display=external-0 "$OUT/tv$i.png" 2>&1 | grep -vE "Detected|Wrote"; simctl spawn "$SIM_ID" launchctl list | grep -iE "CarPlay|carkit" | tr '\n' ' '; echo; done
+simctl spawn "$SIM_ID" log show --last 60s --style compact --predicate 'process == "CarPlay" OR process == "carkitd" OR (process == "backboardd" AND eventMessage CONTAINS "car display")' 2>&1 | grep -v "compose failure" > "$OUT/carlog.txt"; grep -iE "car display|unrecognized|exception|session|crash" "$OUT/carlog.txt" | cut -c1-230 | sort | uniq | tail -25
+ls ~/Library/Logs/DiagnosticReports | grep -i carplay | tail -3
+f=$(ls -t ~/Library/Logs/DiagnosticReports/CarPlay* 2>/dev/null | head -1); [ -n "$f" ] && grep -oE '"(reason|composed_message|description)" *: *"[^"]*"' "$f" | head -5
+tool off > /dev/null; [ -n "$p" ] && rm -f "$p"
+echo "##### Maps"; bash maps.sh
