@@ -1,3 +1,3 @@
-36 minutes
+37 minutes
 /Users/runner/work/_temp/build.txt:    11658 lines, 
-/Users/runner/work/_temp/ui.txt:     1351 lines, ◇ Test "matches when decoded sender has trailing spa
+/Users/runner/work/_temp/ui.txt:     1900 lines, ✔ Test "terminated scan stream does not leave scanning active" passed after 0.03
