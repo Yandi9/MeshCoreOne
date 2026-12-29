@@ -1,3 +1,3 @@
-29 minutes
+30 minutes
 /Users/runner/work/_temp/build.txt:    11658 lines, 
-/Users/runner/work/_temp/ui.txt:    13101 lines,     /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode
+/Users/runner/work/_temp/ui.txt:    13184 lines, 2026-12-29 15:41:07.710 xcodebuild[30455:561657] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
