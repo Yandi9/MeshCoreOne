@@ -50,6 +50,8 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
   /// were added again stay away.
   private var freshSince: [String: Date] = [:]
   private var pending: Pending?
+  /// Erasures already taken into account. The app reports one again when the sync that saw it failed later on.
+  private var handledErasures: Set<String> = []
   /// `savedAt` of the last file fully imported, by file name.
   var importedRevisions: [String: Date] = [:]
   /// `savedAt` of the last file whose settings and read state were taken, by file name.
@@ -95,7 +97,7 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
   ///   - settings: The app's preferences, or empty to leave them out this time.
   ///   - isJoining: True when others already sync. On this device's first sync its values then count as
   ///     oldest, so it takes the settings already in use.
-  ///   - erasedRadios: Radios the person erased here together with their data.
+  ///   - erasedRadios: Every time the person erased a radio here together with its data, by `DeviceSyncKey.erasure`.
   mutating func observe(
     _ local: DeviceSyncSnapshot,
     settings: [String: String] = [:],
@@ -104,7 +106,7 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
     at now: Date
   ) {
     takePending(local, settings: settings, at: now)
-    observeRecords(local, erased: Set(erasedRadios.map { DeviceSyncKey.device(radio: $0) }))
+    observeRecords(local, erasures: erasedRadios)
     let previousRecords = knownRecords
     knownRecords = local.records
     var arrivals = Set(local.conversations.keys).subtracting(previousRecords)
@@ -171,11 +173,14 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
     return isPreferred ? Self.preferredUnknownAge : Self.unknownAge
   }
 
-  private mutating func observeRecords(_ local: DeviceSyncSnapshot, erased: Set<String>) {
+  private mutating func observeRecords(_ local: DeviceSyncSnapshot, erasures: Set<String>) {
+    let erased = Set(erasures.map(DeviceSyncKey.device(ofErasure:)))
+    let erasedSince = Set(erasures.subtracting(handledErasures).map(DeviceSyncKey.device(ofErasure:)))
+    handledErasures.formUnion(erasures)
     // A radio that was erased and is here again was gone in between, with all it had. Pairing gives it a new
     // row id, and restoring a backup gives it the one it had.
     let returned = Set(local.radioIDs.filter { radio, rowIDs in
-      radioIDs[radio].map { erased.contains(radio) || $0.isDisjoint(with: rowIDs) } ?? false
+      radioIDs[radio].map { erasedSince.contains(radio) || $0.isDisjoint(with: rowIDs) } ?? false
     }.keys)
     if !returned.isEmpty {
       let others = local.records.filter { !returned.contains(DeviceSyncKey.device(ofRecord: $0)) }

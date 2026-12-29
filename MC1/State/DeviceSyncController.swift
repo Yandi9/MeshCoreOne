@@ -296,8 +296,8 @@ final class DeviceSyncController {
   }
 
   /// Kept until a sync has seen it. An erased radio must not fill up again from the other devices.
-  private func noteErasedRadio(_ radio: String) {
-    erasedRadios.insert(radio)
+  private func noteErasedRadio(_ erasure: String) {
+    erasedRadios.insert(erasure)
   }
 
   private var erasedRadios: Set<String> {

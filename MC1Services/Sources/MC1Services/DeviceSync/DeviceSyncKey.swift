@@ -43,6 +43,16 @@ enum DeviceSyncKey {
     return parts.count < 2 ? record : device(radio: String(parts[1]))
   }
 
+  /// Names one time a radio was erased, so that sync can tell it from the same radio being erased again.
+  static func erasure(ofRadio publicKey: Data) -> String {
+    radio(publicKey) + separator + UUID().uuidString
+  }
+
+  /// The record key of the radio that was erased.
+  static func device(ofErasure erasure: String) -> String {
+    device(radio: erasure.components(separatedBy: separator)[0])
+  }
+
   static func record(_ kind: String, radio: String, id: String) -> String {
     [kind, radio, id].joined(separator: separator)
   }

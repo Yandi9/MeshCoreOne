@@ -967,6 +967,25 @@ struct DeviceSyncTests {
   }
 
   @Test
+  func `an erasure reported again after a failed sync does not undo what changed since`() {
+    let radio = "device|radio", rowID = UUID()
+    func look(_ messages: Set<String>) -> DeviceSyncSnapshot {
+      DeviceSyncSnapshot(radioIDs: [radio: [rowID]], records: messages.union([radio]))
+    }
+    var state = DeviceSyncState()
+    state.observe(look(["message|radio|1", "message|radio|2"]), at: .now)
+    // Erased, and restored from a backup without the second message.
+    state.observe(look(["message|radio|1"]), erasedRadios: ["radio|first"], at: .now)
+    #expect(!state.isDeleted("message|radio|2"))
+
+    state.observe(look(["message|radio|3"]), erasedRadios: ["radio|first"], at: .now)
+    #expect(state.isDeleted("message|radio|1"))
+
+    state.observe(look([]), erasedRadios: ["radio|first", "radio|second"], at: .now)
+    #expect(!state.isDeleted("message|radio|3"))
+  }
+
+  @Test
   func `erasing the only radio sticks here and leaves the other device alone`() async throws {
     let folder = MemorySyncFolder()
     let phone = try await Install(name: "iPhone", folder: folder)
