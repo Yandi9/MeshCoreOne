@@ -1,49 +1,17 @@
-iOS 27.0 (27.0 - 24A434) - com.apple.CoreSimulator.SimRuntime.iOS-27-0
-iOS 27.1 (27.1 - 24A94425) - com.apple.CoreSimulator.SimRuntime.iOS-27-1
-iOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
-iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2
+null
+   CoreFoundation __exceptionPreprocess
+   libobjc.A.dylib objc_exception_throw
+   CoreFoundation +[NSObject(NSObject) instanceMethodSignatureForSelector:]
+   CoreFoundation ___forwarding___
+   CoreFoundation _CF_forwarding_prep_0
+   DashBoard -[DBEnvironmentConfiguration effectiveVehicleAppearancePreference]
+   DashBoard -[DBDashboard _updateWallpaperWithAnimationDuration:delay:]
+   DashBoard -[DBDashboard _updateUserInterfaceStyle]
+   DashBoard -[DBDashboard handleConnect]
+   DashBoard -[DBDisplayManager _setupMainDisplayWithDisplayConfiguration:session:defaultSceneWorkspaceIdentifier:]
+   DashBoard __54-[DBDisplayManager _handleConnectedDisplaysIfPossible]_block_invoke
+   CoreFoundation __NSSET_IS_CALLING_OUT_TO_A_BLOCK__
+   CoreFoundation -[__NSSingleObjectSetI enumerateObjectsWithOptions:usingBlock:]
+   DashBoard -[DBDisplayManager _handleConnectedDisplaysIfPossible]
+/Users/runner/work/_temp/shim.dylib: replacing existing signature
 
-file: /Users/runner/Library/Developer/CoreSimulator/Devices/E0512A00-C77B-4564-9BF2-EE24E6EBFC23/data/Library/Application Support/Simulator/extended_display.plist
-ls: /Users/runner/Library/Developer/CoreSimulator/Devices/E0512A00-C77B-4564-9BF2-EE24E6EBFC23/data/Library/Application Support/Simulator/extended_display.plist: No such file or directory
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>hasTouchScreen</key>
-	<true/>
-	<key>stark</key>
-	<true/>
-</dict>
-</plist>
-An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=22):
-No mode found with scale factor 2.0 that supports size 800x480
-Invalid argument
-enabled 1
-Screen 2 power state set to on
-77731	0	com.apple.carkitd 78968	0	UIKitApplication:com.apple.CarPlayWallpaper[7081][rb-legacy] 80573	-6	com.apple.CarPlayApp 
-77731	0	com.apple.carkitd 78968	0	UIKitApplication:com.apple.CarPlayWallpaper[7081][rb-legacy] 81511	-6	com.apple.CarPlayApp 
-./lib.sh: line 3: 81864 Terminated: 15          "$@"
-77731	0	com.apple.carkitd 78968	0	UIKitApplication:com.apple.CarPlayWallpaper[7081][rb-legacy] -	-6	com.apple.CarPlayApp 
-CarPlay-2026-12-29-144517.ips
-CarPlay-2026-12-29-144531.ips
-CarPlay-2026-12-29-144700.ips
-"description":"(Syscall)"
-"description":"(Syscall)"
-"description":"(Syscall)"
-"description":"(Syscall)"
-"description":"(Syscall)"
-##### Maps
-Preparing worktree (detached HEAD 1fb45e64)
-Updating files:  51% (1516/2946)Updating files:  52% (1532/2946)Updating files:  53% (1562/2946)Updating files:  54% (1591/2946)Updating files:  55% (1621/2946)Updating files:  56% (1650/2946)Updating files:  57% (1680/2946)Updating files:  58% (1709/2946)Updating files:  59% (1739/2946)Updating files:  60% (1768/2946)Updating files:  61% (1798/2946)Updating files:  62% (1827/2946)Updating files:  63% (1856/2946)Updating files:  64% (1886/2946)Updating files:  65% (1915/2946)Updating files:  66% (1945/2946)Updating files:  67% (1974/2946)Updating files:  68% (2004/2946)Updating files:  69% (2033/2946)Updating files:  70% (2063/2946)Updating files:  71% (2092/2946)Updating files:  72% (2122/2946)Updating files:  73% (2151/2946)Updating files:  74% (2181/2946)Updating files:  75% (2210/2946)Updating files:  76% (2239/2946)Updating files:  77% (2269/2946)Updating files:  78% (2298/2946)Updating files:  79% (2328/2946)Updating files:  80% (2357/2946)Updating files:  81% (2387/2946)Updating files:  82% (2416/2946)Updating files:  83% (2446/2946)Updating files:  84% (2475/2946)Updating files:  85% (2505/2946)Updating files:  86% (2534/2946)Updating files:  87% (2564/2946)Updating files:  88% (2593/2946)Updating files:  89% (2622/2946)Updating files:  90% (2652/2946)Updating files:  91% (2681/2946)Updating files:  92% (2711/2946)Updating files:  93% (2740/2946)Updating files:  94% (2770/2946)Updating files:  95% (2799/2946)Updating files:  96% (2829/2946)Updating files:  97% (2858/2946)Updating files:  98% (2888/2946)Updating files:  98% (2914/2946)Updating files:  99% (2917/2946)Updating files: 100% (2946/2946)Updating files: 100% (2946/2946), done.
-HEAD is now at 1fb45e64 Pass only plain taps on Apple's legal link to MapKit, and never mistake the logo for it
-1fb45e64 Pass only plain taps on Apple's legal link to MapKit, and never mistake the logo for it
-
-[14:48:17] build and test
-	 Executed 1 test, with 0 failures (0 unexpected) in 96.893 (96.909) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 96.893 (96.918) seconds
-	 Executed 1 test, with 0 failures (0 unexpected) in 96.893 (96.920) seconds
-** TEST SUCCEEDED **
-link Legal (70.24929682413736, 740.259765625, 28.575266957283034, 10.740234375) hittable=true
-app state 4, Safari state 4 (4 is in front)
-address: []
-exit 0
