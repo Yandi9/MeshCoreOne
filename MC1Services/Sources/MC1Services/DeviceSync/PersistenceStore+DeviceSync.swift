@@ -31,27 +31,20 @@ extension PersistenceStore: DeviceSyncStore {
     merge.erasedRadios.formUnion(erasedRadios)
     let before = try deviceSyncEnvelope()
     let plan = merge.plan(into: before)
-    // The importer never unmutes, unblocks, or marks anything read, so its result must not be saved
-    // without the newest values. Otherwise a crash right after would spread the old ones as if they were new.
     var didChangeValues = false
-    let stageNewestValues: () throws -> Void = { [merge] in
-      let changes = try self.deviceSyncConversations().deviceSyncChanges(for: plan)
-      try self.stageDeviceSync(changes)
-      try self.stageSendStatuses(plan.sendStatuses)
-      didChangeValues = !changes.isEmpty || !plan.sendStatuses.isEmpty
-      if didChangeValues || plan.envelope != nil {
-        try merge.remember(merge.state.expecting(plan.state, addedRecords: plan.addedRecords))
-      }
-    }
 
     var result: DeviceSyncMergeResult
     if let envelope = plan.envelope {
-      let imported = try importBackupDatabase(envelope, beforeSave: stageNewestValues)
+      // The importer never unmutes, unblocks, or marks anything read, so its result must not be saved
+      // without the newest values. Otherwise a crash right after would spread the old ones as if they were new.
+      let imported = try importBackupDatabase(envelope) {
+        didChangeValues = try stageNewestValues(of: plan, from: merge)
+      }
       result = try DeviceSyncMergeResult(state: plan.state, imported: imported, local: deviceSyncEnvelope())
     } else {
       try commitDeferredWrites()
       do {
-        try stageNewestValues()
+        didChangeValues = try stageNewestValues(of: plan, from: merge)
         if didChangeValues { try modelContext.save() }
       } catch {
         modelContext.rollback()
@@ -64,6 +57,19 @@ extension PersistenceStore: DeviceSyncStore {
     result.didChangeValues = didChangeValues
     result.state.adopt(result.local.deviceSyncSnapshot())
     return result
+  }
+
+  /// Stages the settings, read state, and send statuses that `plan` brings, without saving them.
+  /// - Returns: Whether any of them differ from what the store holds.
+  private func stageNewestValues(of plan: DeviceSyncMerge.Plan, from merge: DeviceSyncMerge) throws -> Bool {
+    let changes = try deviceSyncConversations().deviceSyncChanges(for: plan)
+    try stageDeviceSync(changes)
+    try stageSendStatuses(plan.sendStatuses)
+    let didChangeValues = !changes.isEmpty || !plan.sendStatuses.isEmpty
+    if didChangeValues || plan.envelope != nil {
+      try merge.remember(merge.state.expecting(plan.state, addedRecords: plan.addedRecords))
+    }
+    return didChangeValues
   }
 
   /// Conversations without their messages, for comparing settings and read state.
