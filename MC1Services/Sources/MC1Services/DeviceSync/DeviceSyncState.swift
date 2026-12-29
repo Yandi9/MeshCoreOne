@@ -174,13 +174,12 @@ struct DeviceSyncState: Codable, Equatable, Sendable {
   }
 
   private mutating func observeRecords(_ local: DeviceSyncSnapshot, erasures: Set<String>) {
-    let erased = Set(erasures.map(DeviceSyncKey.device(ofErasure:)))
-    let erasedSince = Set(erasures.subtracting(handledErasures).map(DeviceSyncKey.device(ofErasure:)))
+    let erased = Set(erasures.subtracting(handledErasures).map(DeviceSyncKey.device(ofErasure:)))
     handledErasures.formUnion(erasures)
     // A radio that was erased and is here again was gone in between, with all it had. Pairing gives it a new
     // row id, and restoring a backup gives it the one it had.
     let returned = Set(local.radioIDs.filter { radio, rowIDs in
-      radioIDs[radio].map { erasedSince.contains(radio) || $0.isDisjoint(with: rowIDs) } ?? false
+      radioIDs[radio].map { erased.contains(radio) || $0.isDisjoint(with: rowIDs) } ?? false
     }.keys)
     if !returned.isEmpty {
       let others = local.records.filter { !returned.contains(DeviceSyncKey.device(ofRecord: $0)) }

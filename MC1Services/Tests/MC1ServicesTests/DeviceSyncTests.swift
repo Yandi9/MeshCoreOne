@@ -983,6 +983,10 @@ struct DeviceSyncTests {
 
     state.observe(look([]), erasedRadios: ["radio|first", "radio|second"], at: .now)
     #expect(!state.isDeleted("message|radio|3"))
+
+    // With both taken into account, an empty store means that it was lost, so the others may fill it again.
+    state.observe(DeviceSyncSnapshot(), erasedRadios: ["radio|first", "radio|second"], at: .now)
+    #expect(!state.isDeleted(radio))
   }
 
   @Test
