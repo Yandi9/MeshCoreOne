@@ -2,3 +2,30 @@ Preparing worktree (detached HEAD ff4cc767)
 HEAD is now at ff4cc767 Keep the CarPlay directions test from crashing the Swift compiler in Xcode 27.1
 ff4cc767 Keep the CarPlay directions test from crashing the Swift compiler in Xcode 27.1
 [13:16:12] build
+stopped after 35 minutes
+ 1060   35:41   3.9 /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/provjobd2400040218
+  168   36:58   3.4 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon
+  194   36:57   1.1 /usr/libexec/airportd
+ 1079   35:38   0.1 /Users/runner/actions-runner/cached/bin/Runner.Worker spawnclient 143 146
+  440   36:45   0.1 /usr/libexec/sharingd
+  380   36:48   0.1 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  156   36:58   0.1 /usr/sbin/notifyd
+78876   00:00   0.0 cut -c1-220
+78875   00:00   0.0 head -25
+78874   00:00   0.0 sort -k3 -rn
+78873   00:00   0.0 ps -axo pid,etime,%cpu,command
+78517   00:04   0.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared -s mdworker -c MDSImporterWorker -m com.apple.mdworker.shared
+78101   00:24   0.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared -s mdworker -c MDSImporterWorker -m com.apple.mdworker.shared
+65400   05:50   0.0 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker
+48889   13:21   0.0 /usr/libexec/seserviced
+33977   19:51   0.0 /System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification
+33903   19:52   0.0 /System/Library/CoreServices/EscrowSecurityAlert.app/Contents/MacOS/EscrowSecurityAlert
+22296   25:14   0.0 /System/Library/PrivateFrameworks/CoreLSKD.framework/Versions/A/lskdd
+18242   27:05   0.0 /usr/libexec/DataDetectorsSourceAccess
+17207   27:36   0.0 /System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPArtworkAgent --launchd
+17206   27:37   0.0 /System/Library/PrivateFrameworks/BookKit.framework/Versions/A/XPCServices/com.apple.BKAgentService.xpc/Contents/MacOS/com.apple.BKAgentService
+17205   27:37   0.0 /System/Library/PrivateFrameworks/PodcastServices.framework/XPCServices/PodcastContentService.xpc/Contents/MacOS/PodcastContentService
+17203   27:38   0.0 /System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd
+17202   27:38   0.0 /System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPLibraryAgent --launchd
+17200   27:39   0.0 /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/XPCServices/media-indexer.xpc/Contents/MacOS/media-indexer
+exit 143
