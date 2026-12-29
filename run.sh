@@ -1,1 +1,1 @@
-bash run2.sh
+bash cptests.sh
