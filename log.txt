@@ -33,3 +33,5 @@ Screen 3 geometry set to 720x480 (scale 2.0)
 enabled 1
 enabled 1
 2
+Timestamp               Ty Process[PID:TID]
+exit 0
