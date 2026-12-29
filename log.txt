@@ -40,3 +40,16 @@ drwxr-xr-x  12 runner  staff     384 Dec 29 13:16 repositories
 total 0
 drwxr-xr-x  2 runner  staff   64 Dec 29 13:16 .
 drwxr-xr-x  8 runner  staff  256 Dec 29 13:16 ..
+still resolving after 3 minutes
+  108     1   40:32 Ss   endpointsecurityd
+  139     1   40:32 Ss   /usr/sbin/securityd -i
+  174     1   40:31 Ss   /usr/libexec/securityd_system
+  209     1   40:30 Ss   /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd
+  230     1   40:30 Ss   /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper
+ 3250     1   37:49 S    /System/Library/Frameworks/Security.framework/Versions/A/MachServices/SecurityAgent.bundle/Contents/MacOS/SecurityAgent
+ 3932     1   37:31 Ss   /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/SecuritySubscriber.xpc/Contents/MacOS/SecuritySubscriber
+ 4875     1   36:57 Ss   /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/SecuritySubscriber.xpc/Contents/MacOS/SecuritySubscriber
+33903     1   23:26 S    /System/Library/CoreServices/EscrowSecurityAlert.app/Contents/MacOS/EscrowSecurityAlert
+80391 80389   03:01 S<   /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project MC1.xcodeproj -scheme MC1 -clonedSourcePackagesDirPath /Users/runner/wo
+xcodebuil 80391 runner  txt      REG               1,10   3742048             1620697 /Library/Developer/PrivateFrameworks/DVTDownloads.framework/Versions/A/DVTDownloads
+xcodebuil 80391 runner   22w     REG               1,10         0             2354170 /private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/_Users_runner_Library_Caches_org.swift.swiftpm_artifacts_https___github_com_maplibre_maplibre_native_releases_download_ios_v7_1_0_MapLibre_dynamic_xcframework_zip.lock
