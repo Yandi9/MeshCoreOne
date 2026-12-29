@@ -1,1 +1,1 @@
-bash cptests.sh
+bash services.sh device-sync carplay; touch "$OUT/stop"
