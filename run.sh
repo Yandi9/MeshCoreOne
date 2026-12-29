@@ -1,6 +1,11 @@
-t="$RUNNER_TEMP/tap"
-$t 453 323; sleep 1; $t 578 308; sleep 1; screencapture -x "$OUT/clean.png"
-A=/Applications/Xcode_27.1.app/Contents
-echo "== who mentions it"; for d in "$A/Applications/DeviceHub.app/Contents" "$A/SharedFrameworks/DVTDeviceKit.framework" "$A/SharedFrameworks/SimulatorKit.framework" "$A/SharedFrameworks/DeviceKit.framework" "$A/PlugIns" "$A/Developer/Library/PrivateFrameworks" /Library/Developer/PrivateFrameworks; do grep -rl "CarPlay" "$d" 2>/dev/null | head -8; done
-mdfind "kMDItemFSName == '*CarPlay*'" | head; find / -iname "*CarPlay*Simulator*" -not -path "/System/Volumes/*" 2>/dev/null | head
-for f in $(grep -rl "CarPlay Simulator" "$A/Applications/DeviceHub.app/Contents" "$A/SharedFrameworks" "$A/PlugIns" "$A/Frameworks" 2>/dev/null | head -5); do echo "-- $f"; strings -a "$f" | grep -iE "carplay" | sort -u | head -40; done
+clang -fobjc-arc -framework Foundation carplay.m -o "$RUNNER_TEMP/carplaytool" 2>&1 | grep -E "error" ; D=$(xcode-select -p)
+simctl() { xcrun simctl "$@"; }
+simctl launch "$SIM_ID" io.pocketmeshtest.app -screenshotMode; sleep 12
+"$RUNNER_TEMP/carplaytool" "$SIM_ID" "$D"; sleep 15
+simctl io "$SIM_ID" enumerate | grep -A14 "(3) Wireless"
+for d in wireless0 3 Wireless external; do timeout 40 xcrun simctl io "$SIM_ID" screenshot --display=$d "$OUT/car-$d.png" 2>&1 | tail -2 & p=$!; ( sleep 40; kill $p 2>/dev/null ) & wait $p; done
+simctl io "$SIM_ID" screenshot "$OUT/phone.png" 2>&1 | tail -1
+simctl spawn "$SIM_ID" launchctl list | grep -iE "carplay|car" | head
+simctl spawn "$SIM_ID" log show --last 1m --style compact --predicate 'process CONTAINS[c] "CarPlay" OR (process == "MC1" AND eventMessage CONTAINS[c] "carplay")' 2>/dev/null | tail -25 | cut -c1-220
+echo "== touch input"; nm -gU "$D/../SharedFrameworks/SimulatorKit.framework/SimulatorKit" 2>/dev/null | grep -iE "indigo.*(target|mouse|touch|digitizer)|LegacyHID.*(init|send)" | head -40
+screencapture -x "$OUT/mac.png"
