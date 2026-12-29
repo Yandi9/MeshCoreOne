@@ -86,6 +86,7 @@ extension PersistenceStore {
       #endif
       let devices = try modelContext.fetch(FetchDescriptor<Device>(predicate: #Predicate { $0.radioID == radioID }))
       for device in devices {
+        noteRadioErased(publicKey: device.publicKey)
         modelContext.delete(device)
       }
       modelContext.delete(target)

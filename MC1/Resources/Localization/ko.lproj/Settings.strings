@@ -2256,6 +2256,9 @@
 /* Button that turns device sync off */
 "settings.backup.sync.stop" = "동기화 중지";
 
+/* Button that hides the warning about a file left behind in a folder */
+"settings.backup.sync.hide_warning" = "경고 숨기기";
+
 /* Shown when another device has new messages but a radio is connected */
 "settings.backup.sync.waiting" = "다른 기기의 새 메시지가 대기 중입니다. 무선 기기 연결이 해제되면 추가됩니다.";
 

@@ -2251,6 +2251,9 @@
 /* Button that turns device sync off */
 "settings.backup.sync.stop" = "Arrêter la synchronisation";
 
+/* Button that hides the warning about a file left behind in a folder */
+"settings.backup.sync.hide_warning" = "Masquer l’avertissement";
+
 /* Shown when another device has new messages but a radio is connected */
 "settings.backup.sync.waiting" = "De nouveaux messages d’un autre appareil sont en attente. Ils seront ajoutés lorsque votre radio sera déconnectée.";
 

@@ -43,6 +43,10 @@ enum DeviceSyncKey {
     [kind, radio, id].joined(separator: separator)
   }
 
+  static func register(_ field: DeviceSyncField, of row: String) -> String {
+    row + separator + field.rawValue
+  }
+
   /// A channel is its secret. Without one (an all-zero secret), it is its slot.
   static func channel(secret: Data, index: UInt8) -> String {
     secret.allSatisfy { $0 == 0 } ? "slot\(index)" : secret.uppercaseHexString()
@@ -66,7 +70,7 @@ struct DeviceSyncRow: Hashable, Sendable {
   }
 
   func registerKey(_ field: DeviceSyncField) -> String {
-    key + DeviceSyncKey.separator + field.rawValue
+    DeviceSyncKey.register(field, of: key)
   }
 
   static func contact(radio: String, publicKey: Data) -> DeviceSyncRow {
@@ -91,7 +95,7 @@ struct DeviceSyncRow: Hashable, Sendable {
   }
 }
 
-enum DeviceSyncField: String, Sendable {
+enum DeviceSyncField: String, CaseIterable, Sendable {
   case nickname
   case isBlocked
   case isMuted
@@ -100,12 +104,11 @@ enum DeviceSyncField: String, Sendable {
   case isMyNode
   case notificationLevel
   case floodScope
+  /// The part of the unread count that stands for no message, like a chat marked as unread.
+  case unreadReminder
+  /// Worked out on each device from its messages, never synced as a number.
   case unreadCount
   case unreadMentionCount
-
-  var isUnread: Bool {
-    self == .unreadCount || self == .unreadMentionCount
-  }
 
   /// What a conversation holds before anyone changes it.
   var defaultValue: String {
@@ -114,7 +117,7 @@ enum DeviceSyncField: String, Sendable {
     case .isBlocked, .isMuted, .isFavorite, .isPinned, .isMyNode: DeviceSyncValue.encode(false)
     case .notificationLevel: String(NotificationLevel.all.rawValue)
     case .floodScope: DeviceSyncValue.encode(ChannelFloodScope.inherit)
-    case .unreadCount, .unreadMentionCount: "0"
+    case .unreadReminder, .unreadCount, .unreadMentionCount: "0"
     }
   }
 }

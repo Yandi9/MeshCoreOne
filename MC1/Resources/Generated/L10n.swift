@@ -6790,6 +6790,8 @@ public enum L10n {
           public static let footerOn = L10n.tr("Settings", "settings.backup.sync.footer_on", fallback: "Syncs while MeshCore One is open and when you leave it. Messages from your other devices are added only while no radio is connected here. Deleting something here doesn't delete it on your other devices.")
           /// Device sync section header
           public static let header = L10n.tr("Settings", "settings.backup.sync.header", fallback: "Sync Between Devices")
+          /// Button that hides the warning about a file left behind in a folder
+          public static let hideWarning = L10n.tr("Settings", "settings.backup.sync.hide_warning", fallback: "Hide Warning")
           /// Row label for the time of the last sync
           public static let lastSynced = L10n.tr("Settings", "settings.backup.sync.last_synced", fallback: "Last Synced")
           /// Value when this device has not synced yet

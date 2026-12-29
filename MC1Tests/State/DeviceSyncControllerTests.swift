@@ -1,6 +1,7 @@
 import Foundation
 @testable import MC1
 @testable import MC1Services
+import SwiftData
 import Testing
 
 /// The controller with a real folder on disk and an in-memory store. No radio is connected.
@@ -85,7 +86,7 @@ struct DeviceSyncControllerTests {
 
     await controller.stop()
     #expect(!controller.isEnabled)
-    #expect(controller.problem as? DeviceSyncError == .fileLeftBehind)
+    #expect(controller.leftovers.count == 1)
   }
 
   @Test
@@ -116,7 +117,7 @@ struct DeviceSyncControllerTests {
     await controller.useFolder(fixture.folder)
 
     await controller.useFolder(fixture.otherFolder)
-    #expect(controller.problem == nil)
+    #expect(controller.leftovers.isEmpty)
     #expect(try fixture.syncFiles().isEmpty)
     #expect(try fixture.syncFiles(in: fixture.otherFolder).count == 1)
 
@@ -124,14 +125,62 @@ struct DeviceSyncControllerTests {
     let moved = fixture.otherFolder.appendingPathExtension("moved")
     try FileManager.default.moveItem(at: fixture.otherFolder, to: moved)
     await controller.useFolder(moved)
-    #expect(controller.problem == nil)
+    #expect(controller.leftovers.isEmpty)
     #expect(try fixture.syncFiles(in: moved).count == 1)
 
     try FileManager.default.removeItem(at: moved)
     await controller.useFolder(fixture.folder)
-    #expect(controller.problem as? DeviceSyncError == .fileLeftBehind)
+    #expect(controller.leftovers.count == 1)
     #expect(try fixture.syncFiles().count == 1)
+    controller.hideLeftoverWarning()
+    #expect(fixture.makeController().leftovers.isEmpty)
     await controller.stop()
+  }
+
+  @Test
+  func `the warning about a file left behind stays until the file is gone`() async throws {
+    let fixture = try Fixture()
+    defer { fixture.cleanUp() }
+    let controller = fixture.makeController()
+    await controller.useFolder(fixture.folder)
+    try fixture.setWritable(false)
+    await controller.useFolder(fixture.otherFolder)
+
+    await controller.syncNow()
+    #expect(controller.problem == nil)
+    #expect(controller.leftovers.count == 1)
+    let restarted = fixture.makeController()
+    await restarted.checkLeftovers()
+    #expect(restarted.leftovers.count == 1)
+
+    try fixture.setWritable(true)
+    await restarted.checkLeftovers()
+    #expect(restarted.leftovers.isEmpty)
+    #expect(try fixture.syncFiles().isEmpty)
+    #expect(try fixture.syncFiles(in: fixture.otherFolder).count == 1)
+    await restarted.stop()
+  }
+
+  @Test
+  func `erasing the only radio sticks when the app restarts before the next sync`() async throws {
+    let fixture = try Fixture()
+    defer { fixture.cleanUp() }
+    _ = try await fixture.saveFileFromAnotherDevice()
+    let controller = fixture.makeController()
+    await controller.useFolder(fixture.folder)
+    let store = fixture.manager.persistenceStore
+    let device = try #require(try await store.fetchAllDevices().first)
+
+    try await store.deleteDeviceAndData(id: device.id)
+    // The store tells the controller on the main actor.
+    try await waitUntil { fixture.hasErasedRadio }
+    let restarted = fixture.makeController(afterRestart: true)
+    await restarted.syncNow()
+    await restarted.syncNow()
+
+    #expect(try await store.fetchAllDevices().isEmpty)
+    #expect(!fixture.hasErasedRadio)
+    await restarted.stop()
   }
 
   @Test
@@ -162,6 +211,7 @@ struct DeviceSyncControllerTests {
     private let root: URL
     private let suiteName: String
     private let defaults: UserDefaults
+    private let container: ModelContainer
 
     init() throws {
       root = FileManager.default.temporaryDirectory.appendingPathComponent("sync-\(UUID().uuidString)")
@@ -171,15 +221,20 @@ struct DeviceSyncControllerTests {
       try FileManager.default.createDirectory(at: otherFolder, withIntermediateDirectories: true)
       suiteName = "device-sync-controller-\(UUID().uuidString)"
       defaults = try #require(UserDefaults(suiteName: suiteName))
-      manager = try ConnectionManager(
-        modelContainer: PersistenceStore.createContainer(inMemory: true), defaults: defaults
+      container = try PersistenceStore.createContainer(inMemory: true)
+      manager = ConnectionManager(modelContainer: container, defaults: defaults)
+    }
+
+    /// - Parameter afterRestart: Uses a new store object, which knows nothing of what happened before.
+    func makeController(afterRestart: Bool = false) -> DeviceSyncController {
+      DeviceSyncController(
+        connectionManager: afterRestart ? ConnectionManager(modelContainer: container, defaults: defaults) : manager,
+        defaults: defaults, stateURL: root.appendingPathComponent("state.plist")
       )
     }
 
-    func makeController() -> DeviceSyncController {
-      DeviceSyncController(
-        connectionManager: manager, defaults: defaults, stateURL: root.appendingPathComponent("state.plist")
-      )
+    var hasErasedRadio: Bool {
+      defaults.stringArray(forKey: AppStorageKey.deviceSyncErasedRadios.rawValue)?.isEmpty == false
     }
 
     func syncFiles(in directory: URL? = nil) throws -> [String] {

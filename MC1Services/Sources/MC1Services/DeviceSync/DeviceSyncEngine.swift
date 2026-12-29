@@ -45,6 +45,7 @@ public actor DeviceSyncEngine {
   private let stateURL: URL
   private let deviceName: String
   private let vendorID: UUID?
+  private let erasedRadios: Set<String>
   private let defaults: @Sendable () -> UserDefaults
   private let now: @Sendable () -> Date
   private let logger = PersistentLogger(subsystem: "com.mc1", category: "DeviceSync")
@@ -52,16 +53,20 @@ public actor DeviceSyncEngine {
   /// Fixed so an unchanged store always encodes to the same bytes.
   private static let envelopeDate = Date(timeIntervalSince1970: 0)
 
-  /// - Parameter vendorID: Differs between two phones even when one was set up from the other.
+  /// - Parameters:
+  ///   - vendorID: Differs between two phones even when one was set up from the other.
+  ///   - erasedRadios: Radios erased here with their data since the last sync, as the store reported them.
   public init(
     persistenceStore: PersistenceStore,
     storage: any DeviceSyncStorage,
     stateURL: URL,
     deviceName: String,
-    vendorID: UUID?
+    vendorID: UUID?,
+    erasedRadios: Set<String> = []
   ) {
     self.init(
-      store: persistenceStore, storage: storage, stateURL: stateURL, deviceName: deviceName, vendorID: vendorID,
+      store: persistenceStore, storage: storage, stateURL: stateURL, deviceName: deviceName,
+      vendorID: vendorID, erasedRadios: erasedRadios,
       defaults: { .standard }, now: { .now }
     )
   }
@@ -72,6 +77,7 @@ public actor DeviceSyncEngine {
     stateURL: URL,
     deviceName: String,
     vendorID: UUID?,
+    erasedRadios: Set<String> = [],
     defaults: @escaping @Sendable () -> UserDefaults,
     now: @escaping @Sendable () -> Date
   ) {
@@ -80,6 +86,7 @@ public actor DeviceSyncEngine {
     self.stateURL = stateURL
     self.deviceName = deviceName
     self.vendorID = vendorID
+    self.erasedRadios = erasedRadios
     self.defaults = defaults
     self.now = now
   }
@@ -97,14 +104,22 @@ public actor DeviceSyncEngine {
     let fileNames = try await storage.fileNames().filter(DeviceSyncFile.isSyncFile)
     let peers = await readPeers(fileNames.filter { $0 != ownName }, outcome: &outcome)
 
-    var local = try await store.deviceSyncEnvelope()
-    let observedValues = try currentValues(local)
-    state.observe(
-      values: observedValues, records: local.deviceSyncRecords(),
+    // Settings live outside the store, so what this device had at the start is kept to notice when the
+    // person changes one during the sync.
+    var settings = try currentSettings()
+    let own = try await merge(DeviceSyncMerge(
+      settings: settings,
       // A file that is listed but not readable yet still means that others were here first.
-      isJoining: fileNames.contains { $0 != ownName }, at: now()
-    )
+      isJoining: fileNames.contains { $0 != ownName },
+      erasedRadios: erasedRadios, state: state, now: now(), remember: remember
+    ), into: &state, outcome: &outcome)
+    var local = own.local
+    try applySettings(from: state, over: &settings, outcome: &outcome)
 
+    var newest: [String: DeviceSyncRegister] = [:]
+    for peer in peers {
+      try? newest.merge(peer.file.decodedRegisters()) { $1.wins(over: $0) ? $1 : $0 }
+    }
     var isRadioConnected = false
     for peer in peers {
       let importMode = await mode()
@@ -112,18 +127,28 @@ public actor DeviceSyncEngine {
       guard state.hasNewData(peer.file, named: peer.name, for: importMode) else { continue }
       do {
         if importMode == .everything {
-          local = try await importPeer(peer, state: &state, outcome: &outcome)
-        } else {
-          try mergeValues(from: peer, into: local, state: &state)
+          state.triedRevisions[peer.name] = peer.file.savedAt
         }
+        let result = try await merge(DeviceSyncMerge(
+          peer: peer.file.contents(withNewest: newest), addsRecords: importMode == .everything,
+          state: state, now: now(), remember: remember
+        ), into: &state, outcome: &outcome)
+        local = result.local
+        state.mergedRevisions[peer.name] = peer.file.savedAt
+        if importMode == .everything {
+          if result.isComplete {
+            state.importedRevisions[peer.name] = peer.file.savedAt
+          } else {
+            outcome.hasWaitingMessages = true
+          }
+        }
+        try applySettings(from: state, over: &settings, outcome: &outcome)
+        // After each file, so ending the app repeats as little as possible.
+        try saveState(state)
       } catch {
         logger.error("Import from \(peer.file.deviceName) failed: \(error.localizedDescription)")
         outcome.problem = outcome.problem ?? error
       }
-    }
-    if try await applyNewestValues(from: state, over: local, observed: observedValues) {
-      outcome.didChangeValues = true
-      local = try await store.deviceSyncEnvelope()
     }
     if isRadioConnected {
       // The radio may settle which slot a channel has, so what was held back is worth another try.
@@ -132,15 +157,9 @@ public actor DeviceSyncEngine {
         state.hasNewData(peer.file, named: peer.name, for: .everything) && hasMissingMessages(peer, in: local, state: state)
       }
     }
-    if outcome.didImportRecords || outcome.didChangeValues {
-      try state.adopt(values: currentValues(local), records: local.deviceSyncRecords())
-      try saveState(state)
-    }
+    try saveState(state)
 
-    let file = try DeviceSyncFile(
-      deviceID: state.deviceID, deviceName: deviceName, savedAt: now(),
-      registers: state.registers, envelope: local
-    )
+    let file = try DeviceSyncFile(deviceName: deviceName, savedAt: now(), state: state, envelope: local)
     let digest = file.digest
     if digest != state.lastExportDigest || !fileNames.contains(ownName) {
       try await storage.write(file.encoded(), to: ownName)
@@ -170,19 +189,45 @@ public actor DeviceSyncEngine {
   ///
   /// Throws and forgets nothing when the file cannot be removed. It holds messages and channel keys,
   /// and without the memory nobody could tell anymore which file is this device's.
-  public func stop() async throws {
-    try await removeOwnFile()
+  /// - Returns: The same as `removeOwnFile()`.
+  @discardableResult
+  public func stop() async throws -> [String] {
+    let earlierFiles = try await removeOwnFile()
     try? FileManager.default.removeItem(at: stateURL)
+    return earlierFiles
+  }
+
+  public var ownFileName: String {
+    DeviceSyncFile.name(for: loadState().deviceID)
   }
 
   /// Takes this device's file out of the folder, for one that is no longer used.
-  public func removeOwnFile() async throws {
-    guard try await hasOwnFile() else { return }
-    try await storage.remove(DeviceSyncFile.name(for: loadState().deviceID))
+  /// - Returns: Files that may hold this device's data under an identity it had before. The phone this
+  ///   one was set up from could also still use them, so they are reported instead of removed.
+  @discardableResult
+  public func removeOwnFile() async throws -> [String] {
+    let earlierFiles = try await earlierFiles()
+    if try await hasOwnFile() {
+      try await storage.remove(ownFileName)
+    }
+    return earlierFiles
   }
 
   public func hasOwnFile() async throws -> Bool {
-    try await storage.fileNames().contains(DeviceSyncFile.name(for: loadState().deviceID))
+    try await storage.fileNames().contains(ownFileName)
+  }
+
+  private func earlierFiles() async throws -> [String] {
+    let names = try await storage.fileNames()
+    var earlier: [String] = []
+    for (id, date) in loadState().previousIDs {
+      let name = DeviceSyncFile.name(for: id)
+      guard names.contains(name) else { continue }
+      // Another phone that still syncs has saved it since.
+      if let file = try? await DeviceSyncFile.decode(storage.read(name)), file.savedAt > date { continue }
+      earlier.append(name)
+    }
+    return earlier
   }
 
   // MARK: - Import
@@ -220,86 +265,55 @@ public actor DeviceSyncEngine {
     return peers.sorted { $0.file.savedAt < $1.file.savedAt }
   }
 
-  /// Takes settings and read state for conversations already here, and leaves the rest for a full import.
-  private func mergeValues(
-    from peer: PeerFile,
-    into local: AppBackupEnvelope,
-    state: inout DeviceSyncState
-  ) throws {
-    let localValues = local.deviceSyncValues()
-    try state.merge(peer.file.decodedRegisters().filter { key, register in
-      guard let localValue = localValues[key] else { return key.hasPrefix(DeviceSyncKey.settingPrefix) }
-      guard DeviceSyncRow.parse(registerKey: key)?.field.isUnread == true else { return true }
-      // More unread than here means a message this device does not have yet. Showing the count without
-      // the message would let the person clear it everywhere unseen, so it comes with the message.
-      return (Int(register.value) ?? 0) <= (Int(localValue) ?? 0)
-    })
-    state.mergedRevisions[peer.name] = peer.file.savedAt
-  }
-
   private func hasMissingMessages(_ peer: PeerFile, in local: AppBackupEnvelope, state: DeviceSyncState) -> Bool {
-    guard let incoming = try? parseBackup(data: peer.file.backup) else { return false }
-    return incoming.deviceSyncRecords()
+    guard let theirs = try? parseBackup(data: peer.file.backup) else { return false }
+    return theirs.deviceSyncRecords()
       .subtracting(local.deviceSyncRecords())
       .contains { DeviceSyncKey.isMessage($0) && !state.isDeleted($0) }
   }
 
-  private func importPeer(
-    _ peer: PeerFile,
-    state: inout DeviceSyncState,
+  private func merge(
+    _ merge: DeviceSyncMerge,
+    into state: inout DeviceSyncState,
     outcome: inout Outcome
-  ) async throws -> AppBackupEnvelope {
-    state.triedRevisions[peer.name] = peer.file.savedAt
-    let result = try await store.mergeDeviceSync(DeviceSyncMerge(
-      incoming: parseBackup(data: peer.file.backup), registers: peer.file.decodedRegisters(),
-      state: state, now: now()
-    ))
+  ) async throws -> DeviceSyncMergeResult {
+    let result = try await store.mergeDeviceSync(merge)
+    state = result.state
     outcome.channelSlotsAffected.merge(result.imported.channelSlotsAffectedByImport) { $0.union($1) }
     outcome.didImportRecords = outcome.didImportRecords || result.imported.hasRestoredChanges
     outcome.didChangeValues = outcome.didChangeValues || result.didChangeValues
-
-    state = result.state
-    state.mergedRevisions[peer.name] = peer.file.savedAt
-    if result.isComplete {
-      state.importedRevisions[peer.name] = peer.file.savedAt
-    } else {
-      outcome.hasWaitingMessages = true
-    }
-    return result.local
+    return result
   }
 
-  /// Writes every value that is newer than what the store and preferences hold.
-  /// - Parameter observed: The values this sync started from. A setting that differs by now was just
-  ///   changed by the user, so it stays and counts as a change next time.
-  private func applyNewestValues(
+  // MARK: - Preferences
+
+  private func currentSettings() throws -> [String: String] {
+    try BackupUserDefaults.snapshot(from: defaults()).deviceSyncValues()
+  }
+
+  /// Writes every preference that changed more recently on another device.
+  /// - Parameter seen: The preferences as sync last saw them. One that differs by now was just changed by
+  ///   the person, so it stays and counts as a change next time.
+  private func applySettings(
     from state: DeviceSyncState,
-    over local: AppBackupEnvelope,
-    observed: [String: String]
-  ) async throws -> Bool {
-    let current = try currentValues(local)
-    let changes = local.deviceSyncChanges(from: state)
-    let settings = state.registers.filter { key, register in
-      key.hasPrefix(DeviceSyncKey.settingPrefix) && current[key] != register.value && current[key] == observed[key]
+    over seen: inout [String: String],
+    outcome: inout Outcome
+  ) throws {
+    let current = try currentSettings()
+    let newest = state.registers.filter { key, register in
+      key.hasPrefix(DeviceSyncKey.settingPrefix) && current[key] != register.value && current[key] == seen[key]
     }.mapValues(\.value)
-    if !changes.isEmpty {
-      try await store.applyDeviceSync(changes, seen: current)
-    }
-    BackupUserDefaults.applyDeviceSyncValues(settings, to: defaults())
-    return !changes.isEmpty || !settings.isEmpty
-  }
-
-  private func currentValues(_ envelope: AppBackupEnvelope) throws -> [String: String] {
-    try envelope.deviceSyncValues().merging(
-      BackupUserDefaults.snapshot(from: defaults()).deviceSyncValues(),
-      uniquingKeysWith: { first, _ in first }
-    )
+    guard !newest.isEmpty else { return }
+    BackupUserDefaults.applyDeviceSyncValues(newest, to: defaults())
+    seen.merge(newest) { $1 }
+    outcome.didChangeValues = true
   }
 
   // MARK: - State
 
   private func loadState() -> DeviceSyncState {
     var state = savedState()
-    if state.claim(vendorID: vendorID) {
+    if state.claim(vendorID: vendorID, at: now()) {
       // Right away, so a sync that is cut short cannot leave a file behind under a forgotten identity.
       try? saveState(state)
     }
@@ -312,11 +326,25 @@ public actor DeviceSyncEngine {
       return try PropertyListDecoder().decode(DeviceSyncState.self, from: data)
     } catch {
       logger.error("Sync state unreadable, starting over: \(error.localizedDescription)")
-      return DeviceSyncState()
+      // With the same identity if possible, or the old file would stay in the folder as another device's.
+      let identity = try? PropertyListDecoder().decode(Identity.self, from: data)
+      return DeviceSyncState(deviceID: identity?.deviceID ?? UUID())
     }
   }
 
+  private struct Identity: Decodable {
+    let deviceID: UUID
+  }
+
+  private var remember: @Sendable (DeviceSyncState) throws -> Void {
+    { [stateURL] in try Self.save($0, to: stateURL) }
+  }
+
   private func saveState(_ state: DeviceSyncState) throws {
+    try Self.save(state, to: stateURL)
+  }
+
+  private static func save(_ state: DeviceSyncState, to stateURL: URL) throws {
     try FileManager.default.createDirectory(
       at: stateURL.deletingLastPathComponent(), withIntermediateDirectories: true
     )

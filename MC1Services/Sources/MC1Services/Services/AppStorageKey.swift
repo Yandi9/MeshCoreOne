@@ -85,6 +85,10 @@ public enum AppStorageKey: String {
   case deviceSyncFolderBookmark
   /// Intentionally device-local: when this device last synced.
   case deviceSyncLastDate
+  /// Intentionally device-local: files this device may have left in folders it no longer syncs with.
+  case deviceSyncLeftovers
+  /// Intentionally device-local: radios erased here that the next sync must not bring back.
+  case deviceSyncErasedRadios
 
   // Notification toggles read by NotificationPreferences and
   // NotificationPreferencesStore; all share defaultNotificationEnabled.

@@ -60,14 +60,11 @@ struct LifecycleTransitionTests {
       enterBackground: { await recorder.record("background") },
       becomeActive: { await recorder.record("foreground") }
     )
-    appState.updateScenePhase(.background)
+    // Overridden so that the state of the test host does not matter. The app left while it was returning.
+    appState.scenePhaseOverride = .background
 
-    let returning = Task { await appState.handleReturnToForeground() }
-    while !appState.isInForeground {
-      await Task.yield()
-    }
     appState.handleEnterBackground()
-    await returning.value
+    await appState.handleReturnToForeground()
     await appState.bleLifecycleTransitionTask?.value
 
     #expect(await recorder.events == ["background"])

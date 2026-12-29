@@ -280,6 +280,7 @@ public extension PersistenceStore {
       try stageDeleteAllDeviceData(radioID: radioID)
       let predicate = #Predicate<Device> { $0.id == id }
       if let device = try modelContext.fetch(FetchDescriptor(predicate: predicate)).first {
+        noteRadioErased(publicKey: device.publicKey)
         modelContext.delete(device)
       }
       try modelContext.save()

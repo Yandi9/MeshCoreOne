@@ -40,6 +40,12 @@ final class DeviceSyncController {
   private(set) var peers: [DeviceSyncEngine.Peer] = []
   private(set) var hasWaitingMessages = false
   private(set) var problem: (any Error)?
+  /// Kept until each file is gone or the person hides the warning.
+  private(set) var leftovers: [DeviceSyncLeftover] {
+    didSet {
+      defaults.set(try? JSONEncoder().encode(leftovers), forKey: AppStorageKey.deviceSyncLeftovers.rawValue)
+    }
+  }
 
   var isEnabled: Bool {
     defaults.data(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue) != nil && folderURL != nil
@@ -74,7 +80,12 @@ final class DeviceSyncController {
     self.defaults = defaults
     self.stateURL = stateURL
     lastSyncDate = defaults.object(forKey: AppStorageKey.deviceSyncLastDate.rawValue) as? Date
+    leftovers = defaults.data(forKey: AppStorageKey.deviceSyncLeftovers.rawValue)
+      .flatMap { try? JSONDecoder().decode([DeviceSyncLeftover].self, from: $0) } ?? []
     restoreFolder()
+    connectionManager.persistenceStore.setRadioEraseHandler { [weak self] radio in
+      Task { @MainActor in self?.noteErasedRadio(radio) }
+    }
   }
 
   // MARK: - Setup
@@ -87,15 +98,14 @@ final class DeviceSyncController {
     }
     do {
       let bookmark = try url.bookmarkData()
-      let isMoving = defaults.data(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue) != nil && folderURL != url
+      let previousBookmark = defaults.data(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
       let previousURL = folderURL
       defaults.set(bookmark, forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
       folderURL = url
-      let didLeaveFile = if isMoving { await !removeFile(from: previousURL, movingTo: url) } else { false }
-      await syncNow()
-      if didLeaveFile {
-        problem = DeviceSyncError.fileLeftBehind
+      if let previousBookmark, previousURL != url {
+        await removeFile(from: previousURL, bookmark: previousBookmark, movingTo: url)
       }
+      await syncNow()
       startRepeating()
     } catch {
       problem = error
@@ -110,16 +120,20 @@ final class DeviceSyncController {
     repeatTask?.cancel()
     repeatTask = nil
     await enqueue { [self] in
-      var leftover: DeviceSyncError?
-      do {
-        try await makeEngine(timeoutSeconds: Timing.timeoutSeconds)?.stop()
-      } catch DeviceSyncError.folderUnavailable {
-        leftover = .fileLeftBehind
-      } catch {
-        logger.error("Sync file could not be removed: \(error.localizedDescription)")
-        problem = DeviceSyncError.fileNotRemoved
-        startRepeating()
-        return
+      let bookmark = defaults.data(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
+      if let engine = makeEngine(timeoutSeconds: Timing.timeoutSeconds) {
+        do {
+          let earlierFiles = try await engine.stop()
+          leftovers += earlierFiles.map { DeviceSyncLeftover(folderBookmark: bookmark, fileName: $0, isOwn: false) }
+        } catch DeviceSyncError.folderUnavailable {
+          let fileName = await engine.ownFileName
+          leftovers.append(DeviceSyncLeftover(folderBookmark: bookmark, fileName: fileName, isOwn: true))
+        } catch {
+          logger.error("Sync file could not be removed: \(error.localizedDescription)")
+          problem = DeviceSyncError.fileNotRemoved
+          startRepeating()
+          return
+        }
       }
       defaults.removeObject(forKey: AppStorageKey.deviceSyncFolderBookmark.rawValue)
       defaults.removeObject(forKey: AppStorageKey.deviceSyncLastDate.rawValue)
@@ -127,25 +141,57 @@ final class DeviceSyncController {
       lastSyncDate = nil
       peers = []
       hasWaitingMessages = false
-      problem = leftover
+      problem = nil
     }
   }
 
   /// Takes this device's file, with its messages and channel keys, out of a folder it no longer uses.
-  /// - Returns: False when the file may still be there.
-  private func removeFile(from previousURL: URL?, movingTo url: URL) async -> Bool {
+  private func removeFile(from previousURL: URL?, bookmark: Data, movingTo url: URL) async {
     await enqueue { [self] in
+      let engine = makeEngine(folderURL: url, timeoutSeconds: Timing.timeoutSeconds)
       do {
         guard let previousURL else { throw DeviceSyncError.folderUnavailable }
-        try await makeEngine(folderURL: previousURL, timeoutSeconds: Timing.timeoutSeconds).removeOwnFile()
-        return true
+        let earlierFiles = try await makeEngine(folderURL: previousURL, timeoutSeconds: Timing.timeoutSeconds).removeOwnFile()
+        leftovers += earlierFiles.map { DeviceSyncLeftover(folderBookmark: bookmark, fileName: $0, isOwn: false) }
       } catch {
         logger.error("Sync file could not be removed from the previous folder: \(error.localizedDescription)")
         // Choosing a folder again after it was moved finds the same file in it.
-        let engine = makeEngine(folderURL: url, timeoutSeconds: Timing.timeoutSeconds)
-        return await (try? engine.hasOwnFile()) ?? false
+        guard await (try? engine.hasOwnFile()) != true else { return }
+        let fileName = await engine.ownFileName
+        leftovers.append(DeviceSyncLeftover(folderBookmark: bookmark, fileName: fileName, isOwn: true))
       }
     }
+  }
+
+  // MARK: - Files left behind
+
+  /// Tries again to remove files that were left behind, and forgets the ones that are gone.
+  func checkLeftovers() async {
+    guard !leftovers.isEmpty else { return }
+    await enqueue { [self] in await updateLeftovers() }
+  }
+
+  func hideLeftoverWarning() {
+    leftovers = []
+  }
+
+  private func updateLeftovers() async {
+    for leftover in leftovers where await isGone(leftover) {
+      leftovers.removeAll { $0 == leftover }
+    }
+  }
+
+  private func isGone(_ leftover: DeviceSyncLeftover) async -> Bool {
+    var isStale = false
+    guard let bookmark = leftover.folderBookmark,
+          let url = try? URL(resolvingBookmarkData: bookmark, bookmarkDataIsStale: &isStale) else { return false }
+    // Sync uses that folder again, and the file with it.
+    if leftover.isOwn, url.standardizedFileURL == folderURL?.standardizedFileURL { return true }
+    let folder = DeviceSyncFolder(url: url, timeoutSeconds: Timing.launchTimeoutSeconds)
+    guard let names = try? await folder.fileNames() else { return false }
+    guard names.contains(leftover.fileName) else { return true }
+    guard leftover.isOwn else { return false }
+    return await (try? folder.remove(leftover.fileName)) != nil
   }
 
   // MARK: - Triggers
@@ -249,7 +295,18 @@ final class DeviceSyncController {
     return await task.value
   }
 
+  /// Kept until a sync has seen it. An erased radio must not fill up again from the other devices.
+  private func noteErasedRadio(_ radio: String) {
+    erasedRadios.insert(radio)
+  }
+
+  private var erasedRadios: Set<String> {
+    get { Set(defaults.stringArray(forKey: AppStorageKey.deviceSyncErasedRadios.rawValue) ?? []) }
+    set { defaults.set(newValue.sorted(), forKey: AppStorageKey.deviceSyncErasedRadios.rawValue) }
+  }
+
   private func performSync(timeoutSeconds: Int, isSaveOnly: Bool) async {
+    let erased = erasedRadios
     guard let engine = makeEngine(timeoutSeconds: timeoutSeconds) else { return }
     // Cleared first, so a change made during the sync is saved by the next one.
     hasUnsavedChanges = false
@@ -263,6 +320,9 @@ final class DeviceSyncController {
         hasWaitingMessages = outcome.hasWaitingMessages
       }
       problem = outcome.problem
+      if !erased.isEmpty {
+        erasedRadios.subtract(erased)
+      }
       lastSyncDate = .now
       defaults.set(Date.now, forKey: AppStorageKey.deviceSyncLastDate.rawValue)
       if !outcome.channelSlotsAffected.isEmpty {
@@ -274,6 +334,9 @@ final class DeviceSyncController {
         onValuesChanged()
       }
       lastSyncedPreferences = BackupUserDefaults.snapshot(from: defaults)
+      if !isSaveOnly {
+        await updateLeftovers()
+      }
     } catch {
       hasUnsavedChanges = true
       logger.error("Device sync failed: \(error.localizedDescription)")
@@ -291,7 +354,8 @@ final class DeviceSyncController {
       storage: DeviceSyncFolder(url: folderURL, timeoutSeconds: timeoutSeconds),
       stateURL: stateURL,
       deviceName: Self.deviceName,
-      vendorID: UIDevice.current.identifierForVendor
+      vendorID: UIDevice.current.identifierForVendor,
+      erasedRadios: erasedRadios
     )
   }
 

@@ -27,26 +27,42 @@ extension PersistenceStore: DeviceSyncStore {
   }
 
   func mergeDeviceSync(_ merge: DeviceSyncMerge) throws -> DeviceSyncMergeResult {
-    let plan = try merge.plan(into: deviceSyncEnvelope())
+    var merge = merge
+    merge.erasedRadios.formUnion(erasedRadios)
+    let before = try deviceSyncEnvelope()
+    let plan = merge.plan(into: before)
+    // The importer never unmutes, unblocks, or marks anything read, so its result must not be saved
+    // without the newest values. Otherwise a crash right after would spread the old ones as if they were new.
     var didChangeValues = false
-    // The importer never unmutes, unblocks, or marks anything read. Its result must not be saved
-    // without the newest values, or a crash right after would spread the old ones as if they were new.
-    let imported = try importBackupDatabase(plan.envelope) {
-      let conversations = try deviceSyncConversations()
-      let changes = conversations.deviceSyncChanges(from: plan.state)
-      try stageDeviceSync(changes)
-      try stageSendStatuses(plan.sendStatuses)
+    let stageNewestValues: () throws -> Void = { [merge] in
+      let changes = try self.deviceSyncConversations().deviceSyncChanges(for: plan)
+      try self.stageDeviceSync(changes)
+      try self.stageSendStatuses(plan.sendStatuses)
       didChangeValues = !changes.isEmpty || !plan.sendStatuses.isEmpty
+      if didChangeValues || plan.envelope != nil {
+        try merge.remember(merge.state.expecting(plan.state, addedRecords: plan.addedRecords))
+      }
     }
-    return try DeviceSyncMergeResult(
-      state: plan.state, isComplete: plan.isComplete, imported: imported,
-      didChangeValues: didChangeValues, local: deviceSyncEnvelope()
-    )
-  }
 
-  func applyDeviceSync(_ changes: [DeviceSyncRow: [DeviceSyncField: String]], seen: [String: String]) throws {
-    try stageDeviceSync(deviceSyncConversations().unchanged(changes, since: seen))
-    try modelContext.save()
+    var result: DeviceSyncMergeResult
+    if let envelope = plan.envelope {
+      let imported = try importBackupDatabase(envelope, beforeSave: stageNewestValues)
+      result = try DeviceSyncMergeResult(state: plan.state, imported: imported, local: deviceSyncEnvelope())
+    } else {
+      try commitDeferredWrites()
+      do {
+        try stageNewestValues()
+        if didChangeValues { try modelContext.save() }
+      } catch {
+        modelContext.rollback()
+        throw error
+      }
+      result = try DeviceSyncMergeResult(state: plan.state, local: didChangeValues ? deviceSyncEnvelope() : before)
+    }
+    result.isComplete = plan.isComplete
+    result.didChangeValues = didChangeValues
+    result.state.adopt(result.local.deviceSyncSnapshot())
+    return result
   }
 
   /// Conversations without their messages, for comparing settings and read state.
@@ -118,7 +134,7 @@ extension PersistenceStore: DeviceSyncStore {
     case .isMyNode: contact.isMyNode = DeviceSyncValue.bool(value)
     case .unreadCount: contact.unreadCount = Int(value) ?? contact.unreadCount
     case .unreadMentionCount: contact.unreadMentionCount = Int(value) ?? contact.unreadMentionCount
-    case .notificationLevel, .floodScope: break
+    case .notificationLevel, .floodScope, .unreadReminder: break
     }
   }
 
@@ -130,7 +146,7 @@ extension PersistenceStore: DeviceSyncStore {
     case .floodScope: channel.floodScope = DeviceSyncValue.floodScope(value)
     case .unreadCount: channel.unreadCount = Int(value) ?? channel.unreadCount
     case .unreadMentionCount: channel.unreadMentionCount = Int(value) ?? channel.unreadMentionCount
-    case .nickname, .isBlocked, .isMuted, .isFavorite, .isMyNode: break
+    case .nickname, .isBlocked, .isMuted, .isFavorite, .isMyNode, .unreadReminder: break
     }
   }
 
@@ -140,7 +156,7 @@ extension PersistenceStore: DeviceSyncStore {
       session.notificationLevel = Int(value).flatMap(NotificationLevel.init) ?? session.notificationLevel
     case .isPinned: session.isPinned = DeviceSyncValue.bool(value)
     case .unreadCount: session.unreadCount = Int(value) ?? session.unreadCount
-    case .nickname, .isBlocked, .isMuted, .isFavorite, .isMyNode, .floodScope, .unreadMentionCount: break
+    case .nickname, .isBlocked, .isMuted, .isFavorite, .isMyNode, .floodScope, .unreadReminder, .unreadMentionCount: break
     }
   }
 }

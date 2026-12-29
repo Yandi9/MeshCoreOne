@@ -9,7 +9,55 @@ extension AppBackupEnvelope {
     )
   }
 
-  /// Per-conversation settings and read state, by register key.
+  /// What sync compares with the last time.
+  func deviceSyncSnapshot() -> DeviceSyncSnapshot {
+    let keys = DeviceSyncRecordKeys(envelope: self)
+    var conversations: [String: DeviceSyncConversation] = [:]
+    var contactRows: [UUID: String] = [:]
+    var channelRows: [DeviceSyncChannelSlot: String] = [:]
+    var sessionRows: [UUID: String] = [:]
+    for contact in contacts {
+      guard let row = keys.contact(contact) else { continue }
+      contactRows[contact.id] = row
+      conversations[row] = DeviceSyncConversation(
+        rowID: contact.id, unreadCount: contact.unreadCount, mentionCount: contact.unreadMentionCount
+      )
+    }
+    for channel in channels {
+      guard let row = keys.channel(channel) else { continue }
+      channelRows[DeviceSyncChannelSlot(radioID: channel.radioID, index: channel.index)] = row
+      conversations[row] = DeviceSyncConversation(
+        rowID: channel.id, unreadCount: channel.unreadCount, mentionCount: channel.unreadMentionCount
+      )
+    }
+    for session in remoteNodeSessions {
+      guard let row = keys.session(session) else { continue }
+      sessionRows[session.id] = row
+      conversations[row] = DeviceSyncConversation(rowID: session.id, unreadCount: session.unreadCount)
+    }
+
+    for message in messages where message.direction == .incoming {
+      let slot = message.channelIndex.map { DeviceSyncChannelSlot(radioID: message.radioID, index: $0) }
+      guard let row = message.contactID.flatMap({ contactRows[$0] }) ?? slot.flatMap({ channelRows[$0] }),
+            let record = keys.message(message) else { continue }
+      conversations[row]?.incoming.append(DeviceSyncIncoming(
+        id: message.id.uuidString, record: record, arrivedAt: message.createdAt, isMention: message.containsSelfMention
+      ))
+    }
+    for message in roomMessages where !message.isFromSelf {
+      guard let row = sessionRows[message.sessionID], let record = keys.roomMessage(message) else { continue }
+      // A room can send the same message to two devices, and each gives it its own row id.
+      conversations[row]?.incoming.append(DeviceSyncIncoming(
+        id: message.deduplicationKey, record: record, arrivedAt: message.createdAt, isMention: false
+      ))
+    }
+    for row in conversations.keys {
+      conversations[row]?.incoming.sort { ($0.arrivedAt, $0.id) < ($1.arrivedAt, $1.id) }
+    }
+    return DeviceSyncSnapshot(values: deviceSyncValues(), records: deviceSyncRecords(), conversations: conversations)
+  }
+
+  /// Per-conversation settings, by register key.
   func deviceSyncValues() -> [String: String] {
     let radioKeys = deviceSyncRadioKeys
     var values: [String: String] = [:]
@@ -23,8 +71,6 @@ extension AppBackupEnvelope {
       values[row.registerKey(.isFavorite)] = DeviceSyncValue.encode(contact.isFavorite)
       values[row.registerKey(.isPinned)] = DeviceSyncValue.encode(contact.isPinned)
       values[row.registerKey(.isMyNode)] = DeviceSyncValue.encode(contact.isMyNode)
-      values[row.registerKey(.unreadCount)] = String(contact.unreadCount)
-      values[row.registerKey(.unreadMentionCount)] = String(contact.unreadMentionCount)
     }
     for channel in channels {
       guard let radio = radioKeys[channel.radioID] else { continue }
@@ -32,15 +78,12 @@ extension AppBackupEnvelope {
       values[row.registerKey(.notificationLevel)] = String(channel.notificationLevel.rawValue)
       values[row.registerKey(.isPinned)] = DeviceSyncValue.encode(channel.isPinned)
       values[row.registerKey(.floodScope)] = DeviceSyncValue.encode(channel.floodScope)
-      values[row.registerKey(.unreadCount)] = String(channel.unreadCount)
-      values[row.registerKey(.unreadMentionCount)] = String(channel.unreadMentionCount)
     }
     for session in remoteNodeSessions {
       guard let radio = radioKeys[session.radioID] else { continue }
       let row = DeviceSyncRow.session(radio: radio, publicKey: session.publicKey)
       values[row.registerKey(.notificationLevel)] = String(session.notificationLevel.rawValue)
       values[row.registerKey(.isPinned)] = DeviceSyncValue.encode(session.isPinned)
-      values[row.registerKey(.unreadCount)] = String(session.unreadCount)
     }
     return values
   }
@@ -136,26 +179,26 @@ extension AppBackupEnvelope {
     return statuses
   }
 
-  /// Every conversation value that is newer in `state` than here.
-  func deviceSyncChanges(from state: DeviceSyncState) -> [DeviceSyncRow: [DeviceSyncField: String]] {
+  /// What has to change here for every conversation to have its newest settings and read state.
+  func deviceSyncChanges(for plan: DeviceSyncMerge.Plan) -> [DeviceSyncRow: [DeviceSyncField: String]] {
+    let here = deviceSyncSnapshot()
+    var wanted = plan.state.registers.filter { here.values[$0.key] != nil }.mapValues(\.value)
+    var current = here.values
+    for (row, conversation) in here.conversations {
+      guard let counts = plan.counts[row] else { continue }
+      let unread = DeviceSyncKey.register(.unreadCount, of: row), mentions = DeviceSyncKey.register(.unreadMentionCount, of: row)
+      wanted[unread] = String(counts.unread)
+      wanted[mentions] = String(counts.mentions)
+      current[unread] = String(conversation.unreadCount)
+      current[mentions] = String(conversation.mentionCount)
+    }
+
     var changes: [DeviceSyncRow: [DeviceSyncField: String]] = [:]
-    for (key, value) in deviceSyncValues() {
-      guard let register = state.registers[key], register.value != value,
-            let (row, field) = DeviceSyncRow.parse(registerKey: key) else { continue }
-      changes[row, default: [:]][field] = register.value
+    for (key, value) in wanted where current[key] != value {
+      guard let (row, field) = DeviceSyncRow.parse(registerKey: key) else { continue }
+      changes[row, default: [:]][field] = value
     }
     return changes
-  }
-
-  /// `changes` without the values that no longer match `seen`.
-  func unchanged(
-    _ changes: [DeviceSyncRow: [DeviceSyncField: String]],
-    since seen: [String: String]
-  ) -> [DeviceSyncRow: [DeviceSyncField: String]] {
-    let here = deviceSyncValues()
-    return Dictionary(uniqueKeysWithValues: changes.map { row, fields in
-      (row, fields.filter { field, _ in here[row.registerKey(field)] == seen[row.registerKey(field)] })
-    })
   }
 
   /// The channel in each occupied slot, by radio.
@@ -185,14 +228,18 @@ private extension MessageDTO {
   }
 
   /// Whether this copy of a sent message knows more than `other`. Sending again moves the timestamp, so
-  /// an old failure cannot replace the retry that followed it.
+  /// how an earlier attempt ended never replaces a later one.
   func isLaterSendStatus(than other: MessageDTO) -> Bool {
-    switch (status, other.status) {
-    case (.delivered, .delivered): false
-    case (.delivered, _): true
-    case (.failed, .sent): timestamp >= other.timestamp
-    case (.sent, .failed): timestamp > other.timestamp
-    default: false
+    guard isSettledForDeviceSync, other.isSettledForDeviceSync else { return false }
+    return timestamp == other.timestamp ? sendProgress > other.sendProgress : timestamp > other.timestamp
+  }
+
+  private var sendProgress: Int {
+    switch status {
+    case .pending, .sending, .retrying: 0
+    case .sent: 1
+    case .failed: 2
+    case .delivered: 3
     }
   }
 }

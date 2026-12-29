@@ -4,7 +4,8 @@ import Foundation
 /// What one device saves to the shared folder. Each device writes only its own file,
 /// so two devices never edit the same one.
 struct DeviceSyncFile: Codable, Sendable {
-  static let currentVersion = 1
+  /// 2 lists unread messages instead of counting them.
+  static let currentVersion = 2
   static let fileExtension = "mc1sync"
   private static let namePrefix = "MC1-"
 
@@ -14,6 +15,8 @@ struct DeviceSyncFile: Codable, Sendable {
   let savedAt: Date
   /// Compressed `[String: DeviceSyncRegister]`.
   let registers: Data
+  /// Compressed `[String: [String]]`: the messages nobody has read on this device, by conversation.
+  let unread: Data?
   /// The same format as a `.mc1backup` file.
   let backup: Data
 
@@ -26,18 +29,18 @@ struct DeviceSyncFile: Codable, Sendable {
   }
 
   init(
-    deviceID: UUID,
     deviceName: String,
     savedAt: Date,
-    registers: [String: DeviceSyncRegister],
+    state: DeviceSyncState,
     envelope: AppBackupEnvelope
   ) throws {
     formatVersion = Self.currentVersion
-    self.deviceID = deviceID
+    deviceID = state.deviceID
     self.deviceName = deviceName
     self.savedAt = savedAt
     let encoder = makeBackupJSONEncoder()
-    self.registers = try encoder.encode(registers).zlibCompressed()
+    registers = try encoder.encode(state.registers).zlibCompressed()
+    unread = try encoder.encode(state.unread.mapValues { $0.messages.sorted() }.filter { !$0.value.isEmpty }).zlibCompressed()
     backup = try encoder.encode(envelope).zlibCompressed()
   }
 
@@ -45,13 +48,32 @@ struct DeviceSyncFile: Codable, Sendable {
   var digest: Data {
     var hasher = SHA256()
     hasher.update(data: registers)
+    hasher.update(data: unread ?? Data())
     hasher.update(data: backup)
     return Data(hasher.finalize())
   }
 
   func decodedRegisters() throws -> [String: DeviceSyncRegister] {
-    let json = try registers.zlibDecompressed(maxUncompressedBytes: maxBackupUncompressedBytes)
-    return try makeBackupJSONDecoder().decode([String: DeviceSyncRegister].self, from: json)
+    try Self.decode([String: DeviceSyncRegister].self, from: registers)
+  }
+
+  /// - Parameter registers: The newest values from every file, not just this one. A value that was already
+  ///   replaced elsewhere, like a block that was lifted, must not take effect on the way.
+  func contents(withNewest registers: [String: DeviceSyncRegister]) throws -> DeviceSyncMerge.Peer {
+    let envelope = try parseBackup(data: backup)
+    return try DeviceSyncMerge.Peer(
+      envelope: envelope,
+      registers: registers,
+      // Version 1 had only the counts, which stand for the newest messages.
+      unread: unread.map { try Self.decode([String: Set<String>].self, from: $0) }
+        ?? envelope.deviceSyncSnapshot().conversations.mapValues {
+          DeviceSyncUnread($0, after: nil, arrived: [], now: savedAt).messages
+        }
+    )
+  }
+
+  private static func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+    try makeBackupJSONDecoder().decode(type, from: data.zlibDecompressed(maxUncompressedBytes: maxBackupUncompressedBytes))
   }
 
   func encoded() throws -> Data {
@@ -80,6 +102,4 @@ public enum DeviceSyncError: Error, Equatable, Sendable {
   case newerVersion
   /// This device's file could not be removed, so syncing stays on.
   case fileNotRemoved
-  /// This device's file may still be in a folder it no longer uses.
-  case fileLeftBehind
 }

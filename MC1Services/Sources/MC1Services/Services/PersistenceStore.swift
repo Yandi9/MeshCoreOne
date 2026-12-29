@@ -77,6 +77,22 @@ public actor PersistenceStore: ModelActor, PersistenceStoreProtocol {
     appStateProviderLock.withLock { $0 }
   }
 
+  /// Radios erased since the app started, by device sync's name for them.
+  var erasedRadios: Set<String> = []
+  private let radioEraseHandlerLock = OSAllocatedUnfairLock<(@Sendable (String) -> Void)?>(initialState: nil)
+
+  /// Called with device sync's name for a radio right before it is erased together with its data, so
+  /// that sync does not bring the data back from another device.
+  public nonisolated func setRadioEraseHandler(_ handler: (@Sendable (String) -> Void)?) {
+    radioEraseHandlerLock.withLock { $0 = handler }
+  }
+
+  func noteRadioErased(publicKey: Data) {
+    let radio = DeviceSyncKey.radio(publicKey)
+    erasedRadios.insert(radio)
+    radioEraseHandlerLock.withLock { $0 }?(radio)
+  }
+
   public static let recentlyBlockedRetentionLimit = 100
   nonisolated let recentlyBlockedChanges = EventBroadcaster<Void>()
 

@@ -17,6 +17,7 @@ struct DeviceSyncSection: View {
   var body: some View {
     Section {
       folderRow
+        .task { await sync.checkLeftovers() }
       if sync.isEnabled {
         LabeledContent(Strings.otherDevices, value: peerNames)
         lastSyncedRow
@@ -28,6 +29,12 @@ struct DeviceSyncSection: View {
           Task { await sync.stop() }
         }
         .disabled(sync.isSyncing)
+      }
+      if !sync.leftovers.isEmpty {
+        Label(Strings.Error.fileLeftBehind, systemImage: "exclamationmark.triangle")
+        Button(Strings.hideWarning) {
+          sync.hideLeftoverWarning()
+        }
       }
     } header: {
       Text(Strings.header)
@@ -88,7 +95,6 @@ struct DeviceSyncSection: View {
     case .folderUnavailable: return Strings.Error.folderUnavailable
     case .newerVersion: return Strings.Error.newerVersion
     case .fileNotRemoved: return Strings.Error.fileNotRemoved
-    case .fileLeftBehind: return Strings.Error.fileLeftBehind
     case nil: return Strings.Error.failed(problem.userFacingMessage)
     }
   }
