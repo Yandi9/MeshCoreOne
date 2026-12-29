@@ -1,0 +1,1352 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "AccessoryPickerState" started.
+◇ Test "selection resolves once and keeps picker occupied until dismissal" started.
+✔ Test "selection resolves once and keeps picker occupied until dismissal" passed after 0.001 seconds.
+◇ Test "cancellation keeps late selection cleanup owned until dismissal" started.
+✔ Test "cancellation keeps late selection cleanup owned until dismissal" passed after 0.001 seconds.
+◇ Test "dismissal and invalidation do not resolve an attempt twice" started.
+✔ Test "dismissal and invalidation do not resolve an attempt twice" passed after 0.001 seconds.
+◇ Test "invalidation rejects old completion and cancellation during new attempt" started.
+✔ Test "invalidation rejects old completion and cancellation during new attempt" passed after 0.001 seconds.
+◇ Test "rejected presentation permits retry without dismissal" started.
+✔ Test "rejected presentation permits retry without dismissal" passed after 0.001 seconds.
+◇ Test "failure after caller cancellation preserves late selection cleanup" started.
+✔ Test "failure after caller cancellation preserves late selection cleanup" passed after 0.001 seconds.
+◇ Test "failure before queued cancellation still cleans up late selection" started.
+✔ Test "failure before queued cancellation still cleans up late selection" passed after 0.001 seconds.
+◇ Test "user cancellation callback waits for dismissal" started.
+✔ Test "user cancellation callback waits for dismissal" passed after 0.001 seconds.
+◇ Test "selection without bluetooth identifier fails but retains picker" started.
+✔ Test "selection without bluetooth identifier fails but retains picker" passed after 0.001 seconds.
+◇ Test "generic failure releases only an unpresented picker" started.
+◇ Test case passing 1 argument hasPresented → false to "generic failure releases only an unpresented picker" started.
+◇ Test case passing 1 argument hasPresented → true to "generic failure releases only an unpresented picker" started.
+✔ Test "generic failure releases only an unpresented picker" with 2 test cases passed after 0.001 seconds.
+◇ Test "late failure cannot replace selection or transfer cleanup ownership" started.
+✔ Test "late failure cannot replace selection or transfer cleanup ownership" passed after 0.001 seconds.
+✔ Suite "AccessoryPickerState" passed after 0.006 seconds.
+◇ Suite "AckCodeBuilder.expectedAck" started.
+◇ Test "matches firmware formula for known fixture" started.
+✔ Test "matches firmware formula for known fixture" passed after 0.003 seconds.
+◇ Test "different texts produce different codes" started.
+✔ Test "different texts produce different codes" passed after 0.001 seconds.
+◇ Test "attempts 0..3 produce four distinct codes" started.
+✔ Test "attempts 0..3 produce four distinct codes" passed after 0.001 seconds.
+◇ Test "attempt 4 wraps to attempt 0's code" started.
+✔ Test "attempt 4 wraps to attempt 0's code" passed after 0.001 seconds.
+◇ Test "attempts 5 through 7 reuse attempts 1 through 3" started.
+✔ Test "attempts 5 through 7 reuse attempts 1 through 3" passed after 0.001 seconds.
+✔ Suite "AckCodeBuilder.expectedAck" passed after 0.003 seconds.
+◇ Suite "Advertisement cleanup contract" started.
+◇ Test "committed deletion removes captured notifications without a presentation subscriber" started.
+◇ Test case passing 1 argument foreground → false to "committed deletion removes captured notifications without a presentation subscriber" started.
+◇ Test case passing 1 argument foreground → true to "committed deletion removes captured notifications without a presentation subscriber" started.
+✔ Test "committed deletion removes captured notifications without a presentation subscriber" with 2 test cases passed after 0.174 seconds.
+◇ Test "held system cleanup does not block deletion admission or trace presentation" started.
+◇ Test case passing 1 argument deferred → false to "held system cleanup does not block deletion admission or trace presentation" started.
+◇ Test case passing 1 argument deferred → true to "held system cleanup does not block deletion admission or trace presentation" started.
+✔ Test "held system cleanup does not block deletion admission or trace presentation" with 2 test cases passed after 0.257 seconds.
+◇ Test "uncommitted or skipped deletion removes no notification" started.
+◇ Test case passing 1 argument control → .failed to "uncommitted or skipped deletion removes no notification" started.
+◇ Test case passing 1 argument control → .empty to "uncommitted or skipped deletion removes no notification" started.
+◇ Test case passing 1 argument control → .revived to "uncommitted or skipped deletion removes no notification" started.
+✔ Test "uncommitted or skipped deletion removes no notification" with 3 test cases passed after 0.033 seconds.
+◇ Test "overwrite-oldest deletion removes remote session, refreshes blocked cache, and notifies conversations" started.
+✔ Test "overwrite-oldest deletion removes remote session, refreshes blocked cache, and notifies conversations" passed after 0.032 seconds.
+◇ Test "stop joins admitted delta effects" started.
+✔ Test "stop joins admitted delta effects" passed after 0.075 seconds.
+✔ Suite "Advertisement cleanup contract" passed after 0.574 seconds.
+◇ Suite "AdvertisementService flash quiet window" started.
+◇ Test "isolated 0x80 and 0x81 wait default 12s debounce and do not fire at 5s" started.
+◇ Test case passing 1 argument isPathUpdate → false to "isolated 0x80 and 0x81 wait default 12s debounce and do not fire at 5s" started.
+◇ Test case passing 1 argument isPathUpdate → true to "isolated 0x80 and 0x81 wait default 12s debounce and do not fire at 5s" started.
+✔ Test "isolated 0x80 and 0x81 wait default 12s debounce and do not fire at 5s" with 2 test cases passed after 0.066 seconds.
+◇ Test "trailing-edge burst resets window and fires once 12s after final advert" started.
+✔ Test "trailing-edge burst resets window and fires once 12s after final advert" passed after 0.037 seconds.
+◇ Test "continuous advert storm caps at 30s maxDebounce without starving" started.
+✔ Test "continuous advert storm caps at 30s maxDebounce without starving" passed after 0.043 seconds.
+◇ Test "foreground return honors age of background advert against 12s quiet window" started.
+◇ Test case passing 1 argument isOldBackgroundAdvert → false to "foreground return honors age of background advert against 12s quiet window" started.
+◇ Test case passing 1 argument isOldBackgroundAdvert → true to "foreground return honors age of background advert against 12s quiet window" started.
+✔ Test "foreground return honors age of background advert against 12s quiet window" with 2 test cases passed after 0.053 seconds.
+◇ Test "bulk mutation suppresses mid-batch delta sync and defers 12s past final mutation" started.
+✔ Test "bulk mutation suppresses mid-batch delta sync and defers 12s past final mutation" passed after 0.021 seconds.
+◇ Test "ContactService removal defers sleeping delta sync via ServiceContainer wiring" started.
+✔ Test "ContactService removal defers sleeping delta sync via ServiceContainer wiring" passed after 0.215 seconds.
+✔ Suite "AdvertisementService flash quiet window" passed after 0.438 seconds.
+◇ Suite "AdvertisementService Tests" started.
+◇ Test "pathUpdate cancel after save does not cascade-delete messages" started.
+✔ Test "pathUpdate cancel after save does not cascade-delete messages" passed after 0.021 seconds.
+◇ Test "burst of adverts coalesces to one handler call" started.
+✔ Test "burst of adverts coalesces to one handler call" passed after 0.068 seconds.
+◇ Test "known contact advert bumps lastHeard without getContact" started.
+✔ Test "known contact advert bumps lastHeard without getContact" passed after 0.024 seconds.
+◇ Test "unknown key advert yields newContactDiscovered once after handler persists" started.
+✔ Test "unknown key advert yields newContactDiscovered once after handler persists" passed after 0.034 seconds.
+◇ Test "0x8A then 0x80 for same key notifies from each path" started.
+✔ Test "0x8A then 0x80 for same key notifies from each path" passed after 0.044 seconds.
+◇ Test "pathUpdate only triggers handler without Discover row" started.
+✔ Test "pathUpdate only triggers handler without Discover row" passed after 0.016 seconds.
+◇ Test "pathUpdate for known contact escalates when incremental leaves lastModified unchanged" started.
+✔ Test "pathUpdate for known contact escalates when incremental leaves lastModified unchanged" passed after 0.016 seconds.
+◇ Test "pathUpdate for known contact does not escalate when incremental refreshes lastModified" started.
+✔ Test "pathUpdate for known contact does not escalate when incremental refreshes lastModified" passed after 0.021 seconds.
+◇ Test "handler failure remerges keys and retries" started.
+✔ Test "handler failure remerges keys and retries" passed after 0.023 seconds.
+◇ Test "isSyncingContacts defers handler until cleared" started.
+✔ Test "isSyncingContacts defers handler until cleared" passed after 0.039 seconds.
+◇ Test "teardown mid-handler prevents reconcile writes" started.
+✔ Test "teardown mid-handler prevents reconcile writes" passed after 0.037 seconds.
+◇ Test "unknown key missing after success escalates to fullRefetch once" started.
+✔ Test "unknown key missing after success escalates to fullRefetch once" passed after 0.021 seconds.
+◇ Test "nil handler leaves keys pending for later install" started.
+✔ Test "nil handler leaves keys pending for later install" passed after 0.025 seconds.
+◇ Test "min interval delays second delta sync after success" started.
+✔ Test "min interval delays second delta sync after success" passed after 0.220 seconds.
+◇ Test "contactDeleted removes pending key before sync runs" started.
+✔ Test "contactDeleted removes pending key before sync runs" passed after 0.039 seconds.
+◇ Test "reconcile skips deleted contact after mid-handler 0x8F" started.
+✔ Test "reconcile skips deleted contact after mid-handler 0x8F" passed after 0.018 seconds.
+◇ Test "contactDeleted during commit rolls back the resurrected contact" started.
+✔ Test "contactDeleted during commit rolls back the resurrected contact" passed after 0.019 seconds.
+◇ Test "rollback keeps contact the radio deleted then re-added mid-round" started.
+✔ Test "rollback keeps contact the radio deleted then re-added mid-round" passed after 0.049 seconds.
+◇ Test "contactDeleted during failed commit rolls back and does not re-queue" started.
+✔ Test "contactDeleted during failed commit rolls back and does not re-queue" passed after 0.021 seconds.
+◇ Test "rollback still runs when teardown cancels the sync mid-commit" started.
+✔ Test "rollback still runs when teardown cancels the sync mid-commit" passed after 0.040 seconds.
+◇ Test "contact deleted after the commit returns stays tracked for the round" started.
+✔ Test "contact deleted after the commit returns stays tracked for the round" passed after 0.021 seconds.
+◇ Test "reconcile skips a contact the radio deleted this round" started.
+✔ Test "reconcile skips a contact the radio deleted this round" passed after 0.019 seconds.
+◇ Test "rolled back key does not escalate to a full refetch" started.
+✔ Test "rolled back key does not escalate to a full refetch" passed after 0.022 seconds.
+◇ Test "notReady outcome drops drained keys without reschedule or budget spend" started.
+✔ Test "notReady outcome drops drained keys without reschedule or budget spend" passed after 0.015 seconds.
+◇ Test "dropped background adverts retain phone recency" started.
+◇ Test case passing 1 argument outcome → .notReady to "dropped background adverts retain phone recency" started.
+◇ Test case passing 1 argument outcome → .failed to "dropped background adverts retain phone recency" started.
+✔ Test "dropped background adverts retain phone recency" with 2 test cases passed after 0.059 seconds.
+◇ Test "repeated failures stop the retry loop" started.
+✔ Test "repeated failures stop the retry loop" passed after 0.028 seconds.
+◇ Test "busy rounds keep their keys past the failure cap" started.
+✔ Test "busy rounds keep their keys past the failure cap" passed after 0.036 seconds.
+◇ Test "pathUpdate deferred by contact sync still runs" started.
+✔ Test "pathUpdate deferred by contact sync still runs" passed after 0.022 seconds.
+◇ Test "re-created contact with a surviving Discover row notifies again" started.
+✔ Test "re-created contact with a surviving Discover row notifies again" passed after 0.026 seconds.
+◇ Test "advert retries touch once then drops key when both fail" started.
+✔ Test "advert retries touch once then drops key when both fail" passed after 0.009 seconds.
+◇ Test "capped failure round restores pathSyncPending" started.
+✔ Test "capped failure round restores pathSyncPending" passed after 0.032 seconds.
+◇ Test "capped failure round restores escalateToFullRefetch" started.
+✔ Test "capped failure round restores escalateToFullRefetch" passed after 0.017 seconds.
+◇ Test "fresh advert during the capped failing round re-arms and drains" started.
+✔ Test "fresh advert during the capped failing round re-arms and drains" passed after 0.026 seconds.
+◇ Test "setSyncingContacts false re-arms owed full refetch with empty pending keys" started.
+✔ Test "setSyncingContacts false re-arms owed full refetch with empty pending keys" passed after 0.019 seconds.
+◇ Test "setDeltaSyncHandler re-arms owed full refetch with empty pending keys" started.
+✔ Test "setDeltaSyncHandler re-arms owed full refetch with empty pending keys" passed after 0.022 seconds.
+◇ Test "finishRound with stale generation leaves the new task registered" started.
+✔ Test "finishRound with stale generation leaves the new task registered" passed after 0.019 seconds.
+◇ Test "snapshot fetch failure does not invent new-contact notifications" started.
+✔ Test "snapshot fetch failure does not invent new-contact notifications" passed after 0.015 seconds.
+◇ Test "snapshot fetch failure still adopts orphaned DMs for drained keys" started.
+✔ Test "snapshot fetch failure still adopts orphaned DMs for drained keys" passed after 0.011 seconds.
+◇ Test "adopting orphaned DMs emits conversationsChanged" started.
+✔ Test "adopting orphaned DMs emits conversationsChanged" passed after 0.013 seconds.
+◇ Test "adopting orphaned DMs emits orphanDirectMessagesAdopted with the contact" started.
+✔ Test "adopting orphaned DMs emits orphanDirectMessagesAdopted with the contact" passed after 0.011 seconds.
+◇ Test "delta round with no adoption does not emit conversationsChanged" started.
+✔ Test "delta round with no adoption does not emit conversationsChanged" passed after 0.017 seconds.
+◇ Test "materializeContactForPendingAdvert creates contact for unique pending key" started.
+✔ Test "materializeContactForPendingAdvert creates contact for unique pending key" passed after 0.026 seconds.
+◇ Test "materializeContactForPendingAdvert discards response after partition retirement" started.
+✔ Test "materializeContactForPendingAdvert discards response after partition retirement" passed after 0.023 seconds.
+◇ Test "materializeContactForPendingAdvert returns nil without pending match" started.
+✔ Test "materializeContactForPendingAdvert returns nil without pending match" passed after 0.019 seconds.
+◇ Test "materializeContactForPendingAdvert returns nil on multi-match prefix" started.
+✔ Test "materializeContactForPendingAdvert returns nil on multi-match prefix" passed after 0.012 seconds.
+◇ Test "empty schedule with no pending work does not call the handler" started.
+✔ Test "empty schedule with no pending work does not call the handler" passed after 0.021 seconds.
+◇ Test "busy outcome does not stamp min-interval when backoff is non-zero" started.
+✔ Test "busy outcome does not stamp min-interval when backoff is non-zero" passed after 0.101 seconds.
+◇ Test "touch failure does not announce a known contact as new" started.
+✔ Test "touch failure does not announce a known contact as new" passed after 0.018 seconds.
+◇ Test "contact lookup failure does not escalate to full refetch" started.
+✔ Test "contact lookup failure does not escalate to full refetch" passed after 0.007 seconds.
+◇ Test "fresh lastHeard protects contact with old lastModified from prune" started.
+✔ Test "fresh lastHeard protects contact with old lastModified from prune" passed after 0.032 seconds.
+◇ Test "unknown advert contact stamped lastHeard survives stale-node prune" started.
+✔ Test "unknown advert contact stamped lastHeard survives stale-node prune" passed after 0.027 seconds.
+◇ Test "favorite contact with stale recency does not match stale-node prune" started.
+✔ Test "favorite contact with stale recency does not match stale-node prune" passed after 0.001 seconds.
+◇ Test "pathUpdate does not stamp lastHeard" started.
+✔ Test "pathUpdate does not stamp lastHeard" passed after 0.024 seconds.
+◇ Test "background 0x80 records key and does not invoke deltaSyncHandler" started.
+✔ Test "background 0x80 records key and does not invoke deltaSyncHandler" passed after 0.039 seconds.
+◇ Test "handleReturnToForeground drains keys recorded while backgrounded" started.
+✔ Test "handleReturnToForeground drains keys recorded while backgrounded" passed after 0.027 seconds.
+◇ Test "background 0x81 records path key and does not invoke handler" started.
+✔ Test "background 0x81 records path key and does not invoke handler" passed after 0.031 seconds.
+◇ Test "armed round that backgrounds before fire does not invoke handler" started.
+✔ Test "armed round that backgrounds before fire does not invoke handler" passed after 0.277 seconds.
+◇ Test "materializeContactForPendingAdvert still works while backgrounded" started.
+✔ Test "materializeContactForPendingAdvert still works while backgrounded" passed after 0.068 seconds.
+◇ Test "setSyncingContacts false while backgrounded does not invoke handler" started.
+✔ Test "setSyncingContacts false while backgrounded does not invoke handler" passed after 0.023 seconds.
+◇ Test "background 0x8F queues key and does not deleteContact" started.
+✔ Test "background 0x8F queues key and does not deleteContact" passed after 0.040 seconds.
+◇ Test "handleReturnToForeground flushes queued 0x8F deletes once" started.
+✔ Test "handleReturnToForeground flushes queued 0x8F deletes once" passed after 0.019 seconds.
+◇ Test "re-advert after background 0x8F clears pendingDeletedKeys" started.
+✔ Test "re-advert after background 0x8F clears pendingDeletedKeys" passed after 0.042 seconds.
+◇ Test "stopEventMonitoring flushes 0x8F parked on isInForeground hop" started.
+✔ Test "stopEventMonitoring flushes 0x8F parked on isInForeground hop" passed after 0.026 seconds.
+◇ Test "stopEventMonitoring stamps lastHeard for background 0x80" started.
+✔ Test "stopEventMonitoring stamps lastHeard for background 0x80" passed after 0.025 seconds.
+◇ Test "stop during isInForeground hop does not invoke handler" started.
+✔ Test "stop during isInForeground hop does not invoke handler" passed after 0.018 seconds.
+◇ Test "stop during handler still stamps drained lastHeard" started.
+✔ Test "stop during handler still stamps drained lastHeard" passed after 0.027 seconds.
+◇ Test "0x80 during 0x8F flush hop does not delete the revived contact" started.
+✔ Test "0x80 during 0x8F flush hop does not delete the revived contact" passed after 0.018 seconds.
+◇ Test "flush does not clear skip set before deleteContacts" started.
+✔ Test "flush does not clear skip set before deleteContacts" passed after 0.026 seconds.
+◇ Test "background 0x80 then 0x8F flush still deletes the contact" started.
+✔ Test "background 0x80 then 0x8F flush still deletes the contact" passed after 0.003 seconds.
+◇ Test "failed 0x8F flush re-queues keys" started.
+✔ Test "failed 0x8F flush re-queues keys" passed after 0.005 seconds.
+◇ Test "stop joins foreground deletion flush before finishing events" started.
+◇ Test case passing 1 argument storeFails → false to "stop joins foreground deletion flush before finishing events" started.
+◇ Test case passing 1 argument storeFails → true to "stop joins foreground deletion flush before finishing events" started.
+✔ Test "stop joins foreground deletion flush before finishing events" with 2 test cases passed after 0.037 seconds.
+◇ Test "stop drains deletions queued during a foreground flush" started.
+◇ Test case passing 1 argument nextRevived → false to "stop drains deletions queued during a foreground flush" started.
+◇ Test case passing 1 argument nextRevived → true to "stop drains deletions queued during a foreground flush" started.
+✔ Test "stop drains deletions queued during a foreground flush" with 2 test cases passed after 0.045 seconds.
+◇ Test "failed immediate 0x8F re-queues key for flush" started.
+✔ Test "failed immediate 0x8F re-queues key for flush" passed after 0.010 seconds.
+◇ Test "failed 0x8F flush does not re-queue a key revived during the hop" started.
+✔ Test "failed 0x8F flush does not re-queue a key revived during the hop" passed after 0.020 seconds.
+◇ Test "background 0x8A coalesces into batchUpsert, notifies in background, and defers contactUpdated until foreground" started.
+✔ Test "background 0x8A coalesces into batchUpsert, notifies in background, and defers contactUpdated until foreground" passed after 0.109 seconds.
+◇ Test "handleReturnToForeground emits contactUpdated once when both background flush and pending 0x8A ran" started.
+✔ Test "handleReturnToForeground emits contactUpdated once when both background flush and pending 0x8A ran" passed after 0.012 seconds.
+◇ Test "stopEventMonitoring joins pending background 0x8A flush before returning" started.
+✔ Test "stopEventMonitoring joins pending background 0x8A flush before returning" passed after 0.007 seconds.
+◇ Test "foreground 0x8A arriving during in-flight background flush still emits contactUpdated" started.
+✔ Test "foreground 0x8A arriving during in-flight background flush still emits contactUpdated" passed after 0.021 seconds.
+✔ Suite "AdvertisementService Tests" passed after 2.579 seconds.
+◇ Suite "AppBackupEnvelope" started.
+◇ Test "Envelope round-trips through JSON encode/decode" started.
+✔ Test "Envelope round-trips through JSON encode/decode" passed after 0.004 seconds.
+◇ Test "Backup JSON round-trips sub-second timestamps without truncation" started.
+✔ Test "Backup JSON round-trips sub-second timestamps without truncation" passed after 0.001 seconds.
+◇ Test "parseBackup decompresses and decodes a valid backup" started.
+✔ Test "parseBackup decompresses and decodes a valid backup" passed after 0.001 seconds.
+◇ Test "parseBackup throws invalidFile for garbage data" started.
+✔ Test "parseBackup throws invalidFile for garbage data" passed after 0.001 seconds.
+◇ Test "parseBackup throws invalidFile for truncated zlib payloads" started.
+✔ Test "parseBackup throws invalidFile for truncated zlib payloads" passed after 0.001 seconds.
+◇ Test "parseBackup rejects files larger than the size cap" started.
+✔ Test "parseBackup rejects files larger than the size cap" passed after 0.001 seconds.
+◇ Test "parseBackup rejects payloads whose decompressed size exceeds the cap" started.
+✔ Test "parseBackup rejects payloads whose decompressed size exceeds the cap" passed after 0.006 seconds.
+◇ Test "parseBackup throws unsupportedVersion for future versions" started.
+✔ Test "parseBackup throws unsupportedVersion for future versions" passed after 0.004 seconds.
+◇ Test "parseBackup throws corruptedManifest when counts mismatch" started.
+✔ Test "parseBackup throws corruptedManifest when counts mismatch" passed after 0.001 seconds.
+◇ Test "DiscoveredNodeDTO survives JSON encode → decode round-trip" started.
+✔ Test "DiscoveredNodeDTO survives JSON encode → decode round-trip" passed after 0.001 seconds.
+◇ Test "Legacy envelope without discoveredNodes decodes to empty array" started.
+✔ Test "Legacy envelope without discoveredNodes decodes to empty array" passed after 0.001 seconds.
+◇ Test "Manifest validates correctly when counts match" started.
+✔ Test "Manifest validates correctly when counts match" passed after 0.001 seconds.
+◇ Test "Manifest detects mismatch" started.
+✔ Test "Manifest detects mismatch" passed after 0.001 seconds.
+◇ Test "ImportResult computes totals correctly" started.
+✔ Test "ImportResult computes totals correctly" passed after 0.001 seconds.
+◇ Test "BackupUserDefaults round-trips through JSON" started.
+✔ Test "BackupUserDefaults round-trips through JSON" passed after 0.001 seconds.
+◇ Test "snapshot of flood 0 restores as 0 and an empty suite reads 4 and 4" started.
+✔ Test "snapshot of flood 0 restores as 0 and an empty suite reads 4 and 4" passed after 0.007 seconds.
+◇ Test "restoring preferences preserves a saved 2 and 0 budget" started.
+✔ Test "restoring preferences preserves a saved 2 and 0 budget" passed after 0.002 seconds.
+◇ Test "explicit remote flood fallback false round-trips and a legacy envelope does not write it" started.
+✔ Test "explicit remote flood fallback false round-trips and a legacy envelope does not write it" passed after 0.003 seconds.
+◇ Test "low battery threshold snapshot omits an unset key and restore does not overwrite" started.
+✔ Test "low battery threshold snapshot omits an unset key and restore does not overwrite" passed after 0.004 seconds.
+◇ Test "Legacy envelope without showIncomingSendTime decodes to nil and restore skips it" started.
+✔ Test "Legacy envelope without showIncomingSendTime decodes to nil and restore skips it" passed after 0.001 seconds.
+◇ Test "Legacy envelope without showIncomingHeardCount decodes to nil and restore skips it" started.
+✔ Test "Legacy envelope without showIncomingHeardCount decodes to nil and restore skips it" passed after 0.001 seconds.
+◇ Test "Legacy envelope without map preference keys decodes to nil and restore skips them" started.
+✔ Test "Legacy envelope without map preference keys decodes to nil and restore skips them" passed after 0.002 seconds.
+◇ Test "Map preference keys round-trip non-default values through restore" started.
+✔ Test "Map preference keys round-trip non-default values through restore" passed after 0.007 seconds.
+◇ Test "Legacy envelope without mapFilter keys decodes to nil and restore skips them" started.
+✔ Test "Legacy envelope without mapFilter keys decodes to nil and restore skips them" passed after 0.001 seconds.
+◇ Test "mapFilterMainMap non-default JSON string round-trips through restore" started.
+✔ Test "mapFilterMainMap non-default JSON string round-trips through restore" passed after 0.002 seconds.
+◇ Test "rxLogFilter round-trips through restore" started.
+✔ Test "rxLogFilter round-trips through restore" passed after 0.001 seconds.
+◇ Test "Legacy envelope without rxLogFilter decodes to nil and restore leaves the local value" started.
+✔ Test "Legacy envelope without rxLogFilter decodes to nil and restore leaves the local value" passed after 0.001 seconds.
+◇ Test "dual legacy discovered and mapFilterMainMap both preserve on envelope wire" started.
+✔ Test "dual legacy discovered and mapFilterMainMap both preserve on envelope wire" passed after 0.001 seconds.
+◇ Test "showInlineImages survives restore and never reconstructs the link-content toggle" started.
+✔ Test "showInlineImages survives restore and never reconstructs the link-content toggle" passed after 0.001 seconds.
+◇ Test "Legacy envelope without showInlineImages decodes to nil and restore skips it" started.
+✔ Test "Legacy envelope without showInlineImages decodes to nil and restore skips it" passed after 0.001 seconds.
+✔ Suite "AppBackupEnvelope" passed after 0.074 seconds.
+◇ Suite "AppBackupService" started.
+◇ Test "Export produces valid compressed backup" started.
+✔ Test "Export produces valid compressed backup" passed after 0.039 seconds.
+◇ Test "Export strips link preview blobs from messages" started.
+✔ Test "Export strips link preview blobs from messages" passed after 0.016 seconds.
+◇ Test "Export succeeds with empty store" started.
+✔ Test "Export succeeds with empty store" passed after 0.013 seconds.
+◇ Test "Manifest counts match exported array sizes" started.
+✔ Test "Manifest counts match exported array sizes" passed after 0.017 seconds.
+◇ Test "Export output is smaller than raw JSON for large payloads" started.
+✔ Test "Export output is smaller than raw JSON for large payloads" passed after 0.060 seconds.
+◇ Test "Export without self telemetry uses version 1" started.
+✔ Test "Export without self telemetry uses version 1" passed after 0.012 seconds.
+◇ Test "Export uses version 2 when self telemetry is present and both versions import" started.
+✔ Test "Export uses version 2 when self telemetry is present and both versions import" passed after 0.048 seconds.
+◇ Test "Import into empty store restores all records" started.
+✔ Test "Import into empty store restores all records" passed after 0.021 seconds.
+◇ Test "Import remaps radioID when local device has same publicKey" started.
+✔ Test "Import remaps radioID when local device has same publicKey" passed after 0.037 seconds.
+◇ Test "Export redacts sensitive device fields (BLE PIN, radio config)" started.
+✔ Test "Export redacts sensitive device fields (BLE PIN, radio config)" passed after 0.016 seconds.
+◇ Test "Export preserves non-sensitive device fields" started.
+✔ Test "Export preserves non-sensitive device fields" passed after 0.020 seconds.
+◇ Test "Export strips Bluetooth connection methods" started.
+✔ Test "Export strips Bluetooth connection methods" passed after 0.013 seconds.
+◇ Test "Import strips Bluetooth connection methods from legacy backups" started.
+✔ Test "Import strips Bluetooth connection methods from legacy backups" passed after 0.015 seconds.
+◇ Test "Redacted device round-trips through export and import with safe defaults" started.
+✔ Test "Redacted device round-trips through export and import with safe defaults" passed after 0.024 seconds.
+◇ Test "Importing same backup twice results in zero inserts on second pass" started.
+✔ Test "Importing same backup twice results in zero inserts on second pass" passed after 0.016 seconds.
+◇ Test "Export returns ExportResult carrying the envelope manifest" started.
+✔ Test "Export returns ExportResult carrying the envelope manifest" passed after 0.018 seconds.
+◇ Test "Import assigns fresh Device.id so an id collision cannot upsert the local row" started.
+✔ Test "Import assigns fresh Device.id so an id collision cannot upsert the local row" passed after 0.029 seconds.
+✔ Suite "AppBackupService" passed after 0.425 seconds.
+◇ Suite "BLE native ingress diagnostic correlation" started.
+◇ Test "stream totals retain their binding across native renewal" started.
+✔ Test "stream totals retain their binding across native renewal" passed after 0.037 seconds.
+◇ Test "liveness records distinguish a rejected binding from its successor" started.
+✔ Test "liveness records distinguish a rejected binding from its successor" passed after 0.023 seconds.
+✔ Suite "BLE native ingress diagnostic correlation" passed after 0.061 seconds.
+◇ Suite "BLE ownership and retirement integration" started.
+◇ Test "actual manager retires its first unsent BLE pipeline" started.
+◇ Test case passing 1 argument action → .disconnect to "actual manager retires its first unsent BLE pipeline" started.
+◇ Test case passing 1 argument action → .wifiSwitch to "actual manager retires its first unsent BLE pipeline" started.
+◇ Test case passing 1 argument action → .preservedRebuild to "actual manager retires its first unsent BLE pipeline" started.
+✔ Test "actual manager retires its first unsent BLE pipeline" with 3 test cases passed after 0.453 seconds.
+◇ Test "native reconnect replaces the retired stack and resumes protocol IO" started.
+✔ Test "native reconnect replaces the retired stack and resumes protocol IO" passed after 0.067 seconds.
+✔ Suite "BLE ownership and retirement integration" passed after 0.520 seconds.
+◇ Suite "BLE RX log burst delivery" started.
+◇ Test "thirty native notifications preserve every RX entry and outgoing repeat" started.
+✔ Test "thirty native notifications preserve every RX entry and outgoing repeat" passed after 0.156 seconds.
+◇ Test "channel sends retain RX notifications during command replies" started.
+◇ Test case passing 1 argument restoreScope → false to "channel sends retain RX notifications during command replies" started.
+◇ Test case passing 1 argument restoreScope → true to "channel sends retain RX notifications during command replies" started.
+✔ Test "channel sends retain RX notifications during command replies" with 2 test cases passed after 0.295 seconds.
+✔ Suite "BLE RX log burst delivery" passed after 0.451 seconds.
+◇ Suite "BLEReconnectionCoordinator Tests" started.
+◇ Test "begin captures the request and each same-radio cycle is distinct" started.
+✔ Test "begin captures the request and each same-radio cycle is distinct" passed after 0.001 seconds.
+◇ Test "completion during reconnect notification preserves the rebuilt session" started.
+✔ Test "completion during reconnect notification preserves the rebuilt session" passed after 0.051 seconds.
+◇ Test "completion only rebuilds the current cycle" started.
+✔ Test "completion only rebuilds the current cycle" passed after 0.001 seconds.
+◇ Test "overlapping completions start one rebuild and preserve subsequent liveness" started.
+✔ Test "overlapping completions start one rebuild and preserve subsequent liveness" passed after 0.001 seconds.
+◇ Test "first rebuild failure retries after two seconds" started.
+✔ Test "first rebuild failure retries after two seconds" passed after 0.001 seconds.
+◇ Test "retry exhaustion holds the cycle through cleanup then releases it" started.
+✔ Test "retry exhaustion holds the cycle through cleanup then releases it" passed after 0.001 seconds.
+◇ Test "same-cycle completion during retry does not admit another rebuild" started.
+✔ Test "same-cycle completion during retry does not admit another rebuild" passed after 0.001 seconds.
+◇ Test "a newer cycle cancels a sleeping retry without clearing its claim" started.
+✔ Test "a newer cycle cancels a sleeping retry without clearing its claim" passed after 0.001 seconds.
+◇ Test "old held rebuild completion cannot clear a newer in-flight cycle" started.
+✔ Test "old held rebuild completion cannot clear a newer in-flight cycle" passed after 0.001 seconds.
+◇ Test "clear during a held failed rebuild suppresses retry and exhaustion" started.
+✔ Test "clear during a held failed rebuild suppresses retry and exhaustion" passed after 0.001 seconds.
+◇ Test "supersession during exhaustion preserves the newer cycle" started.
+✔ Test "supersession during exhaustion preserves the newer cycle" passed after 0.001 seconds.
+◇ Test "held second rebuild cannot change a newer same-radio cycle" started.
+◇ Test case passing 1 argument outcome → .success to "held second rebuild cannot change a newer same-radio cycle" started.
+◇ Test case passing 1 argument outcome → .failure to "held second rebuild cannot change a newer same-radio cycle" started.
+◇ Test case passing 1 argument outcome → .cancellation to "held second rebuild cannot change a newer same-radio cycle" started.
+✔ Test "held second rebuild cannot change a newer same-radio cycle" with 3 test cases passed after 0.001 seconds.
+✔ Suite "BLEReconnectionCoordinator Tests" passed after 0.055 seconds.
+◇ Suite "BLE reconnect presentation timeout" started.
+◇ Test "timeout ends a cycle when OS auto-reconnect has stopped" started.
+✔ Test "timeout ends a cycle when OS auto-reconnect has stopped" passed after 0.001 seconds.
+◇ Test "OS auto-reconnect accepts late completion after the UI window ends" started.
+✔ Test "OS auto-reconnect accepts late completion after the UI window ends" passed after 0.001 seconds.
+◇ Test "active OS auto-reconnect rearms only inside the maximum UI window" started.
+✔ Test "active OS auto-reconnect rearms only inside the maximum UI window" passed after 0.001 seconds.
+◇ Test "a timeout query returning after replacement cannot expire the newer cycle" started.
+✔ Test "a timeout query returning after replacement cannot expire the newer cycle" passed after 0.001 seconds.
+◇ Test "completion during the timeout transport query suppresses its stale result" started.
+✔ Test "completion during the timeout transport query suppresses its stale result" passed after 0.001 seconds.
+◇ Test "late timeout arming after completion leaves no timer" started.
+✔ Test "late timeout arming after completion leaves no timer" passed after 0.001 seconds.
+◇ Test "late entry cannot arm a timer while its rebuild is in flight" started.
+✔ Test "late entry cannot arm a timer while its rebuild is in flight" passed after 0.001 seconds.
+◇ Test "cancelTimeout drains the timer without ending its cycle" started.
+✔ Test "cancelTimeout drains the timer without ending its cycle" passed after 0.001 seconds.
+◇ Test "restartTimeout preserves the request and resets only its UI window" started.
+✔ Test "restartTimeout preserves the request and resets only its UI window" passed after 0.001 seconds.
+◇ Test "restartTimeout never invents a request or replaces another cycle" started.
+✔ Test "restartTimeout never invents a request or replaces another cycle" passed after 0.001 seconds.
+◇ Test "stale timeout arming preserves the current timer" started.
+✔ Test "stale timeout arming preserves the current timer" passed after 0.001 seconds.
+✔ Suite "BLE reconnect presentation timeout" passed after 0.002 seconds.
+◇ Suite "Retirement contract BLE admission" started.
+◇ Test "partially submitted pipeline drains its accepted reply after revoking the next unsent frame" started.
+✔ Test "partially submitted pipeline drains its accepted reply after revoking the next unsent frame" passed after 0.114 seconds.
+◇ Test "retirement releases the first unsent pipeline write without a readiness callback" started.
+◇ Test case passing 1 argument closePhysical → false to "retirement releases the first unsent pipeline write without a readiness callback" started.
+◇ Test case passing 1 argument closePhysical → true to "retirement releases the first unsent pipeline write without a readiness callback" started.
+✔ Test "retirement releases the first unsent pipeline write without a readiness callback" with 2 test cases passed after 0.034 seconds.
+◇ Test "only current ready callback can release bs pipeline" started.
+◇ Test case passing 1 argument callback → .stalePeripheral to "only current ready callback can release bs pipeline" started.
+◇ Test case passing 1 argument callback → .stillBackpressuredCurrentPeripheral to "only current ready callback can release bs pipeline" started.
+◇ Test case passing 1 argument callback → .stalePeripheralWhileCurrentReady to "only current ready callback can release bs pipeline" started.
+✔ Test "only current ready callback can release bs pipeline" with 3 test cases passed after 0.335 seconds.
+◇ Test "a retired resource cannot release bs readiness waiter" started.
+✔ Test "a retired resource cannot release bs readiness waiter" passed after 0.173 seconds.
+◇ Test "owned close cancels cached dial and discovery before joining setup" started.
+◇ Test case passing 1 argument discoveryStarted → false to "owned close cancels cached dial and discovery before joining setup" started.
+◇ Test case passing 1 argument discoveryStarted → true to "owned close cancels cached dial and discovery before joining setup" started.
+✔ Test "owned close cancels cached dial and discovery before joining setup" with 2 test cases passed after 0.022 seconds.
+◇ Test "established retirement drains actual hardware completion and command reply" started.
+◇ Test case passing 1 argument replyBeforeCompletion → false to "established retirement drains actual hardware completion and command reply" started.
+◇ Test case passing 1 argument replyBeforeCompletion → true to "established retirement drains actual hardware completion and command reply" started.
+✔ Test "established retirement drains actual hardware completion and command reply" with 2 test cases passed after 0.045 seconds.
+◇ Test "stale adapter and actor cancellation cannot sever a successor dial" started.
+✔ Test "stale adapter and actor cancellation cannot sever a successor dial" passed after 0.001 seconds.
+◇ Test "preserved established lease renews its stream and rejects a stale resource close" started.
+✔ Test "preserved established lease renews its stream and rejects a stale resource close" passed after 0.002 seconds.
+✔ Suite "Retirement contract BLE admission" passed after 0.731 seconds.
+◇ Suite "BLE session physical ownership" started.
+◇ Test "revocation after a write slot wait cannot submit over the same physical lease" started.
+✔ Test "revocation after a write slot wait cannot submit over the same physical lease" passed after 0.001 seconds.
+◇ Test "revocation during Write Command backpressure prevents the physical write" started.
+✔ Test "revocation during Write Command backpressure prevents the physical write" passed after 0.001 seconds.
+◇ Test "an older disconnect cannot settle a newer physical generation to idle" started.
+✔ Test "an older disconnect cannot settle a newer physical generation to idle" passed after 0.110 seconds.
+◇ Test "stale session binding cannot renew a stream or reset a replacement live flag" started.
+✔ Test "stale session binding cannot renew a stream or reset a replacement live flag" passed after 0.001 seconds.
+◇ Test "a revoked adapter factory cannot replace the current target or physical binding" started.
+✔ Test "a revoked adapter factory cannot replace the current target or physical binding" passed after 0.001 seconds.
+◇ Test "accepted physical loss revokes old IO and stamps events before later actor generations" started.
+✔ Test "accepted physical loss revokes old IO and stamps events before later actor generations" passed after 0.001 seconds.
+✔ Suite "BLE session physical ownership" passed after 0.118 seconds.
+◇ Suite "BLEStateMachine auto-reconnect connect retry" started.
+◇ Test "transient connect failure below cap re-arms and stays auto-reconnecting" started.
+✔ Test "transient connect failure below cap re-arms and stays auto-reconnecting" passed after 0.030 seconds.
+◇ Test "exhausting the budget with encryption timeouts gives up as an auth failure" started.
+✔ Test "exhausting the budget with encryption timeouts gives up as an auth failure" passed after 0.001 seconds.
+◇ Test "exhausting the budget with generic failures gives up as a connection failure" started.
+✔ Test "exhausting the budget with generic failures gives up as a connection failure" passed after 0.001 seconds.
+◇ Test "a definitive auth code tears down immediately without re-arming" started.
+✔ Test "a definitive auth code tears down immediately without re-arming" passed after 0.001 seconds.
+◇ Test "exhausting the budget before foreground confirmation keeps auto-reconnecting" started.
+✔ Test "exhausting the budget before foreground confirmation keeps auto-reconnecting" passed after 0.001 seconds.
+◇ Test "exhausting the budget while inactive keeps auto-reconnecting" started.
+✔ Test "exhausting the budget while inactive keeps auto-reconnecting" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine auto-reconnect connect retry" passed after 0.034 seconds.
+◇ Suite "BLEStateMachine bond-suspect recovery" started.
+◇ Test "wedged auto-reconnect discovery escalates a silent stall to an auth failure" started.
+✔ Test "wedged auto-reconnect discovery escalates a silent stall to an auth failure" passed after 0.048 seconds.
+◇ Test "disconnect in the discovery-complete window settles fully instead of forking" started.
+✔ Test "disconnect in the discovery-complete window settles fully instead of forking" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine bond-suspect recovery" passed after 0.049 seconds.
+◇ Suite "BLE delegate callback origin admission" started.
+◇ Test "data from replaced peripheral and characteristic does not enter current stream" started.
+✔ Test "data from replaced peripheral and characteristic does not enter current stream" passed after 0.006 seconds.
+◇ Test "wrong-origin ACK cannot consume the current write sequence" started.
+◇ Test case passing 2 arguments oldFails → false, wrongCharacteristic → false to "wrong-origin ACK cannot consume the current write sequence" started.
+◇ Test case passing 2 arguments oldFails → false, wrongCharacteristic → true to "wrong-origin ACK cannot consume the current write sequence" started.
+◇ Test case passing 2 arguments oldFails → true, wrongCharacteristic → false to "wrong-origin ACK cannot consume the current write sequence" started.
+◇ Test case passing 2 arguments oldFails → true, wrongCharacteristic → true to "wrong-origin ACK cannot consume the current write sequence" started.
+✔ Test "wrong-origin ACK cannot consume the current write sequence" with 4 test cases passed after 0.002 seconds.
+◇ Test "restoration stands down after normal setup owns the machine" started.
+◇ Test case passing 2 arguments discovering → false, sameRadio → false to "restoration stands down after normal setup owns the machine" started.
+◇ Test case passing 2 arguments discovering → false, sameRadio → true to "restoration stands down after normal setup owns the machine" started.
+◇ Test case passing 2 arguments discovering → true, sameRadio → false to "restoration stands down after normal setup owns the machine" started.
+◇ Test case passing 2 arguments discovering → true, sameRadio → true to "restoration stands down after normal setup owns the machine" started.
+✔ Test "restoration stands down after normal setup owns the machine" with 4 test cases passed after 0.001 seconds.
+✔ Suite "BLE delegate callback origin admission" passed after 0.011 seconds.
+◇ Suite "BLEStateMachine disconnection error mapping" started.
+◇ Test "failed auto-reconnect maps a bond-invalidation error to authenticationFailed" started.
+✔ Test "failed auto-reconnect maps a bond-invalidation error to authenticationFailed" passed after 0.001 seconds.
+◇ Test "full disconnect while connected maps a bond-invalidation error to authenticationFailed" started.
+✔ Test "full disconnect while connected maps a bond-invalidation error to authenticationFailed" passed after 0.001 seconds.
+◇ Test "full disconnect while connected preserves a nil error as nil" started.
+✔ Test "full disconnect while connected preserves a nil error as nil" passed after 0.001 seconds.
+◇ Test "full disconnect while auto-reconnecting maps a bond-invalidation error to authenticationFailed" started.
+✔ Test "full disconnect while auto-reconnecting maps a bond-invalidation error to authenticationFailed" passed after 0.001 seconds.
+◇ Test "auto-reconnect service discovery failure maps to authenticationFailed" started.
+✔ Test "auto-reconnect service discovery failure maps to authenticationFailed" passed after 0.002 seconds.
+◇ Test "auto-reconnect characteristic discovery failure maps to authenticationFailed" started.
+✔ Test "auto-reconnect characteristic discovery failure maps to authenticationFailed" passed after 0.001 seconds.
+◇ Test "auto-reconnect notification subscription failure maps to authenticationFailed" started.
+✔ Test "auto-reconnect notification subscription failure maps to authenticationFailed" passed after 0.001 seconds.
+◇ Test "normal-flow GATT failures cancel the peripheral before failing" started.
+◇ Test case passing 1 argument failure → .serviceError to "normal-flow GATT failures cancel the peripheral before failing" started.
+◇ Test case passing 1 argument failure → .missingService to "normal-flow GATT failures cancel the peripheral before failing" started.
+◇ Test case passing 1 argument failure → .characteristicError to "normal-flow GATT failures cancel the peripheral before failing" started.
+◇ Test case passing 1 argument failure → .missingCharacteristics to "normal-flow GATT failures cancel the peripheral before failing" started.
+◇ Test case passing 1 argument failure → .notNotifying to "normal-flow GATT failures cancel the peripheral before failing" started.
+✔ Test "normal-flow GATT failures cancel the peripheral before failing" with 5 test cases passed after 0.002 seconds.
+✔ Suite "BLEStateMachine disconnection error mapping" passed after 0.006 seconds.
+◇ Suite "BLEStateMachine empty-GATT hold" started.
+◇ Test "empty service discovery holds auto-reconnect and the next didConnect is adopted" started.
+✔ Test "empty service discovery holds auto-reconnect and the next didConnect is adopted" passed after 0.001 seconds.
+◇ Test "a stale disconnect dropped by the timestamp fence still ends in adoption" started.
+✔ Test "a stale disconnect dropped by the timestamp fence still ends in adoption" passed after 0.001 seconds.
+◇ Test "missing characteristics with nil error holds auto-reconnect and didConnect is adopted" started.
+✔ Test "missing characteristics with nil error holds auto-reconnect and didConnect is adopted" passed after 0.001 seconds.
+◇ Test "notification subscription not notifying with nil error holds auto-reconnect" started.
+✔ Test "notification subscription not notifying with nil error holds auto-reconnect" passed after 0.001 seconds.
+◇ Test "notifying subscription with tx-rx missing from phase holds auto-reconnect" started.
+✔ Test "notifying subscription with tx-rx missing from phase holds auto-reconnect" passed after 0.001 seconds.
+◇ Test "service discovery with a CB error still tears down through the error mapping" started.
+✔ Test "service discovery with a CB error still tears down through the error mapping" passed after 0.001 seconds.
+◇ Test "characteristic discovery with a CB error still tears down through the error mapping" started.
+✔ Test "characteristic discovery with a CB error still tears down through the error mapping" passed after 0.001 seconds.
+◇ Test "explicit disconnect during auto-reconnect still cleans up fully without notifying loss" started.
+✔ Test "explicit disconnect during auto-reconnect still cleans up fully without notifying loss" passed after 0.188 seconds.
+✔ Suite "BLEStateMachine empty-GATT hold" passed after 0.192 seconds.
+◇ Suite "BLEStateMachine fringe encryption grace" started.
+◇ Test "out-of-range encryption timeouts with a live bond keep auto-reconnecting" started.
+✔ Test "out-of-range encryption timeouts with a live bond keep auto-reconnecting" passed after 0.001 seconds.
+◇ Test "a didConnect mid-episode is adopted cleanly and clears the failure tally" started.
+✔ Test "a didConnect mid-episode is adopted cleanly and clears the failure tally" passed after 0.001 seconds.
+◇ Test "a mixed majority of encryption timeouts with a recent bond keeps auto-reconnecting" started.
+✔ Test "a mixed majority of encryption timeouts with a recent bond keeps auto-reconnecting" passed after 0.001 seconds.
+◇ Test "exhausted budget while inactive with no bond verification keeps auto-reconnecting" started.
+✔ Test "exhausted budget while inactive with no bond verification keeps auto-reconnecting" passed after 0.001 seconds.
+◇ Test "exhausted budget with a stale bond verification escalates within one episode" started.
+✔ Test "exhausted budget with a stale bond verification escalates within one episode" passed after 0.001 seconds.
+◇ Test "exhausted budget with no bond verification record escalates within one episode" started.
+✔ Test "exhausted budget with no bond verification record escalates within one episode" passed after 0.001 seconds.
+◇ Test "a definitive bond error escalates immediately even with a recent verification" started.
+✔ Test "a definitive bond error escalates immediately even with a recent verification" passed after 0.001 seconds.
+◇ Test "a definitive bond error escalates immediately while inactive" started.
+✔ Test "a definitive bond error escalates immediately while inactive" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine fringe encryption grace" passed after 0.004 seconds.
+◇ Suite "BLE peripheral native object admission" started.
+◇ Test "inbound traffic bond refresh rejects replaced native objects with the same Device ID" started.
+✔ Test "inbound traffic bond refresh rejects replaced native objects with the same Device ID" passed after 0.134 seconds.
+◇ Test "write readiness rejects replaced native objects with the same Device ID" started.
+✔ Test "write readiness rejects replaced native objects with the same Device ID" passed after 0.009 seconds.
+◇ Test "inbound traffic bond refresh rejects an admitted callback from a prior physical generation" started.
+✔ Test "inbound traffic bond refresh rejects an admitted callback from a prior physical generation" passed after 0.003 seconds.
+◇ Test "write readiness rejects an admitted callback from a prior physical generation" started.
+✔ Test "write readiness rejects an admitted callback from a prior physical generation" passed after 0.003 seconds.
+✔ Suite "BLE peripheral native object admission" passed after 0.152 seconds.
+◇ Suite "BLEStateMachine production operation lifetimes" started.
+◇ Test "cancelled queued writer cannot strand its successor" started.
+◇ Test case passing 2 arguments paced → false, firstTimesOut → false to "cancelled queued writer cannot strand its successor" started.
+◇ Test case passing 2 arguments paced → false, firstTimesOut → true to "cancelled queued writer cannot strand its successor" started.
+◇ Test case passing 2 arguments paced → true, firstTimesOut → false to "cancelled queued writer cannot strand its successor" started.
+◇ Test case passing 2 arguments paced → true, firstTimesOut → true to "cancelled queued writer cannot strand its successor" started.
+✔ Test "cancelled queued writer cannot strand its successor" with 4 test cases passed after 0.017 seconds.
+◇ Test "powered-off callback before wait still gives the wait a deadline" started.
+✔ Test "powered-off callback before wait still gives the wait a deadline" passed after 0.001 seconds.
+◇ Test "off event after wait either expires or is rescued by power-on" started.
+◇ Test case passing 1 argument powersOn → false to "off event after wait either expires or is rescued by power-on" started.
+◇ Test case passing 1 argument powersOn → true to "off event after wait either expires or is rescued by power-on" started.
+✔ Test "off event after wait either expires or is rescued by power-on" with 2 test cases passed after 0.005 seconds.
+◇ Test "cancelled power wait releases only its own wait lifetime" started.
+✔ Test "cancelled power wait releases only its own wait lifetime" passed after 0.020 seconds.
+◇ Test "cancelled write-command sender cannot write when readiness arrives" started.
+✔ Test "cancelled write-command sender cannot write when readiness arrives" passed after 0.002 seconds.
+◇ Test "cancelled dequeued writer forwards pacing to the queued successor" started.
+✔ Test "cancelled dequeued writer forwards pacing to the queued successor" passed after 0.001 seconds.
+◇ Test "already-cancelled power wait cannot succeed on a powered-on central" started.
+✔ Test "already-cancelled power wait cannot succeed on a powered-on central" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine production operation lifetimes" passed after 0.049 seconds.
+◇ Suite "BLEStateMachine restoration and teardown safety" started.
+◇ Test "willRestoreState resumes a parked waitingForBluetooth continuation before claiming the machine" started.
+✔ Test "willRestoreState resumes a parked waitingForBluetooth continuation before claiming the machine" passed after 0.001 seconds.
+◇ Test "failPendingBluetoothWait is a no-op outside waitingForBluetooth" started.
+✔ Test "failPendingBluetoothWait is a no-op outside waitingForBluetooth" passed after 0.001 seconds.
+◇ Test "isReconnecting disconnect in idle does not resurrect autoReconnecting" started.
+✔ Test "isReconnecting disconnect in idle does not resurrect autoReconnecting" passed after 0.001 seconds.
+◇ Test "isReconnecting disconnect in waitingForBluetooth resumes the parked continuation instead of leaking it" started.
+✔ Test "isReconnecting disconnect in waitingForBluetooth resumes the parked continuation instead of leaking it" passed after 0.001 seconds.
+◇ Test "discoveryComplete teardown records the bond-loss classification for the in-flight connect" started.
+✔ Test "discoveryComplete teardown records the bond-loss classification for the in-flight connect" passed after 0.001 seconds.
+◇ Test "advancing the connection generation clears a stale discoveryComplete teardown error" started.
+✔ Test "advancing the connection generation clears a stale discoveryComplete teardown error" passed after 0.001 seconds.
+◇ Test "stale didWriteValue callback is dropped instead of resuming the newer write" started.
+✔ Test "stale didWriteValue callback is dropped instead of resuming the newer write" passed after 0.001 seconds.
+◇ Test "write error carrying a bond-invalidation code surfaces as authenticationFailed" started.
+✔ Test "write error carrying a bond-invalidation code surfaces as authenticationFailed" passed after 0.001 seconds.
+◇ Test "write error without an auth code stays a writeError" started.
+✔ Test "write error without an auth code stays a writeError" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine restoration and teardown safety" passed after 0.002 seconds.
+◇ Suite "BLEStateMachine Tests" started.
+◇ Test "disconnect returns immediately when idle" started.
+✔ Test "disconnect returns immediately when idle" passed after 0.001 seconds.
+◇ Test "connect throws appropriate error for unknown UUID" started.
+✔ Test "connect throws appropriate error for unknown UUID" passed after 0.011 seconds.
+◇ Test "send throws notConnected when idle" started.
+✔ Test "send throws notConnected when idle" passed after 0.001 seconds.
+◇ Test "disconnect is idempotent" started.
+✔ Test "disconnect is idempotent" passed after 0.001 seconds.
+◇ Test "activate is idempotent" started.
+✔ Test "activate is idempotent" passed after 0.001 seconds.
+◇ Test "disconnect callback from previous generation is rejected" started.
+✔ Test "disconnect callback from previous generation is rejected" passed after 0.001 seconds.
+◇ Test "disconnect callback at tolerance boundary is accepted" started.
+✔ Test "disconnect callback at tolerance boundary is accepted" passed after 0.001 seconds.
+◇ Test "disconnect callback beyond tolerance is rejected" started.
+✔ Test "disconnect callback beyond tolerance is rejected" passed after 0.001 seconds.
+◇ Test "advancing the connection generation resets the discovery-extension budget" started.
+✔ Test "advancing the connection generation resets the discovery-extension budget" passed after 0.001 seconds.
+◇ Test "disconnect callback is accepted when timestamp is at or after generation start" started.
+✔ Test "disconnect callback is accepted when timestamp is at or after generation start" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine Tests" passed after 0.013 seconds.
+◇ Suite "BLEStateMachine service-discovery watchdog" started.
+◇ Test "connected peripheral mid-discovery extends the window instead of tearing down" started.
+✔ Test "connected peripheral mid-discovery extends the window instead of tearing down" passed after 0.001 seconds.
+◇ Test "connected peripheral with a spent budget escalates to an auth failure" started.
+✔ Test "connected peripheral with a spent budget escalates to an auth failure" passed after 0.001 seconds.
+◇ Test "extending re-arms the watchdog so a later timeout still tears the link down" started.
+✔ Test "extending re-arms the watchdog so a later timeout still tears the link down" passed after 0.053 seconds.
+◇ Test "disconnected peripheral tears down instead of extending" started.
+✔ Test "disconnected peripheral tears down instead of extending" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine service-discovery watchdog" passed after 0.055 seconds.
+◇ Suite "BLEStateMachine background scan lifecycle" started.
+◇ Test "active scan pauses on background entry and resumes on foreground return" started.
+✔ Test "active scan pauses on background entry and resumes on foreground return" passed after 0.001 seconds.
+◇ Test "paused scan stays paused across background poweredOff to poweredOn" started.
+✔ Test "paused scan stays paused across background poweredOff to poweredOn" passed after 0.001 seconds.
+◇ Test "stopScanning while backgrounded prevents resume on foreground return" started.
+✔ Test "stopScanning while backgrounded prevents resume on foreground return" passed after 0.001 seconds.
+◇ Test "appDidEnterBackground skips stopScan when Bluetooth is not powered on" started.
+✔ Test "appDidEnterBackground skips stopScan when Bluetooth is not powered on" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine background scan lifecycle" passed after 0.002 seconds.
+◇ Suite "BLE write submission" started.
+◇ Test "a disconnected slot throws before writeValue and a dropped link resumes the pending write" started.
+✔ Test "a disconnected slot throws before writeValue and a dropped link resumes the pending write" passed after 0.190 seconds.
+◇ Test "notifyingSubmitted waits for pacing and write queue and skips if revoked before writeValue" started.
+✔ Test "notifyingSubmitted waits for pacing and write queue and skips if revoked before writeValue" passed after 0.002 seconds.
+✔ Suite "BLE write submission" passed after 0.193 seconds.
+◇ Suite "BLEStateMachine write-without-response path" started.
+◇ Test "deadline reports stalled work before its owner releases and joins it" started.
+✔ Test "deadline reports stalled work before its owner releases and joins it" passed after 0.001 seconds.
+◇ Test "readiness wait returns immediately when peripheral is already ready" started.
+✔ Test "readiness wait returns immediately when peripheral is already ready" passed after 0.001 seconds.
+◇ Test "readiness wait resumes when the peripheral signals it can write again" started.
+✔ Test "readiness wait resumes when the peripheral signals it can write again" passed after 0.026 seconds.
+◇ Test "readiness wait resumes on disconnect so a sender never hangs across a drop" started.
+✔ Test "readiness wait resumes on disconnect so a sender never hangs across a drop" passed after 0.022 seconds.
+◇ Test "readiness wait fails via the timeout backstop when the peripheral stays silent" started.
+✔ Test "readiness wait fails via the timeout backstop when the peripheral stays silent" passed after 0.530 seconds.
+◇ Test "peripheral-ready callback with no pending waiter is a safe no-op" started.
+✔ Test "peripheral-ready callback with no pending waiter is a safe no-op" passed after 0.001 seconds.
+◇ Test "capability is true when the write characteristic advertises writeWithoutResponse" started.
+✔ Test "capability is true when the write characteristic advertises writeWithoutResponse" passed after 0.001 seconds.
+◇ Test "capability is false when the write characteristic is write-only (ESP32)" started.
+✔ Test "capability is false when the write characteristic is write-only (ESP32)" passed after 0.001 seconds.
+✔ Suite "BLEStateMachine write-without-response path" passed after 0.582 seconds.
+◇ Suite "BLETransportOpenedSignal" started.
+◇ Test "wait returns immediately when signal already armed" started.
+✔ Test "wait returns immediately when signal already armed" passed after 0.001 seconds.
+◇ Test "wait suspends until fire" started.
+✔ Test "wait suspends until fire" passed after 0.001 seconds.
+◇ Test "wait throws CancellationError when calling task is cancelled" started.
+✔ Test "wait throws CancellationError when calling task is cancelled" passed after 0.001 seconds.
+◇ Test "fire after cancellation does not double-resume" started.
+✔ Test "fire after cancellation does not double-resume" passed after 0.001 seconds.
+✔ Suite "BLETransportOpenedSignal" passed after 0.002 seconds.
+◇ Suite "BackupIntegration" started.
+◇ Test "MeshSeq outgoing and incoming datagrams survive backup export and import round-trip" started.
+✔ Test "MeshSeq outgoing and incoming datagrams survive backup export and import round-trip" passed after 0.047 seconds.
+◇ Test "MeshSeq import collapses within 300s across same and relocated slots and keeps outside 300s" started.
+✔ Test "MeshSeq import collapses within 300s across same and relocated slots and keeps outside 300s" passed after 0.021 seconds.
+◇ Test "backup import keeps 0x0120 MCOimg and 0x0180 MeshSeq datagrams isolated by dataType" started.
+✔ Test "backup import keeps 0x0120 MCOimg and 0x0180 MeshSeq datagrams isolated by dataType" passed after 0.019 seconds.
+◇ Test "timed 0x0180 MeshSeq rows round-trip, deduplicate past 300s skew on same sendTime, and separate T vs T+1" started.
+✔ Test "timed 0x0180 MeshSeq rows round-trip, deduplicate past 300s skew on same sendTime, and separate T vs T+1" passed after 0.034 seconds.
+◇ Test "backup restores conversations without local text rule selections" started.
+✔ Test "backup restores conversations without local text rule selections" passed after 0.041 seconds.
+◇ Test "remote roles and legacy pins survive envelope import" started.
+◇ Test case passing 1 argument role → .sensor to "remote roles and legacy pins survive envelope import" started.
+◇ Test case passing 1 argument role → .repeater to "remote roles and legacy pins survive envelope import" started.
+◇ Test case passing 1 argument role → .roomServer to "remote roles and legacy pins survive envelope import" started.
+✔ Test "remote roles and legacy pins survive envelope import" with 3 test cases passed after 0.111 seconds.
+◇ Test "sensor and unknown contact and discovery types survive backup" started.
+◇ Test case passing 1 argument raw → 4 to "sensor and unknown contact and discovery types survive backup" started.
+◇ Test case passing 1 argument raw → 127 to "sensor and unknown contact and discovery types survive backup" started.
+✔ Test "sensor and unknown contact and discovery types survive backup" with 2 test cases passed after 0.063 seconds.
+◇ Test "legacy WiFi ordering survives backup round trip without changing the selected endpoint" started.
+✔ Test "legacy WiFi ordering survives backup round trip without changing the selected endpoint" passed after 0.029 seconds.
+◇ Test "legacy envelope decodes appended WiFi methods verbatim before selecting its connection target" started.
+✔ Test "legacy envelope decodes appended WiFi methods verbatim before selecting its connection target" passed after 0.013 seconds.
+◇ Test "manual conversation read state survives backup round trip" started.
+✔ Test "manual conversation read state survives backup round trip" passed after 0.046 seconds.
+◇ Test "Full round-trip: export then import into fresh store restores all data" started.
+✔ Test "Full round-trip: export then import into fresh store restores all data" passed after 0.033 seconds.
+◇ Test "Unmodeled contact type byte (0x7F) survives DTO encode → decode round-trip" started.
+✔ Test "Unmodeled contact type byte (0x7F) survives DTO encode → decode round-trip" passed after 0.001 seconds.
+◇ Test "Unmodeled contact type byte (0x7F) survives full backup export → import" started.
+✔ Test "Unmodeled contact type byte (0x7F) survives full backup export → import" passed after 0.031 seconds.
+◇ Test "Device knownRegions survives DTO encode → decode round-trip" started.
+✔ Test "Device knownRegions survives DTO encode → decode round-trip" passed after 0.001 seconds.
+◇ Test "Device knownRegions survives full backup export → import into a fresh store" started.
+✔ Test "Device knownRegions survives full backup export → import into a fresh store" passed after 0.029 seconds.
+◇ Test "Device appliedRadioPresetID survives DTO encode → decode round-trip" started.
+✔ Test "Device appliedRadioPresetID survives DTO encode → decode round-trip" passed after 0.001 seconds.
+◇ Test "Legacy device envelope without appliedRadioPresetID decodes it as nil" started.
+✔ Test "Legacy device envelope without appliedRadioPresetID decodes it as nil" passed after 0.001 seconds.
+◇ Test "redactedForBackup nils appliedRadioPresetID" started.
+✔ Test "redactedForBackup nils appliedRadioPresetID" passed after 0.001 seconds.
+◇ Test "Cross-bundle: child records are remapped to local radioID on publicKey match" started.
+✔ Test "Cross-bundle: child records are remapped to local radioID on publicKey match" passed after 0.047 seconds.
+◇ Test "Import onto existing contact with nil lastMessageDate makes DM thread visible" started.
+✔ Test "Import onto existing contact with nil lastMessageDate makes DM thread visible" passed after 0.018 seconds.
+◇ Test "Import repeats onto existing message sets relationship and enables cascade delete" started.
+✔ Test "Import repeats onto existing message sets relationship and enables cascade delete" passed after 0.024 seconds.
+◇ Test "Fresh-store import sets MessageRepeat relationship and cascade deletes work" started.
+✔ Test "Fresh-store import sets MessageRepeat relationship and cascade deletes work" passed after 0.038 seconds.
+◇ Test "Import repeats/reactions onto existing message recomputes heardRepeats and reactionSummary" started.
+✔ Test "Import repeats/reactions onto existing message recomputes heardRepeats and reactionSummary" passed after 0.020 seconds.
+◇ Test "Import messages onto existing channel with nil lastMessageDate refreshes metadata" started.
+✔ Test "Import messages onto existing channel with nil lastMessageDate refreshes metadata" passed after 0.030 seconds.
+◇ Test "Import onto existing saved trace path merges runs without duplicating them" started.
+✔ Test "Import onto existing saved trace path merges runs without duplicating them" passed after 0.020 seconds.
+◇ Test "Import reusing a local run's id under a different path drops the duplicate run rather than relocating it" started.
+✔ Test "Import reusing a local run's id under a different path drops the duplicate run rather than relocating it" passed after 0.016 seconds.
+◇ Test "Export preserves orphaned radio-scoped data after device-only delete" started.
+✔ Test "Export preserves orphaned radio-scoped data after device-only delete" passed after 0.047 seconds.
+◇ Test "Import onto existing contact restores backup-owned contact metadata" started.
+✔ Test "Import onto existing contact restores backup-owned contact metadata" passed after 0.017 seconds.
+◇ Test "Contact avatarImageData survives encode decode export import and merge" started.
+✔ Test "Contact avatarImageData survives encode decode export import and merge" passed after 0.049 seconds.
+◇ Test "shared avatar survives two-radio backup export import and preserves local avatar" started.
+✔ Test "shared avatar survives two-radio backup export import and preserves local avatar" passed after 0.066 seconds.
+◇ Test "Watchlist membership and firmware survive export parse import and a legacy envelope" started.
+✔ Test "Watchlist membership and firmware survive export parse import and a legacy envelope" passed after 0.053 seconds.
+◇ Test "an envelope with battery keys from an earlier Watchlist build still decodes" started.
+✔ Test "an envelope with battery keys from an earlier Watchlist build still decodes" passed after 0.001 seconds.
+◇ Test "Watchlist import keeps each radio separate and adopts only default values" started.
+✔ Test "Watchlist import keeps each radio separate and adopts only default values" passed after 0.057 seconds.
+◇ Test "companion Watchlist membership survives backup while older backups skip updated snapshots and strip V-contacts" started.
+✔ Test "companion Watchlist membership survives backup while older backups skip updated snapshots and strip V-contacts" passed after 0.139 seconds.
+◇ Test "Contact lastHeardTimestamp survives encode decode export import and merge" started.
+✔ Test "Contact lastHeardTimestamp survives encode decode export import and merge" passed after 0.050 seconds.
+◇ Test "Orphan DM survives export import and adoption under reminted device id" started.
+✔ Test "Orphan DM survives export import and adoption under reminted device id" passed after 0.041 seconds.
+◇ Test "Import onto existing channel restores backup-owned channel metadata" started.
+✔ Test "Import onto existing channel restores backup-owned channel metadata" passed after 0.032 seconds.
+◇ Test "Import onto a different-secret slot keeps the local channel and inserts the backup channel separately" started.
+✔ Test "Import onto a different-secret slot keeps the local channel and inserts the backup channel separately" passed after 0.020 seconds.
+◇ Test "Channel reconcile: backup channel collides with a different-secret local slot, relocates and carries its message" started.
+✔ Test "Channel reconcile: backup channel collides with a different-secret local slot, relocates and carries its message" passed after 0.018 seconds.
+◇ Test "Re-importing a stale backup never upserts a reconfigured live channel" started.
+✔ Test "Re-importing a stale backup never upserts a reconfigured live channel" passed after 0.012 seconds.
+◇ Test "batchInsertChannels reports newly-occupied local slots for draft clearing, excluding merges" started.
+✔ Test "batchInsertChannels reports newly-occupied local slots for draft clearing, excluding merges" passed after 0.011 seconds.
+◇ Test "Exporting a channel with an unmigrated notification level does not migrate the live row" started.
+✔ Test "Exporting a channel with an unmigrated notification level does not migrate the live row" passed after 0.001 seconds.
+◇ Test "Duplicate device public keys in one envelope skip the loser and remap its children" started.
+✔ Test "Duplicate device public keys in one envelope skip the loser and remap its children" passed after 0.016 seconds.
+◇ Test "Channel floodScope survives a fresh-insert export/import round-trip" started.
+✔ Test "Channel floodScope survives a fresh-insert export/import round-trip" passed after 0.031 seconds.
+◇ Test "Re-importing the same backup is idempotent for unread counts and last-message dates" started.
+✔ Test "Re-importing the same backup is idempotent for unread counts and last-message dates" passed after 0.017 seconds.
+◇ Test "Channel reconcile: same secret at same slot merges metadata, index unchanged" started.
+✔ Test "Channel reconcile: same secret at same slot merges metadata, index unchanged" passed after 0.036 seconds.
+◇ Test "Channel reconcile: same secret on a different slot remaps the message, no duplicate channel" started.
+✔ Test "Channel reconcile: same secret on a different slot remaps the message, no duplicate channel" passed after 0.018 seconds.
+◇ Test "Channel reconcile: public channel merges into local public channel without relocation" started.
+✔ Test "Channel reconcile: public channel merges into local public channel without relocation" passed after 0.018 seconds.
+◇ Test "Channel reconcile: re-importing a relocated channel skips the message the second time" started.
+✔ Test "Channel reconcile: re-importing a relocated channel skips the message the second time" passed after 0.021 seconds.
+◇ Test "Channel reconcile: backup channel with no free slot is dropped along with its messages" started.
+✔ Test "Channel reconcile: backup channel with no free slot is dropped along with its messages" passed after 0.015 seconds.
+◇ Test "Dropped channels and their messages are accounted as dropped, not already-here" started.
+✔ Test "Dropped channels and their messages are accounted as dropped, not already-here" passed after 0.011 seconds.
+◇ Test "Full import accounts a no-slot channel's messages as dropped and the manifest balances" started.
+✔ Test "Full import accounts a no-slot channel's messages as dropped and the manifest balances" passed after 0.017 seconds.
+◇ Test "Channel reconcile: relocation reserves slot 0 for the public channel" started.
+✔ Test "Channel reconcile: relocation reserves slot 0 for the public channel" passed after 0.020 seconds.
+◇ Test "Import inserts remote sessions as disconnected while preserving backup metadata" started.
+✔ Test "Import inserts remote sessions as disconnected while preserving backup metadata" passed after 0.029 seconds.
+◇ Test "Import preserves room-message delivery metadata" started.
+✔ Test "Import preserves room-message delivery metadata" passed after 0.013 seconds.
+◇ Test "Import onto existing remote session restores backup metadata without clobbering live state" started.
+✔ Test "Import onto existing remote session restores backup metadata without clobbering live state" passed after 0.016 seconds.
+◇ Test "Import preserves distinct node snapshots recorded within the same second" started.
+✔ Test "Import preserves distinct node snapshots recorded within the same second" passed after 0.017 seconds.
+◇ Test "Node status packet-type counters survive DTO encode → decode round-trip" started.
+✔ Test "Node status packet-type counters survive DTO encode → decode round-trip" passed after 0.001 seconds.
+◇ Test "Legacy snapshot envelope without packet-type counters decodes them as nil" started.
+✔ Test "Legacy snapshot envelope without packet-type counters decodes them as nil" passed after 0.001 seconds.
+◇ Test "Node location survives DTO encode → decode round-trip" started.
+✔ Test "Node location survives DTO encode → decode round-trip" passed after 0.001 seconds.
+◇ Test "Legacy snapshot envelope without location decodes it as nil" started.
+✔ Test "Legacy snapshot envelope without location decodes it as nil" passed after 0.001 seconds.
+◇ Test "Node altitude survives DTO encode → decode round-trip" started.
+✔ Test "Node altitude survives DTO encode → decode round-trip" passed after 0.001 seconds.
+◇ Test "Legacy snapshot envelope without altitude decodes it as nil" started.
+✔ Test "Legacy snapshot envelope without altitude decodes it as nil" passed after 0.001 seconds.
+◇ Test "Self telemetry owner and coordinates survive DTO encode and decode" started.
+✔ Test "Self telemetry owner and coordinates survive DTO encode and decode" passed after 0.001 seconds.
+◇ Test "Legacy snapshot envelope without a self owner decodes it as nil" started.
+✔ Test "Legacy snapshot envelope without a self owner decodes it as nil" passed after 0.001 seconds.
+◇ Test "Import remaps a self telemetry owner and keeps a same-key remote row" started.
+✔ Test "Import remaps a self telemetry owner and keeps a same-key remote row" passed after 0.016 seconds.
+◇ Test "Import skips a self telemetry owner that does not resolve to a device" started.
+✔ Test "Import skips a self telemetry owner that does not resolve to a device" passed after 0.016 seconds.
+◇ Test "Repeated self telemetry import does not duplicate or rewrite a row" started.
+✔ Test "Repeated self telemetry import does not duplicate or rewrite a row" passed after 0.018 seconds.
+◇ Test "Deleting a restored device removes its remapped self telemetry from the next export" started.
+✔ Test "Deleting a restored device removes its remapped self telemetry from the next export" passed after 0.025 seconds.
+◇ Test "Reimporting a pre-reconciliation backup keeps the adopted self telemetry owner" started.
+✔ Test "Reimporting a pre-reconciliation backup keeps the adopted self telemetry owner" passed after 0.042 seconds.
+◇ Test "Node status packet-type counters survive full backup export → import" started.
+✔ Test "Node status packet-type counters survive full backup export → import" passed after 0.016 seconds.
+◇ Test "Successful import restores autosave on the destination store" started.
+✔ Test "Successful import restores autosave on the destination store" passed after 0.015 seconds.
+◇ Test "Failed import rolls back reconcile-phase mutations to pre-existing rows" started.
+✔ Test "Failed import rolls back reconcile-phase mutations to pre-existing rows" passed after 0.017 seconds.
+◇ Test "Failed import clears pending data and restores autosave" started.
+✔ Test "Failed import clears pending data and restores autosave" passed after 0.013 seconds.
+◇ Test "Disk-backed container has zero partial state after faulted import is abandoned" started.
+✔ Test "Disk-backed container has zero partial state after faulted import is abandoned" passed after 0.026 seconds.
+◇ Test "Import on the process store updates rows already registered in that context" started.
+✔ Test "Import on the process store updates rows already registered in that context" passed after 0.020 seconds.
+◇ Test "Export assigns content-based dedup keys to incoming messages with nil deduplicationKey" started.
+✔ Test "Export assigns content-based dedup keys to incoming messages with nil deduplicationKey" passed after 0.035 seconds.
+◇ Test "Export preserves existing content-based dedup keys unchanged" started.
+✔ Test "Export preserves existing content-based dedup keys unchanged" passed after 0.018 seconds.
+◇ Test "Duplicate messages within one envelope: children of the skipped duplicate link to the inserted message" started.
+✔ Test "Duplicate messages within one envelope: children of the skipped duplicate link to the inserted message" passed after 0.019 seconds.
+◇ Test "Duplicate message ids within one envelope: the second is skipped and repeats attach to the first" started.
+✔ Test "Duplicate message ids within one envelope: the second is skipped and repeats attach to the first" passed after 0.019 seconds.
+◇ Test "Task cancellation after DB commit does not throw and returns a successful result" started.
+✔ Test "Task cancellation after DB commit does not throw and returns a successful result" passed after 0.014 seconds.
+◇ Test "Import reports userDefaultsRestored=false when no new keys were written" started.
+✔ Test "Import reports userDefaultsRestored=false when no new keys were written" passed after 0.016 seconds.
+◇ Test "Fresh-insert import preserves contact unread counts from backup" started.
+✔ Test "Fresh-insert import preserves contact unread counts from backup" passed after 0.015 seconds.
+◇ Test "Fresh-insert import preserves channel unread counts from backup" started.
+✔ Test "Fresh-insert import preserves channel unread counts from backup" passed after 0.015 seconds.
+◇ Test "Merge import keeps local contact unread counts when they exceed backup values" started.
+✔ Test "Merge import keeps local contact unread counts when they exceed backup values" passed after 0.035 seconds.
+◇ Test "Merge import keeps local channel unread counts when they exceed backup values" started.
+✔ Test "Merge import keeps local channel unread counts when they exceed backup values" passed after 0.017 seconds.
+◇ Test "Merge import keeps local remote-session unread count when it exceeds backup value" started.
+✔ Test "Merge import keeps local remote-session unread count when it exceeds backup value" passed after 0.017 seconds.
+◇ Test "Outgoing messages with identical recipient/text/timestamp survive round-trip without deduplication" started.
+✔ Test "Outgoing messages with identical recipient/text/timestamp survive round-trip without deduplication" passed after 0.041 seconds.
+◇ Test "Repeats with identical path but distinct ids survive round-trip and heardRepeats is recomputed" started.
+✔ Test "Repeats with identical path but distinct ids survive round-trip and heardRepeats is recomputed" passed after 0.041 seconds.
+◇ Test "Skipped incoming parent with a distinct path is promoted to a MessageRepeat" started.
+✔ Test "Skipped incoming parent with a distinct path is promoted to a MessageRepeat" passed after 0.041 seconds.
+◇ Test "Incoming extra that matches an existing extra path is not inserted again" started.
+✔ Test "Incoming extra that matches an existing extra path is not inserted again" passed after 0.022 seconds.
+◇ Test "Outgoing same-path repeats are not collapsed on merge import" started.
+✔ Test "Outgoing same-path repeats are not collapsed on merge import" passed after 0.027 seconds.
+◇ Test "Skipped incoming parent with nil pathNodes does not invent a 0-hop extra" started.
+✔ Test "Skipped incoming parent with nil pathNodes does not invent a 0-hop extra" passed after 0.024 seconds.
+◇ Test "Skipped incoming parent adopts a path onto a local nil column" started.
+✔ Test "Skipped incoming parent adopts a path onto a local nil column" passed after 0.021 seconds.
+◇ Test "Skipped incoming parent adopts a 0-hop Data onto a local nil column" started.
+✔ Test "Skipped incoming parent adopts a 0-hop Data onto a local nil column" passed after 0.021 seconds.
+◇ Test "Local 0-hop is not overwritten when the skipped parent has a hop list" started.
+✔ Test "Local 0-hop is not overwritten when the skipped parent has a hop list" passed after 0.048 seconds.
+◇ Test "Reply remaps onto local parent when parent is merged during import" started.
+✔ Test "Reply remaps onto local parent when parent is merged during import" passed after 0.021 seconds.
+◇ Test "Backup restores the same channel packet under each companion radio that received it" started.
+✔ Test "Backup restores the same channel packet under each companion radio that received it" passed after 0.018 seconds.
+◇ Test "regionSelection round-trips through encode/decode" started.
+✔ Test "regionSelection round-trips through encode/decode" passed after 0.001 seconds.
+◇ Test "Legacy envelope without regionSelection decodes as nil" started.
+✔ Test "Legacy envelope without regionSelection decodes as nil" passed after 0.001 seconds.
+◇ Test "restore writes regionSelection only when local key is missing" started.
+✔ Test "restore writes regionSelection only when local key is missing" passed after 0.002 seconds.
+◇ Test "restore writes regionSelection when local is missing (fresh install)" started.
+✔ Test "restore writes regionSelection when local is missing (fresh install)" passed after 0.002 seconds.
+◇ Test "translationTargetLanguage round-trips through encode/decode" started.
+✔ Test "translationTargetLanguage round-trips through encode/decode" passed after 0.001 seconds.
+◇ Test "Legacy envelope without translationTargetLanguage decodes as nil" started.
+✔ Test "Legacy envelope without translationTargetLanguage decodes as nil" passed after 0.001 seconds.
+◇ Test "useDefaultTranslationApp round-trips through encode/decode" started.
+✔ Test "useDefaultTranslationApp round-trips through encode/decode" passed after 0.001 seconds.
+◇ Test "Legacy envelope without useDefaultTranslationApp decodes as nil" started.
+✔ Test "Legacy envelope without useDefaultTranslationApp decodes as nil" passed after 0.001 seconds.
+◇ Test "overlay backup keeps the language subtag alongside useDefaultTranslationApp" started.
+✔ Test "overlay backup keeps the language subtag alongside useDefaultTranslationApp" passed after 0.002 seconds.
+◇ Test "DM attempt budget including explicit zero survives a full backup envelope" started.
+✔ Test "DM attempt budget including explicit zero survives a full backup envelope" passed after 0.002 seconds.
+◇ Test "legacy backup envelope preserves missing DM attempt settings" started.
+✔ Test "legacy backup envelope preserves missing DM attempt settings" passed after 0.001 seconds.
+◇ Test "low battery threshold survives a full backup envelope" started.
+✔ Test "low battery threshold survives a full backup envelope" passed after 0.002 seconds.
+◇ Test "legacy backup envelope preserves a missing low battery threshold" started.
+✔ Test "legacy backup envelope preserves a missing low battery threshold" passed after 0.001 seconds.
+◇ Test "Message.regionScope round-trips through full export/import" started.
+✔ Test "Message.regionScope round-trips through full export/import" passed after 0.035 seconds.
+◇ Test "MessageDTO Codable: regionScope set decodes round-trip" started.
+✔ Test "MessageDTO Codable: regionScope set decodes round-trip" passed after 0.001 seconds.
+◇ Test "Legacy MessageDTO envelope without regionScope decodes as nil" started.
+✔ Test "Legacy MessageDTO envelope without regionScope decodes as nil" passed after 0.001 seconds.
+◇ Test "Message(dto:) forwards regionScope verbatim through DTO to model" started.
+✔ Test "Message(dto:) forwards regionScope verbatim through DTO to model" passed after 0.001 seconds.
+◇ Test "Message.regionScopeMatches round-trips through full export/import" started.
+✔ Test "Message.regionScopeMatches round-trips through full export/import" passed after 0.037 seconds.
+◇ Test "MessageDTO Codable: regionScopeMatches set decodes round-trip" started.
+✔ Test "MessageDTO Codable: regionScopeMatches set decodes round-trip" passed after 0.001 seconds.
+◇ Test "Legacy MessageDTO envelope without regionScopeMatches decodes as empty" started.
+✔ Test "Legacy MessageDTO envelope without regionScopeMatches decodes as empty" passed after 0.001 seconds.
+◇ Test "Message(dto:) forwards regionScopeMatches verbatim through DTO to model" started.
+✔ Test "Message(dto:) forwards regionScopeMatches verbatim through DTO to model" passed after 0.002 seconds.
+◇ Test "Message.rssi round-trips through full export/import" started.
+✔ Test "Message.rssi round-trips through full export/import" passed after 0.049 seconds.
+◇ Test "MessageDTO Codable round-trips rssi and legacy envelope without rssi decodes as nil" started.
+✔ Test "MessageDTO Codable round-trips rssi and legacy envelope without rssi decodes as nil" passed after 0.001 seconds.
+◇ Test "Backup merge backfills missing parent rssi without overwriting non-nil rssi and forwards rssi to promoted repeat" started.
+✔ Test "Backup merge backfills missing parent rssi without overwriting non-nil rssi and forwards rssi to promoted repeat" passed after 0.025 seconds.
+◇ Test "Backup merge handles nil-path rssi adoption and canonical repeat rssi backfill" started.
+✔ Test "Backup merge handles nil-path rssi adoption and canonical repeat rssi backfill" passed after 0.031 seconds.
+◇ Test "MessageDTO Codable: failureSeen true round-trips" started.
+✔ Test "MessageDTO Codable: failureSeen true round-trips" passed after 0.001 seconds.
+◇ Test "Legacy MessageDTO envelope without failureSeen decodes as false" started.
+✔ Test "Legacy MessageDTO envelope without failureSeen decodes as false" passed after 0.001 seconds.
+◇ Test "Message(dto:) forwards failureSeen verbatim through DTO to model" started.
+✔ Test "Message(dto:) forwards failureSeen verbatim through DTO to model" passed after 0.001 seconds.
+◇ Test "RoomMessageDTO Codable: failureSeen true round-trips" started.
+✔ Test "RoomMessageDTO Codable: failureSeen true round-trips" passed after 0.001 seconds.
+◇ Test "Legacy RoomMessageDTO envelope without failureSeen decodes as false" started.
+✔ Test "Legacy RoomMessageDTO envelope without failureSeen decodes as false" passed after 0.001 seconds.
+◇ Test "RoomMessage(dto:) forwards failureSeen verbatim through DTO to model" started.
+✔ Test "RoomMessage(dto:) forwards failureSeen verbatim through DTO to model" passed after 0.001 seconds.
+◇ Test "MessageDTO Codable: sortDate distinct from createdAt round-trips" started.
+✔ Test "MessageDTO Codable: sortDate distinct from createdAt round-trips" passed after 0.001 seconds.
+◇ Test "Legacy MessageDTO envelope without sortDate falls back to createdAt" started.
+✔ Test "Legacy MessageDTO envelope without sortDate falls back to createdAt" passed after 0.001 seconds.
+◇ Test "Message(dto:) forwards sortDate verbatim through DTO to model" started.
+✔ Test "Message(dto:) forwards sortDate verbatim through DTO to model" passed after 0.001 seconds.
+◇ Test "MessageDTO with textType cliCommand survives encode/decode" started.
+✔ Test "MessageDTO with textType cliCommand survives encode/decode" passed after 0.001 seconds.
+◇ Test "Fully-populated MessageDTO survives encode/decode with every field distinct" started.
+✔ Test "Fully-populated MessageDTO survives encode/decode with every field distinct" passed after 0.001 seconds.
+◇ Test "saveMessage persists send metadata and preview fields through export and import" started.
+✔ Test "saveMessage persists send metadata and preview fields through export and import" passed after 0.032 seconds.
+◇ Test "outgoing reaction metadata survives backup export and import without replay work" started.
+✔ Test "outgoing reaction metadata survives backup export and import without replay work" passed after 0.056 seconds.
+◇ Test "legacy backup messages without outgoing reaction metadata decode with nil defaults" started.
+✔ Test "legacy backup messages without outgoing reaction metadata decode with nil defaults" passed after 0.034 seconds.
+◇ Test "reaction metadata remaps a merged target and only fills missing local fields" started.
+◇ Test case passing 1 argument hasLocalMetadata → false to "reaction metadata remaps a merged target and only fills missing local fields" started.
+◇ Test case passing 1 argument hasLocalMetadata → true to "reaction metadata remaps a merged target and only fills missing local fields" started.
+✔ Test "reaction metadata remaps a merged target and only fills missing local fields" with 2 test cases passed after 0.051 seconds.
+◇ Test "a newly imported outgoing reaction targets the winning local message" started.
+✔ Test "a newly imported outgoing reaction targets the winning local message" passed after 0.026 seconds.
+◇ Test "selectedThemeID round-trips through encode/decode" started.
+✔ Test "selectedThemeID round-trips through encode/decode" passed after 0.001 seconds.
+◇ Test "Legacy envelope without selectedThemeID decodes as nil" started.
+✔ Test "Legacy envelope without selectedThemeID decodes as nil" passed after 0.001 seconds.
+◇ Test "restore writes selectedThemeID only when local key is missing" started.
+✔ Test "restore writes selectedThemeID only when local key is missing" passed after 0.003 seconds.
+◇ Test "restore writes selectedThemeID when local is missing (fresh install)" started.
+✔ Test "restore writes selectedThemeID when local is missing (fresh install)" passed after 0.014 seconds.
+◇ Test "Legacy envelope without appColorSchemePreference decodes as nil" started.
+✔ Test "Legacy envelope without appColorSchemePreference decodes as nil" passed after 0.001 seconds.
+◇ Test "restore writes appColorSchemePreference only when local key is missing" started.
+✔ Test "restore writes appColorSchemePreference only when local key is missing" passed after 0.002 seconds.
+◇ Test "restore writes appColorSchemePreference when local is missing (fresh install)" started.
+✔ Test "restore writes appColorSchemePreference when local is missing (fresh install)" passed after 0.002 seconds.
+◇ Test "snapshot reads selectedThemeID and appColorSchemePreference from UserDefaults" started.
+✔ Test "snapshot reads selectedThemeID and appColorSchemePreference from UserDefaults" passed after 0.002 seconds.
+◇ Test "snapshot leaves appearance keys nil when unset" started.
+✔ Test "snapshot leaves appearance keys nil when unset" passed after 0.001 seconds.
+◇ Test "Import onto a muted region-scoped channel preserves the local notification and flood settings" started.
+✔ Test "Import onto a muted region-scoped channel preserves the local notification and flood settings" passed after 0.018 seconds.
+◇ Test "Import onto a muted remote session preserves the local muted notification level" started.
+✔ Test "Import onto a muted remote session preserves the local muted notification level" passed after 0.017 seconds.
+◇ Test "Import onto a muted contact never un-mutes, un-blocks, or un-favorites it" started.
+✔ Test "Import onto a muted contact never un-mutes, un-blocks, or un-favorites it" passed after 0.018 seconds.
+◇ Test "Discovered nodes import into fresh store, dedup on re-import" started.
+✔ Test "Discovered nodes import into fresh store, dedup on re-import" passed after 0.020 seconds.
+◇ Test "Discovered nodes survive full export → import into fresh store" started.
+✔ Test "Discovered nodes survive full export → import into fresh store" passed after 0.032 seconds.
+◇ Test "Discovered nodes remap to local radioID when device publicKey matches" started.
+✔ Test "Discovered nodes remap to local radioID when device publicKey matches" passed after 0.018 seconds.
+◇ Test "Discovered nodes skip after remap when local already has the business key" started.
+✔ Test "Discovered nodes skip after remap when local already has the business key" passed after 0.037 seconds.
+◇ Test "Import trims discovered nodes over the per-radio cap" started.
+✔ Test "Import trims discovered nodes over the per-radio cap" passed after 0.222 seconds.
+◇ Test "Import into at-cap store keeps committed nodes and drops the incoming overflow" started.
+✔ Test "Import into at-cap store keeps committed nodes and drops the incoming overflow" passed after 0.268 seconds.
+◇ Test "Import fills partial room under the per-radio cap" started.
+✔ Test "Import fills partial room under the per-radio cap" passed after 0.282 seconds.
+◇ Test "Import skips discovered nodes with invalid public key size" started.
+✔ Test "Import skips discovered nodes with invalid public key size" passed after 0.014 seconds.
+◇ Test "Import null-islands invalid discovered coordinates" started.
+✔ Test "Import null-islands invalid discovered coordinates" passed after 0.015 seconds.
+◇ Test "Import assigns fresh DiscoveredNode.id so an id collision cannot upsert the local row" started.
+✔ Test "Import assigns fresh DiscoveredNode.id so an id collision cannot upsert the local row" passed after 0.019 seconds.
+◇ Test "Import truncates oversized discovered node name and outPath to protocol limits" started.
+✔ Test "Import truncates oversized discovered node name and outPath to protocol limits" passed after 0.017 seconds.
+◇ Test "Import turns a contact pin on and leaves an existing pin on" started.
+✔ Test "Import turns a contact pin on and leaves an existing pin on" passed after 0.019 seconds.
+◇ Test "Import turns a channel pin on and leaves an existing pin on" started.
+✔ Test "Import turns a channel pin on and leaves an existing pin on" passed after 0.021 seconds.
+◇ Test "Import turns a room pin on and leaves an existing pin on" started.
+✔ Test "Import turns a room pin on and leaves an existing pin on" passed after 0.041 seconds.
+◇ Test "Import of a favorite contact with no pin key pins an unpinned row" started.
+✔ Test "Import of a favorite contact with no pin key pins an unpinned row" passed after 0.019 seconds.
+◇ Test "Channel backup JSON writes isPinned and omits isFavorite" started.
+✔ Test "Channel backup JSON writes isPinned and omits isFavorite" passed after 0.001 seconds.
+◇ Test "Room server backup JSON writes isPinned and omits isFavorite" started.
+✔ Test "Room server backup JSON writes isPinned and omits isFavorite" passed after 0.001 seconds.
+◇ Test "import remaps an MCOimg from slot 2 onto the local slot 5 row and merges the path" started.
+✔ Test "import remaps an MCOimg from slot 2 onto the local slot 5 row and merges the path" passed after 0.023 seconds.
+◇ Test "import of a data-field MCOimg key merges onto a receive-second key on the same slot" started.
+✔ Test "import of a data-field MCOimg key merges onto a receive-second key on the same slot" passed after 0.025 seconds.
+◇ Test "import keeps two identical MCOimg keys outside the match window as two rows" started.
+✔ Test "import keeps two identical MCOimg keys outside the match window as two rows" passed after 0.020 seconds.
+◇ Test "import of two receive-second MCOimg keys for one data field keeps one row and the second reaction" started.
+✔ Test "import of two receive-second MCOimg keys for one data field keeps one row and the second reaction" passed after 0.022 seconds.
+◇ Test "import keeps an MCOimg on channel 2 and channel 3 and the second reaction" started.
+✔ Test "import keeps an MCOimg on channel 2 and channel 3 and the second reaction" passed after 0.048 seconds.
+◇ Test "Importing pre-rotation or post-rotation backup reconciles onto existing radioID without duplicate Device rows" started.
+✔ Test "Importing pre-rotation or post-rotation backup reconciles onto existing radioID without duplicate Device rows" passed after 0.034 seconds.
+◇ Test "Pass 1 matched remap is not clobbered by Pass 2 colliding unmatched radioID and duplicate envelope keys stay mapped" started.
+✔ Test "Pass 1 matched remap is not clobbered by Pass 2 colliding unmatched radioID and duplicate envelope keys stay mapped" passed after 0.021 seconds.
+◇ Test "BackupUserDefaults encodes and decodes quickRepliesPreferences" started.
+✔ Test "BackupUserDefaults encodes and decodes quickRepliesPreferences" passed after 0.001 seconds.
+◇ Test "Legacy backup without quickRepliesPreferences decodes as nil" started.
+✔ Test "Legacy backup without quickRepliesPreferences decodes as nil" passed after 0.001 seconds.
+◇ Test "parseBackup handles unknown future QuickReplies enum and token values without rejecting archive" started.
+✔ Test "parseBackup handles unknown future QuickReplies enum and token values without rejecting archive" passed after 0.001 seconds.
+◇ Test "restore writes quickRepliesPreferences only when local key is unset" started.
+✔ Test "restore writes quickRepliesPreferences only when local key is unset" passed after 0.013 seconds.
+◇ Test "ACK ownership stays local while the existing envelope round trips message history" started.
+✔ Test "ACK ownership stays local while the existing envelope round trips message history" passed after 0.052 seconds.
+◇ Test "metadata-only outgoing reaction import reports restored changes once" started.
+✔ Test "metadata-only outgoing reaction import reports restored changes once" passed after 0.050 seconds.
+✔ Suite "BackupIntegration" passed after 4.314 seconds.
+◇ Suite "BackupUserDefaultsCoverage" started.
+◇ Test "Every Bool? property has a boolMappings row" started.
+✔ Test "Every Bool? property has a boolMappings row" passed after 0.001 seconds.
+◇ Test "Every String? property has a stringMappings row" started.
+✔ Test "Every String? property has a stringMappings row" passed after 0.001 seconds.
+◇ Test "Every Optional property is covered by a mapping or special-cased" started.
+✔ Test "Every Optional property is covered by a mapping or special-cased" passed after 0.001 seconds.
+✔ Suite "BackupUserDefaultsCoverage" passed after 0.001 seconds.
+◇ Suite Base91Tests started.
+◇ Test "round-trips binary payloads identically between Base91 and MCOImageBase91" started.
+✔ Test "round-trips binary payloads identically between Base91 and MCOImageBase91" passed after 0.001 seconds.
+◇ Test "invalid characters throw Base91Error and map to MCOImageCodecError" started.
+✔ Test "invalid characters throw Base91Error and map to MCOImageCodecError" passed after 0.001 seconds.
+✔ Suite Base91Tests passed after 0.001 seconds.
+◇ Suite "Binary protocol path reset" started.
+◇ Test "telemetry timeout resets once when fallback is on" started.
+✔ Test "telemetry timeout resets once when fallback is on" passed after 0.001 seconds.
+◇ Test "telemetry timeout does not reset when fallback is off" started.
+✔ Test "telemetry timeout does not reset when fallback is off" passed after 0.003 seconds.
+✔ Suite "Binary protocol path reset" passed after 0.004 seconds.
+◇ Suite "BlockedChannelSender Persistence Tests" started.
+◇ Test "Save and fetch round-trip returns the blocked sender" started.
+✔ Test "Save and fetch round-trip returns the blocked sender" passed after 0.013 seconds.
+◇ Test "Re-saving same name updates dateBlocked instead of creating duplicate" started.
+✔ Test "Re-saving same name updates dateBlocked instead of creating duplicate" passed after 0.014 seconds.
+◇ Test "Delete removes the blocked sender entry" started.
+✔ Test "Delete removes the blocked sender entry" passed after 0.018 seconds.
+◇ Test "Fetch returns only senders blocked for the specified device" started.
+✔ Test "Fetch returns only senders blocked for the specified device" passed after 0.014 seconds.
+◇ Test "Name preserves original casing for display" started.
+✔ Test "Name preserves original casing for display" passed after 0.013 seconds.
+◇ Test "Saving same name with different case creates separate entries" started.
+✔ Test "Saving same name with different case creates separate entries" passed after 0.013 seconds.
+◇ Test "Delete requires exact case match" started.
+✔ Test "Delete requires exact case match" passed after 0.012 seconds.
+◇ Test "Fetch returns senders sorted by most recently blocked first" started.
+✔ Test "Fetch returns senders sorted by most recently blocked first" passed after 0.031 seconds.
+✔ Suite "BlockedChannelSender Persistence Tests" passed after 0.131 seconds.
+◇ Suite "Blocked Sender Message Deletion Tests" started.
+◇ Test "Deletes all channel messages from a named sender" started.
+✔ Test "Deletes all channel messages from a named sender" passed after 0.020 seconds.
+◇ Test "Does not delete DMs from the same sender" started.
+✔ Test "Does not delete DMs from the same sender" passed after 0.016 seconds.
+◇ Test "Scopes deletion to the specified device" started.
+✔ Test "Scopes deletion to the specified device" passed after 0.018 seconds.
+◇ Test "No-op when sender has no messages" started.
+✔ Test "No-op when sender has no messages" passed after 0.016 seconds.
+◇ Test "Deletes reactions associated with deleted channel messages" started.
+✔ Test "Deletes reactions associated with deleted channel messages" passed after 0.018 seconds.
+◇ Test "Preserves messages with nil senderNodeName" started.
+✔ Test "Preserves messages with nil senderNodeName" passed after 0.015 seconds.
+✔ Suite "Blocked Sender Message Deletion Tests" passed after 0.107 seconds.
+◇ Suite "BluetoothScanPairingService" started.
+◇ Test "discoverDevice presents the picker and resolves with the selected id" started.
+✔ Test "discoverDevice presents the picker and resolves with the selected id" passed after 0.001 seconds.
+◇ Test "cancel surfaces DevicePairingError.cancelled and lowers presentation" started.
+✔ Test "cancel surfaces DevicePairingError.cancelled and lowers presentation" passed after 0.001 seconds.
+◇ Test "a new discovery resolves a stranded prior discovery" started.
+✔ Test "a new discovery resolves a stranded prior discovery" passed after 0.001 seconds.
+◇ Test "cancelling the discovery task resolves it and lowers presentation" started.
+✔ Test "cancelling the discovery task resolves it and lowers presentation" passed after 0.001 seconds.
+◇ Test "a selection racing a cancelled discovery task surfaces cancelled, not the selection" started.
+✔ Test "a selection racing a cancelled discovery task surfaces cancelled, not the selection" passed after 0.001 seconds.
+◇ Test "system-registry operations are inert on the macOS path" started.
+✔ Test "system-registry operations are inert on the macOS path" passed after 0.001 seconds.
+✔ Suite "BluetoothScanPairingService" passed after 0.002 seconds.
+◇ Suite "Bond-loss pairing recovery preserves radio data" started.
+◇ Test "removeFailedPairing keeps the radio's data reachable when the same radio re-pairs" started.
+✔ Test "removeFailedPairing keeps the radio's data reachable when the same radio re-pairs" passed after 0.108 seconds.
+◇ Test "removeFailedPairing on a dual row keeps the row and its radioID with wifi" started.
+✔ Test "removeFailedPairing on a dual row keeps the row and its radioID with wifi" passed after 0.020 seconds.
+◇ Test "clearPersistedConnection clears forgotten device bond and leaves the other intact" started.
+✔ Test "clearPersistedConnection clears forgotten device bond and leaves the other intact" passed after 0.015 seconds.
+◇ Test "holder bond slot survives forgetting a non-holder" started.
+✔ Test "holder bond slot survives forgetting a non-holder" passed after 0.015 seconds.
+◇ Test "empty bond slot still clears forgotten device in-memory verification" started.
+✔ Test "empty bond slot still clears forgotten device in-memory verification" passed after 0.012 seconds.
+◇ Test "forgetting a non-last-connected device still clears its bond verification" started.
+✔ Test "forgetting a non-last-connected device still clears its bond verification" passed after 0.038 seconds.
+◇ Test "awaited forget clears bond before encryption-timeout budget classifies as bondSuspect" started.
+✔ Test "awaited forget clears bond before encryption-timeout budget classifies as bondSuspect" passed after 0.018 seconds.
+✔ Suite "Bond-loss pairing recovery preserves radio data" passed after 0.230 seconds.
+◇ Suite "Bond shield refresh while connected" started.
+◇ Test "live traffic refresh with live session updates an existing verification" started.
+✔ Test "live traffic refresh with live session updates an existing verification" passed after 0.001 seconds.
+◇ Test "successful write ACK refreshes verification and failed write ACK does not" started.
+✔ Test "successful write ACK refreshes verification and failed write ACK does not" passed after 0.001 seconds.
+◇ Test "inbound GATT notifications rate-limit bond refresh to once per 60s" started.
+✔ Test "inbound GATT notifications rate-limit bond refresh to once per 60s" passed after 0.067 seconds.
+◇ Test "pre-handshake connected without session-live does not refresh" started.
+✔ Test "pre-handshake connected without session-live does not refresh" passed after 0.001 seconds.
+◇ Test "stale session-live after phase teardown does not refresh on re-connect" started.
+✔ Test "stale session-live after phase teardown does not refresh on re-connect" passed after 0.154 seconds.
+◇ Test "dead-stack with preserved connected phase does not refresh" started.
+✔ Test "dead-stack with preserved connected phase does not refresh" passed after 0.001 seconds.
+◇ Test "refresh never creates a verification that was cleared" started.
+✔ Test "refresh never creates a verification that was cleared" passed after 0.001 seconds.
+◇ Test "clear then tick and tick then clear both leave nil" started.
+✔ Test "clear then tick and tick then clear both leave nil" passed after 0.001 seconds.
+◇ Test "stale bond still escalates to bondSuspect despite prior live-session refreshes" started.
+✔ Test "stale bond still escalates to bondSuspect despite prior live-session refreshes" passed after 0.002 seconds.
+◇ Test "cross-launch seed after bond refresh is recent not handshake-aged" started.
+✔ Test "cross-launch seed after bond refresh is recent not handshake-aged" passed after 0.005 seconds.
+◇ Test "joint zombie shield does not force fringe grace after preserve failures" started.
+✔ Test "joint zombie shield does not force fringe grace after preserve failures" passed after 0.001 seconds.
+◇ Test "onBondRefreshed fires only when refresh mutates" started.
+✔ Test "onBondRefreshed fires only when refresh mutates" passed after 0.001 seconds.
+◇ Test "forget after bond refresh hop does not resurrect bond keys" started.
+✔ Test "forget after bond refresh hop does not resurrect bond keys" passed after 0.131 seconds.
+◇ Test "epoch gate blocks persist after clear even if shouldPersist was true" started.
+✔ Test "epoch gate blocks persist after clear even if shouldPersist was true" passed after 0.025 seconds.
+✔ Suite "Bond shield refresh while connected" passed after 0.399 seconds.
+◇ Suite "CLIResponse parsing" started.
+◇ Test "Bare integer parses as TX power" started.
+✔ Test "Bare integer parses as TX power" passed after 0.001 seconds.
+◇ Test "ZephCore adaptive power annotation reads the max ceiling" started.
+✔ Test "ZephCore adaptive power annotation reads the max ceiling" passed after 0.001 seconds.
+◇ Test "Radio CSV never parses as TX power" started.
+✔ Test "Radio CSV never parses as TX power" passed after 0.001 seconds.
+◇ Test "Radio CSV parses only for the radio query" started.
+✔ Test "Radio CSV parses only for the radio query" passed after 0.001 seconds.
+◇ Test "Clock reply parses as device time only for the clock query" started.
+✔ Test "Clock reply parses as device time only for the clock query" passed after 0.001 seconds.
+◇ Test "Structured get queries reject replies of the wrong shape" started.
+✔ Test "Structured get queries reject replies of the wrong shape" passed after 0.001 seconds.
+◇ Test "Structured get queries accept their own shape and errors" started.
+✔ Test "Structured get queries accept their own shape and errors" passed after 0.001 seconds.
+◇ Test "Free-form and action commands accept any reply" started.
+✔ Test "Free-form and action commands accept any reply" passed after 0.001 seconds.
+◇ Test "Echoed wire prefix splits into prefix and body" started.
+✔ Test "Echoed wire prefix splits into prefix and body" passed after 0.001 seconds.
+◇ Test "Multi-line body survives prefix splitting" started.
+✔ Test "Multi-line body survives prefix splitting" passed after 0.001 seconds.
+◇ Test "Ordinary reply text is not mistaken for a wire prefix" started.
+✔ Test "Ordinary reply text is not mistaken for a wire prefix" passed after 0.001 seconds.
+◇ Test "clock sync becomes time with the host epoch" started.
+✔ Test "clock sync becomes time with the host epoch" passed after 0.001 seconds.
+◇ Test "clock sync match is case and whitespace insensitive" started.
+◇ Test case passing 1 argument command → "CLOCK SYNC" to "clock sync match is case and whitespace insensitive" started.
+◇ Test case passing 1 argument command → "  clock   sync  " to "clock sync match is case and whitespace insensitive" started.
+◇ Test case passing 1 argument command → "Clock Sync" to "clock sync match is case and whitespace insensitive" started.
+✔ Test "clock sync match is case and whitespace insensitive" with 3 test cases passed after 0.001 seconds.
+◇ Test "other commands are left unchanged" started.
+◇ Test case passing 1 argument command → "clock" to "other commands are left unchanged" started.
+◇ Test case passing 1 argument command → "time 123" to "other commands are left unchanged" started.
+◇ Test case passing 1 argument command → "clock sync extra" to "other commands are left unchanged" started.
+◇ Test case passing 1 argument command → "sync_time" to "other commands are left unchanged" started.
+◇ Test case passing 1 argument command → "st" to "other commands are left unchanged" started.
+✔ Test "other commands are left unchanged" with 5 test cases passed after 0.001 seconds.
+◇ Test "pre epoch dates saturate to zero" started.
+✔ Test "pre epoch dates saturate to zero" passed after 0.001 seconds.
+◇ Test "reboot verbs match" started.
+◇ Test case passing 1 argument command → "reboot" to "reboot verbs match" started.
+◇ Test case passing 1 argument command → "reboot now" to "reboot verbs match" started.
+◇ Test case passing 1 argument command → "Reboot" to "reboot verbs match" started.
+◇ Test case passing 1 argument command → "clkreboot" to "reboot verbs match" started.
+✔ Test "reboot verbs match" with 4 test cases passed after 0.001 seconds.
+◇ Test "power off verbs match" started.
+◇ Test case passing 1 argument command → "poweroff" to "power off verbs match" started.
+◇ Test case passing 1 argument command → "shutdown" to "power off verbs match" started.
+◇ Test case passing 1 argument command → " SHUTDOWN " to "power off verbs match" started.
+✔ Test "power off verbs match" with 3 test cases passed after 0.001 seconds.
+◇ Test "other text does not match" started.
+◇ Test case passing 1 argument command → "rebooted" to "other text does not match" started.
+◇ Test case passing 1 argument command → "poweroffx" to "other text does not match" started.
+◇ Test case passing 1 argument command → "get reboot" to "other text does not match" started.
+◇ Test case passing 1 argument command → "" to "other text does not match" started.
+✔ Test "other text does not match" with 4 test cases passed after 0.001 seconds.
+✔ Suite "CLIResponse parsing" passed after 0.005 seconds.
+◇ Suite "Canonical identity admission" started.
+◇ Test "old queue admission closes before the private key reaches firmware" started.
+✔ Test "old queue admission closes before the private key reaches firmware" passed after 0.121 seconds.
+◇ Test "cancelled import waiter cannot abandon accepted canonical evidence transfer" started.
+✔ Test "cancelled import waiter cannot abandon accepted canonical evidence transfer" passed after 0.126 seconds.
+◇ Test "config import adopts canonical WiFi ownership before later mutation and reconnect" started.
+◇ Test case passing 2 arguments sourceWasPending → false, canonicalWasPending → false to "config import adopts canonical WiFi ownership before later mutation and reconnect" started.
+◇ Test case passing 2 arguments sourceWasPending → false, canonicalWasPending → true to "config import adopts canonical WiFi ownership before later mutation and reconnect" started.
+◇ Test case passing 2 arguments sourceWasPending → true, canonicalWasPending → false to "config import adopts canonical WiFi ownership before later mutation and reconnect" started.
+◇ Test case passing 2 arguments sourceWasPending → true, canonicalWasPending → true to "config import adopts canonical WiFi ownership before later mutation and reconnect" started.
+✔ Test "config import adopts canonical WiFi ownership before later mutation and reconnect" with 4 test cases passed after 0.750 seconds.
+◇ Test "config import continuation and a new queued send use canonical partition" started.
+✔ Test "config import continuation and a new queued send use canonical partition" passed after 0.264 seconds.
+◇ Test "accepted key without SelfInfo cannot merge a later foreign identity" started.
+✔ Test "accepted key without SelfInfo cannot merge a later foreign identity" passed after 0.312 seconds.
+◇ Test "explicit rejected key does not create a pending identity merge" started.
+✔ Test "explicit rejected key does not create a pending identity merge" passed after 0.134 seconds.
+◇ Test "old public config reads and writes close before the private key acknowledgement" started.
+✔ Test "old public config reads and writes close before the private key acknowledgement" passed after 0.153 seconds.
+◇ Test "a public export already reading the old session cannot issue its next command after handoff" started.
+✔ Test "a public export already reading the old session cannot issue its next command after handoff" passed after 0.189 seconds.
+◇ Test "equal revision counters cannot preserve old probe or credential authority" started.
+✔ Test "equal revision counters cannot preserve old probe or credential authority" passed after 0.186 seconds.
+✔ Suite "Canonical identity admission" passed after 2.240 seconds.
+◇ Suite "Canonical identity durability" started.
+◇ Test "failed canonical save cannot leave staged partition or ghost deletion for a later save" started.
+◇ Test case passing 1 argument pendingRxLog → false to "failed canonical save cannot leave staged partition or ghost deletion for a later save" started.
+◇ Test case passing 1 argument pendingRxLog → true to "failed canonical save cannot leave staged partition or ghost deletion for a later save" started.
+✔ Test "failed canonical save cannot leave staged partition or ghost deletion for a later save" with 2 test cases passed after 0.590 seconds.
+◇ Test "accepted canonical effects finish after supersession without borrowing its identity" started.
+◇ Test case passing 2 arguments holdAfterCommit → false, sameRadio → false to "accepted canonical effects finish after supersession without borrowing its identity" started.
+◇ Test case passing 2 arguments holdAfterCommit → false, sameRadio → true to "accepted canonical effects finish after supersession without borrowing its identity" started.
+◇ Test case passing 2 arguments holdAfterCommit → true, sameRadio → false to "accepted canonical effects finish after supersession without borrowing its identity" started.
+◇ Test case passing 2 arguments holdAfterCommit → true, sameRadio → true to "accepted canonical effects finish after supersession without borrowing its identity" started.
+✔ Test "accepted canonical effects finish after supersession without borrowing its identity" with 4 test cases passed after 1.109 seconds.
+◇ Test "identity import with no ghost preserves the current partition and child rows" started.
+✔ Test "identity import with no ghost preserves the current partition and child rows" passed after 0.143 seconds.
+◇ Test "shutdown joins an enqueue already parked in actual persistence" started.
+✔ Test "shutdown joins an enqueue already parked in actual persistence" passed after 0.186 seconds.
+◇ Test "identity import joins an old queue worker held before its atomic attempt bump" started.
+✔ Test "identity import joins an old queue worker held before its atomic attempt bump" passed after 0.233 seconds.
+✔ Suite "Canonical identity durability" passed after 2.264 seconds.
+◇ Suite "Canonical identity captured settlement" started.
+◇ Test "actual held mutation settles its captured sink before canonical admission opens" started.
+◇ Test case passing 2 arguments canonicalSink → false, outcome → .accepted to "actual held mutation settles its captured sink before canonical admission opens" started.
+◇ Test case passing 2 arguments canonicalSink → false, outcome → .rejected to "actual held mutation settles its captured sink before canonical admission opens" started.
+◇ Test case passing 2 arguments canonicalSink → false, outcome → .uncertain to "actual held mutation settles its captured sink before canonical admission opens" started.
+◇ Test case passing 2 arguments canonicalSink → true, outcome → .accepted to "actual held mutation settles its captured sink before canonical admission opens" started.
+◇ Test case passing 2 arguments canonicalSink → true, outcome → .rejected to "actual held mutation settles its captured sink before canonical admission opens" started.
+◇ Test case passing 2 arguments canonicalSink → true, outcome → .uncertain to "actual held mutation settles its captured sink before canonical admission opens" started.
+✔ Test "actual held mutation settles its captured sink before canonical admission opens" with 6 test cases passed after 1.084 seconds.
+◇ Test "actual channel room discovery and cleanup handlers use the canonical partition" started.
+✔ Test "actual channel room discovery and cleanup handlers use the canonical partition" passed after 0.644 seconds.
+◇ Test "parked canonical send hydrates on reconnect while old unsent data stays excluded" started.
+✔ Test "parked canonical send hydrates on reconnect while old unsent data stays excluded" passed after 0.635 seconds.
+◇ Test "two accepted failed imports of the same key do not choose an arbitrary WiFi source row" started.
+✔ Test "two accepted failed imports of the same key do not choose an arbitrary WiFi source row" passed after 0.430 seconds.
+✔ Suite "Canonical identity captured settlement" passed after 2.795 seconds.
+◇ Suite "ChannelFloodScope corrective migration" started.
+◇ Test "Non-nil regionScope with inherit mode is promoted to .specific" started.
+✔ Test "Non-nil regionScope with inherit mode is promoted to .specific" passed after 0.057 seconds.
+◇ Test "Nil regionScope with inherit mode stays at .inherit (corrective)" started.
+✔ Test "Nil regionScope with inherit mode stays at .inherit (corrective)" passed after 0.039 seconds.
+◇ Test "Mixed rows migrate correctly in one pass" started.
+✔ Test "Mixed rows migrate correctly in one pass" passed after 0.048 seconds.
+◇ Test "Migration is idempotent — second run is a no-op" started.
+✔ Test "Migration is idempotent — second run is a no-op" passed after 0.027 seconds.
+◇ Test "Post-migration writes to .allRegions are not clobbered by a re-run" started.
+✔ Test "Post-migration writes to .allRegions are not clobbered by a re-run" passed after 0.053 seconds.
+✔ Suite "ChannelFloodScope corrective migration" passed after 0.227 seconds.
+◇ Suite "ChannelFloodScope storage" started.
+◇ Test "DTO treats .region with empty name as .inherit defensively" started.
+✔ Test "DTO treats .region with empty name as .inherit defensively" passed after 0.001 seconds.
+◇ Test "Channel model default floodScope is .inherit" started.
+✔ Test "Channel model default floodScope is .inherit" passed after 0.036 seconds.
+◇ Test "Channel model persists .allRegions distinctly from .inherit" started.
+✔ Test "Channel model persists .allRegions distinctly from .inherit" passed after 0.037 seconds.
+◇ Test "Channel model persists .region(name)" started.
+✔ Test "Channel model persists .region(name)" passed after 0.040 seconds.
+◇ Test "Codable round-trips all three cases for current envelope format" started.
+✔ Test "Codable round-trips all three cases for current envelope format" passed after 0.001 seconds.
+◇ Test "Legacy envelope (missing mode key, nil regionScope) decodes as .inherit" started.
+✔ Test "Legacy envelope (missing mode key, nil regionScope) decodes as .inherit" passed after 0.001 seconds.
+◇ Test "Legacy envelope (missing mode key, named regionScope) decodes as .region" started.
+✔ Test "Legacy envelope (missing mode key, named regionScope) decodes as .region" passed after 0.001 seconds.
+◇ Test "Legacy envelope omitting notificationLevel key decodes as .all" started.
+✔ Test "Legacy envelope omitting notificationLevel key decodes as .all" passed after 0.001 seconds.
+◇ Test "Legacy envelope omitting unreadMentionCount key decodes as 0" started.
+✔ Test "Legacy envelope omitting unreadMentionCount key decodes as 0" passed after 0.001 seconds.
+◇ Test "Legacy envelope omitting isPinned and isFavorite decodes as false" started.
+✔ Test "Legacy envelope omitting isPinned and isFavorite decodes as false" passed after 0.001 seconds.
+◇ Test "setChannelFloodScope updates existing channel atomically" started.
+✔ Test "setChannelFloodScope updates existing channel atomically" passed after 0.064 seconds.
+✔ Suite "ChannelFloodScope storage" passed after 0.184 seconds.
+◇ Suite "Channel message flood scope" started.
+◇ Test "Notification reply restores the originating channel region before sending" started.
+✔ Test "Notification reply restores the originating channel region before sending" passed after 0.048 seconds.
+◇ Test "Channel send paths apply the current stored region before sending" started.
+◇ Test case passing 1 argument path → .inline to "Channel send paths apply the current stored region before sending" started.
+◇ Test case passing 1 argument path → .pending to "Channel send paths apply the current stored region before sending" started.
+◇ Test case passing 1 argument path → .resend to "Channel send paths apply the current stored region before sending" started.
+✔ Test "Channel send paths apply the current stored region before sending" with 3 test cases passed after 0.236 seconds.
+◇ Test "Inherited scope clears the override without writing the cached default" started.
+✔ Test "Inherited scope clears the override without writing the cached default" passed after 0.146 seconds.
+◇ Test "Explicit Unscoped uses only supported firmware commands" started.
+◇ Test case passing 1 argument firmwareVersion → 7 to "Explicit Unscoped uses only supported firmware commands" started.
+◇ Test case passing 1 argument firmwareVersion → 8 to "Explicit Unscoped uses only supported firmware commands" started.
+◇ Test case passing 1 argument firmwareVersion → 11 to "Explicit Unscoped uses only supported firmware commands" started.
+◇ Test case passing 1 argument firmwareVersion → 12 to "Explicit Unscoped uses only supported firmware commands" started.
+✔ Test "Explicit Unscoped uses only supported firmware commands" with 4 test cases passed after 0.468 seconds.
+◇ Test "Ordinary sends on firmware without scope support omit scope commands" started.
+✔ Test "Ordinary sends on firmware without scope support omit scope commands" passed after 0.098 seconds.
+◇ Test "Rejected scope prevents transmission and marks the outgoing message failed" started.
+✔ Test "Rejected scope prevents transmission and marks the outgoing message failed" passed after 0.084 seconds.
+◇ Test "Pool retries reapply the current stored region before every attempt" started.
+✔ Test "Pool retries reapply the current stored region before every attempt" passed after 0.081 seconds.
+◇ Test "Explicit region send restores the baseline before the next contact command" started.
+✔ Test "Explicit region send restores the baseline before the next contact command" passed after 0.036 seconds.
+✔ Suite "Channel message flood scope" passed after 1.230 seconds.
+◇ Suite "ChannelRXCorrelation" started.
+◇ Test "keeps the 0x88 whose body matches the message key" started.
+✔ Test "keeps the 0x88 whose body matches the message key" passed after 0.001 seconds.
+◇ Test "sorts matches by receivedAt ascending" started.
+✔ Test "sorts matches by receivedAt ascending" passed after 0.001 seconds.
+◇ Test "drops entries without decodedText" started.
+✔ Test "drops entries without decodedText" passed after 0.001 seconds.
+◇ Test "nil key matches nothing" started.
+✔ Test "nil key matches nothing" passed after 0.001 seconds.
+◇ Test "matches when decoded sender has trailing space" started.
+✔ Test "matches when decoded sender has trailing space" passed after 0.001 seconds.
+✔ Suite "ChannelRXCorrelation" passed after 0.003 seconds.
+◇ Suite "Channel resend repeats"
