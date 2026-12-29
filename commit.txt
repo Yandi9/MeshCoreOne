@@ -1,0 +1,1 @@
+6d39293dd18189a2c44872c0b2e5aec8266c4f2b Leave the CarPlay notification option out on macOS, which has none
