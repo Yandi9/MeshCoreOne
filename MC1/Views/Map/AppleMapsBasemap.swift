@@ -84,6 +84,8 @@ final class AppleMapsBasemap {
   private static let maximumMarginFraction: CGFloat = 0.4
   /// The legal link and logo are the only views this small in a map with no annotations or controls.
   private static let maximumLegalLinkHeight: CGFloat = 44
+  /// Extra room around the legal link for a finger, because its text is only about 11 points high.
+  private static let legalLinkTouchSlop: CGFloat = 8
 
   let mapView = MKMapView()
 
@@ -170,26 +172,24 @@ final class AppleMapsBasemap {
     return UIEdgeInsets(top: vertical, left: horizontal, bottom: vertical, right: horizontal)
   }
 
-  /// Apple's legal link under `point`, the one part of the basemap that takes touches.
-  func legalLink(at point: CGPoint, in host: UIView, with event: UIEvent?) -> UIView? {
-    guard let hitView = mapView.hitTest(host.convert(point, to: mapView), with: event),
-          hitView !== mapView,
-          hitView.bounds.height <= Self.maximumLegalLinkHeight,
-          hitView.bounds.width < mapView.bounds.width / 2 else { return nil }
-    return hitView
+  /// Apple's legal link. MapKit has no API for it, so this goes by size: only the link and Apple's logo
+  /// are this small in a map without annotations or controls, and the link is the lower of the two.
+  var legalLink: UIView? {
+    mapView.subviews
+      .filter { view in
+        !view.isHidden && view.bounds.width > 1 && view.bounds.height > 1
+          && view.bounds.height <= Self.maximumLegalLinkHeight && view.bounds.width < mapView.bounds.width / 2
+      }
+      .min { $0.bounds.height < $1.bounds.height }
   }
 
-  /// Apple's legal link. MapKit has no API for it, so this looks for the view that a tap would reach.
-  func legalLink(in host: UIView) -> UIView? {
-    var views = mapView.subviews
-    while let view = views.popLast() {
-      let center = view.convert(CGPoint(x: view.bounds.midX, y: view.bounds.midY), to: host)
-      if let link = legalLink(at: center, in: host, with: nil) {
-        return link
-      }
-      views += view.subviews
-    }
-    return nil
+  /// The part of Apple's map to send a touch to when `point` is on the legal link, the one place where the
+  /// basemap takes touches. The link does not take them itself; MapKit's own map handles the tap.
+  func legalLinkTarget(at point: CGPoint, in host: UIView, with event: UIEvent?) -> UIView? {
+    guard let legalLink else { return nil }
+    let slop = Self.legalLinkTouchSlop
+    guard legalLink.bounds.insetBy(dx: -slop, dy: -slop).contains(host.convert(point, to: legalLink)) else { return nil }
+    return mapView.hitTest(host.convert(point, to: mapView), with: event)
   }
 
   // MARK: - Camera

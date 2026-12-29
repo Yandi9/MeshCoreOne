@@ -27,8 +27,8 @@ extension MC1MapView {
 
     override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
       var hitView = super.hitTest(point, with: event)
-      if hitView != nil, let legalLink = appleBasemap?.legalLink(at: point, in: self, with: event) {
-        hitView = legalLink
+      if hitView != nil, let target = appleBasemap?.legalLinkTarget(at: point, in: self, with: event) {
+        hitView = target
       }
       if hitView != nil, let event, event.type != .hover {
         onUserActivity?()
@@ -40,7 +40,7 @@ extension MC1MapView {
     /// time. Its legal link takes the place of MapLibre's credits button, which is hidden while Apple's map shows.
     override func accessibilityElement(at index: Int) -> Any? {
       let element = super.accessibilityElement(at: index)
-      guard element as? UIView === attributionButton, let legalLink = appleBasemap?.legalLink(in: self) else {
+      guard element as? UIView === attributionButton, let legalLink = appleBasemap?.legalLink else {
         return element
       }
       legalLink.isAccessibilityElement = true
@@ -52,7 +52,7 @@ extension MC1MapView {
     }
 
     override func index(ofAccessibilityElement element: Any) -> Int {
-      guard let view = element as? UIView, view === appleBasemap?.legalLink(in: self) else {
+      guard let view = element as? UIView, view === appleBasemap?.legalLink else {
         return super.index(ofAccessibilityElement: element)
       }
       return super.index(ofAccessibilityElement: attributionButton)

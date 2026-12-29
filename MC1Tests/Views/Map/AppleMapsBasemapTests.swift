@@ -147,9 +147,9 @@ struct AppleMapsBasemapTests {
     let mapView = host.mapView
     let basemap = try #require(host.coordinator.appleBasemap)
     try await waitUntil(timeout: Self.settleTimeout, "MapKit shows its legal link") {
-      basemap.legalLink(in: mapView) != nil
+      basemap.legalLink != nil
     }
-    let link = try #require(basemap.legalLink(in: mapView))
+    let link = try #require(basemap.legalLink)
 
     let frame = link.convert(link.bounds, to: mapView)
     let uncovered = CGRect(
@@ -157,7 +157,13 @@ struct AppleMapsBasemapTests {
       height: mapView.bounds.height - mapView.safeAreaInsets.bottom - clearance
     )
     #expect(uncovered.insetBy(dx: -0.5, dy: -0.5).contains(frame), "legal link at \(frame), uncovered \(uncovered)")
-    #expect(mapView.hitTest(CGPoint(x: frame.midX, y: frame.midY), with: nil) === link)
+    // MapKit opens the link from a tap on its map, so the touch has to get past MapLibre to reach it.
+    let target = try #require(mapView.hitTest(CGPoint(x: frame.midX, y: frame.midY), with: nil))
+    #expect(target.isDescendant(of: basemap.mapView))
+    let elsewhere = try #require(mapView.hitTest(CGPoint(x: mapView.bounds.midX, y: mapView.bounds.midY), with: nil))
+    #expect(!elsewhere.isDescendant(of: basemap.mapView))
+    let logo = CGPoint(x: frame.minX - 40, y: frame.midY)
+    #expect(mapView.hitTest(logo, with: nil)?.isDescendant(of: basemap.mapView) == false)
 
     let elements = (0..<mapView.accessibilityElementCount()).map { mapView.accessibilityElement(at: $0) as? UIView }
     #expect(elements.compactMap(\.self).filter { $0.isDescendant(of: basemap.mapView) } == [link])
