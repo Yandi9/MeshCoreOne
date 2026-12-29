@@ -19,3 +19,4 @@ Screen 2 power state set to on
 enabled 1
 16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
 16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
+16945	0	com.apple.carkitd 18264	0	com.apple.CarPlayApp 
