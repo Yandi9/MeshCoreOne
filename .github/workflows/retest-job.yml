@@ -1,0 +1,31 @@
+name: Retest job
+
+# Lives only on the ci/build-check branch of this fork. See ci/retest.sh.
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  app:
+    name: carplay-retest
+    runs-on: xcode-27
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Check
+        continue-on-error: true
+        run: ci/retest.sh
+      - name: Save the logs
+        if: "!cancelled()"
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/logs"; cd "$RUNNER_TEMP/logs"
+          find . -size +20M -delete
+          git -C "$RUNNER_TEMP/shared" log -1 --format='%H %s' > commit.txt
+          git init -q -b "ci/results-carplay-retest" . && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -q -m "carplay-retest ${GITHUB_RUN_ID}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" "ci/results-carplay-retest"
