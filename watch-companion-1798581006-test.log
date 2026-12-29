@@ -1,0 +1,553 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project MC1.xcodeproj -scheme MC1 -destination "platform=iOS Simulator,id=E0512A00-C77B-4564-9BF2-EE24E6EBFC23" -derivedDataPath /Users/runner/work/_temp/derived-watch-companion -clonedSourcePackagesDirPath /Users/runner/work/_temp/packages "-only-testing:MC1Tests/AppStateWatchConversationTests" "-only-testing:MC1Tests/AppStateWatchSyncTests" "-only-testing:MC1Tests/SendMessageIntentTests" "-only-testing:MC1Tests/WatchSyncServiceTests" "-only-testing:MC1Tests/WatchlistNavigationLifetimeTests" "-only-testing:MC1Tests/WatchlistPresentationTests" "-only-testing:MC1Tests/WatchlistRefreshCoordinatorTests" -parallel-testing-enabled NO -collect-test-diagnostics never
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  SymbolKit: https://github.com/swiftlang/swift-docc-symbolkit @ 1.0.0
+  MeshCore: /Users/runner/work/_temp/shared/MeshCore
+  swiftui-messaging-ui: https://github.com/MeshCore-One/swiftui-messaging-ui @ c2d2698
+  swift-collections: https://github.com/apple/swift-collections @ 1.7.8
+  SwiftDocCPlugin: https://github.com/apple/swift-docc-plugin @ 1.5.0
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.8.1
+  WithPrerender: https://github.com/FluidGroup/swift-with-prerender @ 1.1.0
+  RubberBanding: https://github.com/FluidGroup/swift-rubber-banding @ 1.0.0
+  MC1Services: /Users/runner/work/_temp/shared/MC1Services
+  Emojibase: https://github.com/matrix-org/emojibase-bindings @ 1.5.0
+  MapLibre Native: https://github.com/maplibre/maplibre-gl-native-distribution @ 7.1.0
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 5.0.0
+
+2026-12-29 21:54:46.678 xcodebuild[22932:65616] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 21:55:22.336753+0000 MC1[27043:79949] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-29 21:55:22.754218+0000 MC1[27043:79949] [WC] WCSession is not paired
+2026-12-29 21:55:22.768955+0000 MC1[27043:79949] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-29 21:55:22.769344+0000 MC1[27043:79949] [WC] WCSession is not paired
+2026-12-29 21:55:22.770086+0000 MC1[27043:79949] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-29 21:55:22.770480+0000 MC1[27043:79949] [WC] WCSession is not paired
+2026-12-29 21:55:22.770742+0000 MC1[27043:79949] [WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2026-12-29 21:55:22.772677+0000 MC1[27043:79949] [WC] WCSession is not paired
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-29 21:55:23.553533+0000 MC1[27043:78286] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 21:55:24.395901+0000 MC1[27043:78286] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 21:55:24.439765+0000 MC1[27043:78286] [error] building pipeline primitive_color-fia10ca4feba4 took 0.886609 seconds
+2026-12-29 21:55:24.544701+0000 MC1[27043:78286] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-29 21:55:24.555673+0000 MC1[27043:78286] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 21:55:24.562281+0000 MC1[27043:78286] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 21:55:24.692395+0000 MC1[27043:78286] [toolbar-resume] [DBG-toolbar-resume] source=becameActive tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 21:55:24.693486+0000 MC1[27043:78286] [toolbar-resume] [DBG-toolbar-resume] source=scenePhase scene=inactive->active tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 21:55:24.727481+0000 MC1[27043:78286] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 21:55:24.820826+0000 MC1[27043:78286] [ConnectionManager] Activating ConnectionManager - connectionIntent: none, lastConnectedDeviceID: none, connectionState: disconnected, bleState: notActivated
+2026-12-29 21:55:24.864747+0000 MC1[27043:79948] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:55:24.936708+0000 MC1[27043:78286] [LocationService] Location authorization changed: 0
+2026-12-29 21:55:24.959232+0000 MC1[27043:78286] [ConnectionManager] [BLE] Lifecycle transition: becoming active, transport: none, connectionIntent: none, connectionState: disconnected
+2026-12-29 21:55:24.969972+0000 MC1[27043:79948] [BLEStateMachine] [BLE] App became active, phase: idle
+2026-12-29 21:55:24.989244+0000 MC1[27043:78286] [ConnectionManager] [BLE] Lifecycle transition complete: active health check finished, connectionState: disconnected, bleState: notActivated, blePhase: idle
+2026-12-29 21:55:24.997204+0000 MC1[27043:79946] [RadioIDMigration] radioID migration complete: 0 devices, 0 dedup keys backfilled
+2026-12-29 21:55:25.127247+0000 MC1[27043:78286] [OfflineMapService] Failed to exclude offline database from backup: The file “cache.db” doesn’t exist.
+2026-12-29 21:55:25.136656+0000 MC1[27043:78286] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 21:55:25.146242+0000 MC1[27043:78286] [Store] [IAP] ownedThemeIDs count=0
+2026-12-29 21:55:25.159940+0000 MC1[27043:80071] [ChannelFloodScopeMigration] channel flood-scope migration complete: 0 rows promoted to .specific
+2026-12-29 21:55:25.175318+0000 MC1[27043:79946] [RepeaterUnreadMigration] repeater unread migration complete: 0 contacts, 0 sessions cleared
+2026-12-29 21:55:25.183318+0000 MC1[27043:79946] [ChatPinMigration] chat pin migration complete: 0 favorites pinned
+2026-12-29 21:55:25.317347+0000 MC1[27043:79947] [SortDateBackfillMigration] sortDate backfill complete: 0 messages backfilled
+2026-12-29 21:55:25.360877+0000 MC1[27043:79946] [SortDateResetMigration] sortDate reset complete: 0 messages re-normalized to createdAt
+2026-12-29 21:55:31.528654+0000 MC1[27043:78286] [Store] [IAP] load failed: 0 products returned for 7 IDs
+Test Suite 'Selected tests' started at 2026-12-29 21:55:34.486.
+Test Suite 'MC1Tests.xctest' started at 2026-12-29 21:55:34.491.
+Test Suite 'MC1Tests.xctest' passed at 2026-12-29 21:55:34.492.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 21:55:34.493.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite "Watch conversations from AppState" started.
+◇ Test "gives the newest messages, oldest first, without the reactions the iPhone hides" started.
+2026-12-29 21:55:34.722887+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:55:34.728950+0000 MC1[27043:80076] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "gives the newest messages, oldest first, without the reactions the iPhone hides" passed after 0.379 seconds.
+◇ Test "gives a channel's and a room's messages" started.
+2026-12-29 21:55:35.028576+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:55:35.048713+0000 MC1[27043:80076] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "gives a channel's and a room's messages" passed after 0.185 seconds.
+◇ Test "a blocked, deleted, or foreign conversation stays closed" started.
+2026-12-29 21:55:35.214034+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:55:35.260077+0000 MC1[27043:79947] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a blocked, deleted, or foreign conversation stays closed" passed after 0.078 seconds.
+◇ Test "a slot that another channel took is not the channel the watch had open" started.
+2026-12-29 21:55:35.284949+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:55:35.285653+0000 MC1[27043:79947] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a slot that another channel took is not the channel the watch had open" passed after 0.044 seconds.
+◇ Test "messages of the next channel in a slot are never shown as the last one's" started.
+2026-12-29 21:55:35.331672+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:55:35.332097+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "messages of the next channel in a slot are never shown as the last one's" passed after 4.312 seconds.
+◇ Test "a conversation counts as read only up to its newest message" started.
+2026-12-29 21:55:39.649802+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:55:39.650251+0000 MC1[27043:79949] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a conversation counts as read only up to its newest message" passed after 120.918 seconds.
+◇ Test "a message goes through the send queue under its own id, and only once" started.
+2026-12-29 21:57:40.600324+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:40.603097+0000 MC1[27043:79949] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:40.777360+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=disconnected
+2026-12-29 21:57:40.799086+0000 MC1[27043:79946] [ChatSendQueueService] DM drain transient messageID=86C7932F-549A-4FBB-81CE-50902AF77FF5 error=notConnected
+✔ Test "a message goes through the send queue under its own id, and only once" passed after 0.315 seconds.
+◇ Test "without a radio nothing is stored, and trying again later works" started.
+2026-12-29 21:57:40.864968+0000 MC1[27043:90910] [ChatSendQueueService] DM drain cancelled mid-wait for 86C7932F-549A-4FBB-81CE-50902AF77FF5; requeueing
+2026-12-29 21:57:40.879916+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:41.771331+0000 MC1[27043:90901] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:41.775709+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=disconnected
+2026-12-29 21:57:41.779752+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=connecting
+2026-12-29 21:57:41.780486+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=connected
+2026-12-29 21:57:42.588977+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+✔ Test "without a radio nothing is stored, and trying again later works" passed after 1.731 seconds.
+◇ Test "refuses what cannot be sent and says why" started.
+2026-12-29 21:57:42.598988+0000 MC1[27043:90901] [ChatSendQueueService] DM drain transient messageID=BE79DE64-301F-47DC-9003-516C160CBB03 error=notConnected
+2026-12-29 21:57:42.611687+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:42.748677+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:42.749781+0000 MC1[27043:79946] [ChatSendQueueService] DM drain cancelled mid-wait for BE79DE64-301F-47DC-9003-516C160CBB03; requeueing
+✔ Test "refuses what cannot be sent and says why" passed after 0.166 seconds.
+◇ Test "offers a reply with the user's plain quick messages" started.
+2026-12-29 21:57:42.776648+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:42.832363+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "offers a reply with the user's plain quick messages" passed after 0.091 seconds.
+◇ Test "a message for a channel never goes out on the one that took its slot" started.
+2026-12-29 21:57:42.868276+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:42.995260+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:42.998043+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=disconnected
+2026-12-29 21:57:43.000817+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+✔ Test "a message for a channel never goes out on the one that took its slot" passed after 0.226 seconds.
+◇ Test "a message this iPhone took does not go out again after it was cleared from the chat" started.
+2026-12-29 21:57:43.101712+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.101933+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:43.132553+0000 MC1[27043:79929] [ChatSendQueueService] channel drain abandoned messageID=A66AD963-1694-4F3A-A668-0164274149D4 reason=PendingSendGone
+✔ Test "a message this iPhone took does not go out again after it was cleared from the chat" passed after 0.051 seconds.
+◇ Test "a message that is stored counts as taken even without a record" started.
+2026-12-29 21:57:43.178402+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.178676+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a message that is stored counts as taken even without a record" passed after 0.027 seconds.
+◇ Test "the record of taken messages forgets old ones" started.
+2026-12-29 21:57:43.340447+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+✔ Test "the record of taken messages forgets old ones" passed after 0.021 seconds.
+◇ Test "when the store cannot tell, the answer does not claim that the message is unsent" started.
+2026-12-29 21:57:43.365202+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.408784+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "when the store cannot tell, the answer does not claim that the message is unsent" passed after 0.073 seconds.
+✔ Suite "Watch conversations from AppState" passed after 128.799 seconds.
+◇ Suite "Watch snapshot from AppState" started.
+◇ Test "shows the Chats list's rows in its order" started.
+2026-12-29 21:57:43.423427+0000 MC1[27043:88589] [ChatSendQueueService] DM drain transient messageID=DE80120B-DE43-4C57-8D22-94F72715AD5B error=notConnected
+2026-12-29 21:57:43.436611+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.491098+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:43.495535+0000 MC1[27043:79946] [ChatSendQueueService] DM drain cancelled mid-wait for DE80120B-DE43-4C57-8D22-94F72715AD5B; requeueing
+✔ Test "shows the Chats list's rows in its order" passed after 0.091 seconds.
+◇ Test "shows a radio as connected only once it takes messages" started.
+◇ Test case passing 2 arguments state → .disconnected, shown → .disconnected to "shows a radio as connected only once it takes messages" started.
+2026-12-29 21:57:43.531428+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.531893+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=disconnected
+2026-12-29 21:57:43.575504+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+​◇ Test case passing 2 arguments state → .connecting, shown → .connecting to "shows a radio as connected only once it takes messages" started.
+2026-12-29 21:57:43.592937+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.593121+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=connecting
+2026-12-29 21:57:43.593744+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+​◇ Test case passing 2 arguments state → .connected, shown → .connecting to "shows a radio as connected only once it takes messages" started.
+2026-12-29 21:57:43.672584+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.672733+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=connected
+2026-12-29 21:57:43.673450+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+​◇ Test case passing 2 arguments state → .syncing, shown → .connected to "shows a radio as connected only once it takes messages" started.
+2026-12-29 21:57:43.779933+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.780309+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=syncing
+2026-12-29 21:57:43.783044+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+​◇ Test case passing 2 arguments state → .ready, shown → .connected to "shows a radio as connected only once it takes messages" started.
+2026-12-29 21:57:43.936719+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:43.936922+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:44.003707+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+​✔ Test "shows a radio as connected only once it takes messages" with 5 test cases passed after 0.494 seconds.
+◇ Test "a switch of radio during the reads never mixes two radios" started.
+2026-12-29 21:57:44.025234+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:44.415240+0000 MC1[27043:90901] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a switch of radio during the reads never mixes two radios" passed after 1.188 seconds.
+◇ Test "changes in the background reach the watch although the view versions wait" started.
+2026-12-29 21:57:45.213626+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:45.218148+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:45.224542+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:45.238138+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 1 conversations
+2026-12-29 21:57:45.252141+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "changes in the background reach the watch although the view versions wait" passed after 0.070 seconds.
+◇ Test "a rename of the radio and its loss reach the watch" started.
+2026-12-29 21:57:45.282762+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:45.286202+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:45.319164+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:45.376190+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:45.386697+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=disconnected
+2026-12-29 21:57:45.441466+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "a rename of the radio and its loss reach the watch" passed after 0.188 seconds.
+◇ Test "putting the phone away sends the list as it is" started.
+2026-12-29 21:57:45.471417+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:45.474599+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:45.476479+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:45.489262+0000 MC1[27043:78286] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=ready hasDevice=true clientRepeat=false
+2026-12-29 21:57:45.491949+0000 MC1[27043:78286] [ConnectionManager] [BLE] Lifecycle transition: entering background, transport: none, connectionIntent: none, connectionState: ready
+2026-12-29 21:57:45.492799+0000 MC1[27043:79949] [BLEStateMachine] [BLE] App entered background: cancelled auto-reconnect timeout
+2026-12-29 21:57:45.493926+0000 MC1[27043:78286] [ConnectionManager] [BLE] Lifecycle transition complete: backgrounded, bleState: notActivated, blePhase: idle
+2026-12-29 21:57:45.494694+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 1 conversations
+✔ Test "putting the phone away sends the list as it is" passed after 0.050 seconds.
+✔ Suite "Watch snapshot from AppState" passed after 2.083 seconds.
+◇ Suite SendMessageIntentTests started.
+◇ Test "ready routes to headless queue" started.
+✔ Test "ready routes to headless queue" passed after 0.001 seconds.
+◇ Test "syncing routes to queue after sync" started.
+✔ Test "syncing routes to queue after sync" passed after 0.001 seconds.
+◇ Test "transient routes to foreground escalation" started.
+◇ Test case passing 1 argument state → .connected to "transient routes to foreground escalation" started.
+​◇ Test case passing 1 argument state → .connecting to "transient routes to foreground escalation" started.
+​✔ Test "transient routes to foreground escalation" with 2 test cases passed after 0.001 seconds.
+◇ Test "disconnected routes to not connected" started.
+✔ Test "disconnected routes to not connected" passed after 0.001 seconds.
+◇ Test "restorable radio foreground escalates never throws" started.
+✔ Test "restorable radio foreground escalates never throws" passed after 0.001 seconds.
+◇ Test "never connected surfaces not connected" started.
+✔ Test "never connected surfaces not connected" passed after 0.001 seconds.
+◇ Test "repeater DM rejected" started.
+✔ Test "repeater DM rejected" passed after 0.015 seconds.
+◇ Test "room DM rejected" started.
+✔ Test "room DM rejected" passed after 0.001 seconds.
+◇ Test "chat DM accepted" started.
+✔ Test "chat DM accepted" passed after 0.001 seconds.
+◇ Test "overlong channel message rejected" started.
+✔ Test "overlong channel message rejected" passed after 0.001 seconds.
+◇ Test "channel message at limit accepted" started.
+✔ Test "channel message at limit accepted" passed after 0.153 seconds.
+◇ Test "channel message fitting total but exceeding node name budget rejected" started.
+✔ Test "channel message fitting total but exceeding node name budget rejected" passed after 0.001 seconds.
+◇ Test "valid over-text-limit v4 MCOimg channel message passes when channel data supported" started.
+✔ Test "valid over-text-limit v4 MCOimg channel message passes when channel data supported" passed after 0.008 seconds.
+◇ Test "meshseq channel validation enforces firmware and byte limits" started.
+✔ Test "meshseq channel validation enforces firmware and byte limits" passed after 0.014 seconds.
+◇ Test "ready channel enqueues MeshSeq on v11 and falls back to groupText on legacy firmware" started.
+2026-12-29 21:57:45.845382+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:45.845645+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:45.978930+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:45.979317+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "ready channel enqueues MeshSeq on v11 and falls back to groupText on legacy firmware" passed after 0.172 seconds.
+◇ Test "service errors rewrap to localized intent error" started.
+✔ Test "service errors rewrap to localized intent error" passed after 0.009 seconds.
+◇ Test "channel service errors bucket into intent errors" started.
+✔ Test "channel service errors bucket into intent errors" passed after 0.300 seconds.
+◇ Test "send write failures map to send failed not not connected" started.
+✔ Test "send write failures map to send failed not not connected" passed after 0.019 seconds.
+◇ Test "ready DM enqueues pending send" started.
+2026-12-29 21:57:46.344572+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.344842+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "ready DM enqueues pending send" passed after 0.083 seconds.
+◇ Test "ready send bumps conversations version so the list refreshes" started.
+2026-12-29 21:57:46.404764+0000 MC1[27043:90910] [ChatSendQueueService] DM drain transient messageID=E0BF61AE-B96B-42A4-959F-B043974CBF20 error=notConnected
+2026-12-29 21:57:46.424496+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.424729+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "ready send bumps conversations version so the list refreshes" passed after 0.048 seconds.
+◇ Test "must foreground does not bump conversations version" started.
+2026-12-29 21:57:46.453820+0000 MC1[27043:79929] [ChatSendQueueService] DM drain transient messageID=A7D05846-9E85-446E-BBC6-D96B0FB8A7DD error=notConnected
+✔ Test "must foreground does not bump conversations version" passed after 0.010 seconds.
+◇ Test "ready channel enqueues pending send" started.
+2026-12-29 21:57:46.483293+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.483551+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "ready channel enqueues pending send" passed after 0.043 seconds.
+◇ Test "a channel whose slot was taken over is refused and nothing stays behind" started.
+2026-12-29 21:57:46.524183+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.524421+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a channel whose slot was taken over is refused and nothing stays behind" passed after 0.109 seconds.
+◇ Test "a channel whose slot was emptied is refused and nothing stays behind" started.
+2026-12-29 21:57:46.637403+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.637686+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a channel whose slot was emptied is refused and nothing stays behind" passed after 0.033 seconds.
+◇ Test "ready channel enqueues over-text-limit v4 MCOimg when firmware supports channel data" started.
+2026-12-29 21:57:46.674167+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.674408+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "ready channel enqueues over-text-limit v4 MCOimg when firmware supports channel data" passed after 0.036 seconds.
+◇ Test "ready channel rejects v4 MCOimg on legacy firmware without writing pending send" started.
+2026-12-29 21:57:46.704404+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.739897+0000 MC1[27043:79949] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "ready channel rejects v4 MCOimg on legacy firmware without writing pending send" passed after 0.062 seconds.
+◇ Test "channel message revalidated against live node name at send time" started.
+2026-12-29 21:57:46.772143+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:46.947560+0000 MC1[27043:79949] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "channel message revalidated against live node name at send time" passed after 0.204 seconds.
+◇ Test "enqueue failure retains one failed Message and reports send failed" started.
+◇ Test case passing 1 argument isChannel → false to "enqueue failure retains one failed Message and reports send failed" started.
+2026-12-29 21:57:46.977240+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:47.093798+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:47.111064+0000 MC1[27043:78286] [ChatSendQueueService] Persisting envelope failed: Error Domain=NSCocoaErrorDomain Code=512 "The file couldn’t be saved."
+​◇ Test case passing 1 argument isChannel → true to "enqueue failure retains one failed Message and reports send failed" started.
+2026-12-29 21:57:47.163428+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:47.365884+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:47.371358+0000 MC1[27043:78286] [ChatSendQueueService] Persisting envelope failed: Error Domain=NSCocoaErrorDomain Code=512 "The file couldn’t be saved."
+​✔ Test "enqueue failure retains one failed Message and reports send failed" with 2 test cases passed after 0.426 seconds.
+◇ Test "syncing enqueues pending send" started.
+2026-12-29 21:57:47.406486+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=syncing
+2026-12-29 21:57:47.488109+0000 MC1[27043:79949] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "syncing enqueues pending send" passed after 0.118 seconds.
+◇ Test "services nil after classify routes to foreground not A silent enqueue" started.
+2026-12-29 21:57:47.504120+0000 MC1[27043:79929] [ChatSendQueueService] DM drain transient messageID=89433876-1025-4735-BDA7-778FEC1F9D35 error=notConnected
+2026-12-29 21:57:47.529345+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+✔ Test "services nil after classify routes to foreground not A silent enqueue" passed after 0.156 seconds.
+◇ Test "recipient from another radio routes to foreground not A cross radio enqueue" started.
+2026-12-29 21:57:47.684739+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=ready
+2026-12-29 21:57:47.685487+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "recipient from another radio routes to foreground not A cross radio enqueue" passed after 0.338 seconds.
+◇ Test "connected without services never enqueues" started.
+2026-12-29 21:57:48.004912+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=connected
+✔ Test "connected without services never enqueues" passed after 0.011 seconds.
+◇ Test "supported modes is background and dynamic foreground" started.
+✔ Test "supported modes is background and dynamic foreground" passed after 0.008 seconds.
+✔ Suite SendMessageIntentTests passed after 2.509 seconds.
+◇ Suite "WatchSyncService" started.
+◇ Test "nothing is read or sent until a watch has the app" started.
+✔ Test "nothing is read or sent until a watch has the app" passed after 0.054 seconds.
+◇ Test "the first change goes out at once and later ones as one send after the pause" started.
+2026-12-29 21:57:48.859096+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:48.925855+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "the first change goes out at once and later ones as one send after the pause" passed after 0.067 seconds.
+◇ Test "an open watch app hears of changes sooner" started.
+2026-12-29 21:57:48.926507+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:48.926912+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "an open watch app hears of changes sooner" passed after 0.001 seconds.
+◇ Test "publishing now cuts the pause short" started.
+2026-12-29 21:57:48.927879+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:48.940776+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:48.941656+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "publishing now cuts the pause short" passed after 0.305 seconds.
+◇ Test "unchanged content is not sent twice, and an unreadable store sends nothing" started.
+2026-12-29 21:57:49.233520+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:49.249469+0000 MC1[27043:78286] [WatchSyncService] Failed to publish watch snapshot: The file couldn’t be opened.
+✔ Test "unchanged content is not sent twice, and an unreadable store sends nothing" passed after 0.018 seconds.
+◇ Test "a snapshot request is answered with the data as it is now" started.
+✔ Test "a snapshot request is answered with the data as it is now" passed after 0.001 seconds.
+◇ Test "a passing state told to the watch is corrected even when it matches the last context" started.
+2026-12-29 21:57:49.253632+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:49.370073+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "a passing state told to the watch is corrected even when it matches the last context" passed after 0.117 seconds.
+◇ Test "a request that cannot be answered gets an empty reply instead of silence" started.
+2026-12-29 21:57:49.372778+0000 MC1[27043:78286] [WatchSyncService] Failed to answer the watch: The file couldn’t be opened.
+✔ Test "a request that cannot be answered gets an empty reply instead of silence" passed after 0.001 seconds.
+◇ Test "the open conversation is pushed again only when it changed" started.
+2026-12-29 21:57:49.374200+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "the open conversation is pushed again only when it changed" passed after 0.040 seconds.
+◇ Test "nothing is pushed to a closed watch app or before it asked" started.
+2026-12-29 21:57:49.438227+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "nothing is pushed to a closed watch app or before it asked" passed after 0.036 seconds.
+◇ Test "a conversation that is gone is taken off the watch, one that could not be read is not" started.
+2026-12-29 21:57:49.451675+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+2026-12-29 21:57:49.452081+0000 MC1[27043:78286] [WatchSyncService] Failed to answer the watch: The file couldn’t be opened.
+2026-12-29 21:57:49.452231+0000 MC1[27043:78286] [WatchSyncService] Failed to publish watch snapshot: The file couldn’t be opened.
+2026-12-29 21:57:49.452313+0000 MC1[27043:78286] [WatchSyncService] Failed to push a conversation to the watch: The file couldn’t be opened.
+✔ Test "a conversation that is gone is taken off the watch, one that could not be read is not" passed after 0.001 seconds.
+◇ Test "marking read is passed on" started.
+✔ Test "marking read is passed on" passed after 0.001 seconds.
+◇ Test "a send repeated while the first is being stored joins it" started.
+2026-12-29 21:57:49.465879+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "a send repeated while the first is being stored joins it" passed after 0.028 seconds.
+◇ Test "a send that failed can be tried again" started.
+2026-12-29 21:57:49.494209+0000 MC1[27043:78286] [WatchSyncService] Published watch snapshot with 0 conversations
+✔ Test "a send that failed can be tried again" passed after 0.043 seconds.
+✔ Suite "WatchSyncService" passed after 0.733 seconds.
+◇ Suite "Watchlist board lifetime" started.
+◇ Test "a missing board child returns to the board and a live child stays" started.
+2026-12-29 21:57:49.563182+0000 MC1[27043:78286] [ConnectionManager] [ConnectionLifecycle] event=state, request=none, attempt=none, link=none, binding=none, bindingActive=none, session=none, transport=none, device=none, physicalGeneration=none, physicalEventTime=none, reconnectCycle=none, reconnectGeneration=none, currentRequest=none, currentLink=none, currentBinding=none, state=disconnected
+✔ Test "a missing board child returns to the board and a live child stays" passed after 0.034 seconds.
+✔ Suite "Watchlist board lifetime" passed after 0.034 seconds.
+◇ Suite "Watchlist directory and readings" started.
+◇ Test "the directory button follows raw search and any eligible node on the radio" started.
+✔ Test "the directory button follows raw search and any eligible node on the radio" passed after 0.171 seconds.
+◇ Test "rows sort by display name within separate sections" started.
+✔ Test "rows sort by display name within separate sections" passed after 0.013 seconds.
+◇ Test "readings distinguish unchecked zero and unknown values" started.
+✔ Test "readings distinguish unchecked zero and unknown values" passed after 0.010 seconds.
+◇ Test "card lines label each time and omit firmware without a version" started.
+✔ Test "card lines label each time and omit firmware without a version" passed after 0.030 seconds.
+◇ Test "favorite locks for repeaters and companions in Watchlist and hides V-contact and unknown footers" started.
+✔ Test "favorite locks for repeaters and companions in Watchlist and hides V-contact and unknown footers" passed after 0.003 seconds.
+◇ Test "path and countdown helpers format route states and expiry" started.
+✔ Test "path and countdown helpers format route states and expiry" passed after 0.004 seconds.
+✔ Suite "Watchlist directory and readings" passed after 0.458 seconds.
+◇ Suite "Watchlist refresh" started.
+◇ Test "refresh readers observe start and completion when every request fails" started.
+✔ Test "refresh readers observe start and completion when every request fails" passed after 0.054 seconds.
+◇ Test "refresh readers observe cancellation on disconnect" started.
+✔ Test "refresh readers observe cancellation on disconnect" passed after 0.044 seconds.
+◇ Test "each repeater logs in with its saved password or a blank one before any request" started.
+2026-12-29 21:57:50.488388+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "each repeater logs in with its saved password or a blank one before any request" passed after 0.487 seconds.
+◇ Test "opening and an empty capture send nothing, and a second tap waits" started.
+2026-12-29 21:57:50.657836+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "opening and an empty capture send nothing, and a second tap waits" passed after 0.117 seconds.
+◇ Test "status and owner failures stay independent and partial replies stay eligible for refresh" started.
+2026-12-29 21:57:50.754022+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "status and owner failures stay independent and partial replies stay eligible for refresh" passed after 0.147 seconds.
+◇ Test "a login with no reply skips the requests, offers login, and retry refreshes only that repeater" started.
+2026-12-29 21:57:50.907294+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a login with no reply skips the requests, offers login, and retry refreshes only that repeater" passed after 0.119 seconds.
+◇ Test "status-first skips login for connected repeater and falls back to login on existing session on timeout" started.
+2026-12-29 21:57:51.053219+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "status-first skips login for connected repeater and falls back to login on existing session on timeout" passed after 0.140 seconds.
+◇ Test "direct login timeout retries over flood with same-password exemption and preserves timeout when unavailable" started.
+2026-12-29 21:57:51.156050+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "direct login timeout retries over flood with same-password exemption and preserves timeout when unavailable" passed after 0.068 seconds.
+◇ Test "connected session status timeout falls back to direct login only when flood fallback is unavailable" started.
+2026-12-29 21:57:51.223022+0000 MC1[27043:79949] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "connected session status timeout falls back to direct login only when flood fallback is unavailable" passed after 0.067 seconds.
+◇ Test "active phase and deadline track each refresh stage and clear on completion and cancel" started.
+2026-12-29 21:57:51.294586+0000 MC1[27043:79929] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "active phase and deadline track each refresh stage and clear on completion and cancel" passed after 0.094 seconds.
+◇ Test "owner info is checked once per app run when firmware version is already known" started.
+2026-12-29 21:57:51.396281+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "owner info is checked once per app run when firmware version is already known" passed after 0.088 seconds.
+◇ Test "preemption re-queues before hand-off without limit, caps post-hand-off at one, and keeps completed status" started.
+2026-12-29 21:57:51.475281+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "preemption re-queues before hand-off without limit, caps post-hand-off at one, and keeps completed status" passed after 0.136 seconds.
+◇ Test "flood-routed repeater gets at most two status writes and no resetPath" started.
+2026-12-29 21:57:51.600470+0000 MC1[27043:79949] [Session] Starting MeshCore session...
+2026-12-29 21:57:51.611933+0000 MC1[27043:79949] [Session] Session connection state -> connecting
+2026-12-29 21:57:51.612572+0000 MC1[27043:79949] [Session] Connecting via transport...
+2026-12-29 21:57:51.612656+0000 MC1[27043:79949] [Session] Session connection state -> connected
+2026-12-29 21:57:51.612706+0000 MC1[27043:79949] [Session] Sending appStart command...
+2026-12-29 21:57:51.669465+0000 MC1[27043:79953] [Session] Receive loop started
+2026-12-29 21:57:52.906938+0000 MC1[27043:79953] [Session] MeshCore session started
+2026-12-29 21:57:53.035341+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:53.993457+0000 MC1[27043:79929] [CommandAudit] [CMD] -> REPEATER STATUS_REQ to=353535353535
+2026-12-29 21:57:54.703869+0000 MC1[27043:79946] [Session] Status request to 353535353535: messageSent #1 tag=21222324 route=0 suggestedTimeoutMs=6000
+2026-12-29 21:57:54.947052+0000 MC1[27043:79929] [Session] Status request to 353535353535: retransmit #2 (spacing=12.0s)
+2026-12-29 21:57:56.374788+0000 MC1[27043:79949] [Session] Status request to 353535353535: messageSent #2 tag=25262728 suggestedTimeoutMs=6000
+✔ Test "flood-routed repeater gets at most two status writes and no resetPath" passed after 4.784 seconds.
+◇ Test "background status queued past 45s gets no write before admission and records no failure" started.
+2026-12-29 21:57:56.384019+0000 MC1[27043:79949] [Session] Stopping MeshCore session...
+2026-12-29 21:57:56.385101+0000 MC1[27043:79946] [Session] Starting MeshCore session...
+2026-12-29 21:57:56.385599+0000 MC1[27043:79946] [Session] Session connection state -> connecting
+2026-12-29 21:57:56.385291+0000 MC1[27043:79953] [Session] Session connection state -> disconnected
+2026-12-29 21:57:56.386704+0000 MC1[27043:79946] [Session] Connecting via transport...
+2026-12-29 21:57:56.386742+0000 MC1[27043:79953] [Session] MeshCore session stopped
+2026-12-29 21:57:56.386941+0000 MC1[27043:79946] [Session] Session connection state -> connected
+2026-12-29 21:57:56.504529+0000 MC1[27043:79946] [Session] Sending appStart command...
+2026-12-29 21:57:56.852379+0000 MC1[27043:79949] [Session] Receive loop ended (stream exhausted)
+2026-12-29 21:57:56.853409+0000 MC1[27043:88589] [Session] Receive loop started
+2026-12-29 21:57:59.794018+0000 MC1[27043:88589] [Session] MeshCore session started
+2026-12-29 21:57:59.829382+0000 MC1[27043:90901] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:57:59.871603+0000 MC1[27043:90901] [Session] Telemetry request to 414141414141: messageSent #1 tag=91929394 route=0 suggestedTimeoutMs=5000
+2026-12-29 21:57:59.881615+0000 MC1[27043:79949] [CommandAudit] [CMD] -> REPEATER STATUS_REQ to=424242424242
+2026-12-29 21:58:00.570286+0000 MC1[27043:88589] [Session] Status request to 424242424242: messageSent #1 tag=a1a2a3a4 route=0 suggestedTimeoutMs=5000
+2026-12-29 21:58:00.800511+0000 MC1[27043:88589] [Session] Owner info request to 424242424242: messageSent #1 tag=b1b2b3b4 route=0 suggestedTimeoutMs=5000
+2026-12-29 21:58:00.804156+0000 MC1[27043:90910] [Session] Stopping MeshCore session...
+2026-12-29 21:58:00.804382+0000 MC1[27043:90910] [Session] Session connection state -> disconnected
+2026-12-29 21:58:00.804450+0000 MC1[27043:90910] [Session] MeshCore session stopped
+✔ Test "background status queued past 45s gets no write before admission and records no failure" passed after 4.419 seconds.
+◇ Test "an old firmware level skips owner info and records an unknown version once" started.
+2026-12-29 21:58:00.822591+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "an old firmware level skips owner info and records an unknown version once" passed after 0.067 seconds.
+◇ Test "owner info timeout after status warns for modern firmware and marks legacy unknown" started.
+2026-12-29 21:58:00.900790+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:58:00.950200+0000 MC1[27043:88589] [Session] Receive loop ended (stream exhausted)
+✔ Test "owner info timeout after status warns for modern firmware and marks legacy unknown" passed after 0.225 seconds.
+◇ Test "loading readings restores saved snapshots without sending radio requests" started.
+2026-12-29 21:58:01.123123+0000 MC1[27043:90910] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "loading readings restores saved snapshots without sending radio requests" passed after 0.048 seconds.
+◇ Test "failures persist across disconnect and relaunch, isolate by radio, and survive cancelled retries" started.
+2026-12-29 21:58:01.166295+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "failures persist across disconnect and relaunch, isolate by radio, and survive cancelled retries" passed after 0.050 seconds.
+◇ Test "refresh scopes skip failed repeaters, retry failed only, or refresh all" started.
+2026-12-29 21:58:01.275556+0000 MC1[27043:90901] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "refresh scopes skip failed repeaters, retry failed only, or refresh all" passed after 0.208 seconds.
+◇ Test "loadReadings clears failures only on newer status or login and ignores passive adverts" started.
+2026-12-29 21:58:01.435959+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "loadReadings clears failures only on newer status or login and ignores passive adverts" passed after 0.055 seconds.
+◇ Test "partial replies clear prior failures and battery warnings clear on newer status or radio switch" started.
+2026-12-29 21:58:01.482783+0000 MC1[27043:90901] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "partial replies clear prior failures and battery warnings clear on newer status or radio switch" passed after 0.089 seconds.
+◇ Test "cancelling a refresh starts no later repeater" started.
+2026-12-29 21:58:01.574020+0000 MC1[27043:91005] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "cancelling a refresh starts no later repeater" passed after 0.033 seconds.
+◇ Test "progress counts finished repeaters and clears at the end" started.
+2026-12-29 21:58:01.605939+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "progress counts finished repeaters and clears at the end" passed after 0.080 seconds.
+◇ Test "disconnect before a reply sends nothing further and keeps completed values" started.
+2026-12-29 21:58:01.688204+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "disconnect before a reply sends nothing further and keeps completed values" passed after 0.035 seconds.
+◇ Test "a reply that lands before disconnect keeps that save and skips the rest" started.
+2026-12-29 21:58:01.722642+0000 MC1[27043:91005] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a reply that lands before disconnect keeps that save and skips the rest" passed after 0.044 seconds.
+◇ Test "cancelling a firmware patch keeps the previous version and does not continue" started.
+2026-12-29 21:58:01.766498+0000 MC1[27043:91248] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "cancelling a firmware patch keeps the previous version and does not continue" passed after 0.080 seconds.
+◇ Test "radio replacement and a new session on the same radio stop the walk" started.
+2026-12-29 21:58:01.845660+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "radio replacement and a new session on the same radio stop the walk" passed after 0.040 seconds.
+◇ Test "a late reply from the previous run cannot publish into the next one" started.
+2026-12-29 21:58:01.885771+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a late reply from the previous run cannot publish into the next one" passed after 0.071 seconds.
+◇ Test "syncing on the same session lets the walk continue" started.
+2026-12-29 21:58:01.959855+0000 MC1[27043:79953] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "syncing on the same session lets the walk continue" passed after 0.066 seconds.
+◇ Test "unmarking or deleting during the walk does not restore membership or the row" started.
+2026-12-29 21:58:02.027012+0000 MC1[27043:79949] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "unmarking or deleting during the walk does not restore membership or the row" passed after 0.094 seconds.
+◇ Test "a live session logs in and keeps another radio command behind the board request" started.
+2026-12-29 21:58:02.107767+0000 MC1[27043:90901] [Session] Starting MeshCore session...
+2026-12-29 21:58:02.107853+0000 MC1[27043:90901] [Session] Session connection state -> connecting
+2026-12-29 21:58:02.107944+0000 MC1[27043:90901] [Session] Connecting via transport...
+2026-12-29 21:58:02.108003+0000 MC1[27043:90901] [Session] Session connection state -> connected
+2026-12-29 21:58:02.108053+0000 MC1[27043:90901] [Session] Sending appStart command...
+2026-12-29 21:58:02.119654+0000 MC1[27043:88589] [Session] Receive loop started
+2026-12-29 21:58:02.145742+0000 MC1[27043:88589] [Session] MeshCore session started
+2026-12-29 21:58:02.157607+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 21:58:02.165377+0000 MC1[27043:88589] [RemoteNode] createSession: saved session 25C7B86A-F669-418B-ACED-6AF08D8F9069 for 313131313131, isConnected=false
+2026-12-29 21:58:02.181875+0000 MC1[27043:91248] [CommandAudit] [CMD] -> REPEATER LOGIN to=313131313131 pathLen=255
+2026-12-29 21:58:02.206653+0000 MC1[27043:91248] [Session] Login request to 313131313131: messageSent #1 tag=01020304 route=0 suggestedTimeoutMs=5000
+2026-12-29 21:58:02.207017+0000 MC1[27043:90901] [CommandAudit] [CMD] <- REPEATER LOGIN_OK from=313131313131 admin=false
+2026-12-29 21:58:02.209089+0000 MC1[27043:88589] [CommandAudit] [CMD] -> REPEATER STATUS_REQ to=313131313131
+2026-12-29 21:58:02.218323+0000 MC1[27043:91248] [Session] Status request to 313131313131: messageSent #1 tag=11223344 route=0 suggestedTimeoutMs=5000
+2026-12-29 21:58:02.264872+0000 MC1[27043:90901] [Session] Owner info request to 313131313131: messageSent #1 tag=55667788 route=0 suggestedTimeoutMs=5000
+2026-12-29 21:58:02.268823+0000 MC1[27043:91248] [Session] Stopping MeshCore session...
+2026-12-29 21:58:02.268974+0000 MC1[27043:91248] [Session] Session connection state -> disconnected
+2026-12-29 21:58:02.269023+0000 MC1[27043:91248] [Session] MeshCore session stopped
+✔ Test "a live session logs in and keeps another radio command behind the board request" passed after 0.161 seconds.
+◇ Test "refresh companion fetches telemetry without login or status and persists battery" started.
+2026-12-29 21:58:02.301838+0000 MC1[27043:91248] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "refresh companion fetches telemetry without login or status and persists battery" passed after 0.050 seconds.
+◇ Test "companion refresh switches to retryingViaFlood when flood fallback succeeds" started.
+2026-12-29 21:58:02.289275+0000 MC1[27043:88589] [Session] Receive loop ended (stream exhausted)
+2026-12-29 21:58:02.376971+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "companion refresh switches to retryingViaFlood when flood fallback succeeds" passed after 0.068 seconds.
+◇ Test "companion refresh records noReply after flood fallback times out" started.
+✔ Test "companion refresh records noReply after flood fallback times out" passed after 0.075 seconds.
+◇ Test "companion non-voltage telemetry warns missing battery without erasing prior reading" started.
+2026-12-29 21:58:02.475762+0000 MC1[27043:90901] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "companion non-voltage telemetry warns missing battery without erasing prior reading" passed after 0.034 seconds.
+◇ Test "companion telemetry preemption retries behind next node" started.
+2026-12-29 21:58:02.525000+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "companion telemetry preemption retries behind next node" passed after 0.051 seconds.
+◇ Test "mixed refresh walks Repeaters A-Z before Contacts A-Z" started.
+2026-12-29 21:58:02.577788+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "mixed refresh walks Repeaters A-Z before Contacts A-Z" passed after 0.074 seconds.
+◇ Test "loadReadings loads companion telemetry battery and clears older failure" started.
+2026-12-29 21:58:02.636460+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "loadReadings loads companion telemetry battery and clears older failure" passed after 0.034 seconds.
+◇ Test "refresh skips loopback V-contact companion when selfPublicKey matches" started.
+2026-12-29 21:58:02.674559+0000 MC1[27043:79946] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "refresh skips loopback V-contact companion when selfPublicKey matches" passed after 0.026 seconds.
+◇ Test "cancelled or superseded loadReadings preserves newer companion battery readings" started.
+2026-12-29 21:58:02.698922+0000 MC1[27043:88589] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "cancelled or superseded loadReadings preserves newer companion battery readings" passed after 0.023 seconds.
+✔ Suite "Watchlist refresh" passed after 12.678 seconds.
+✔ Test run with 115 tests in 7 suites passed after 148.089 seconds.
+2026-12-29 21:58:03.413 xcodebuild[22932:65616] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 21:58:03.491 xcodebuild[22932:65616] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 21:58:04.424 xcodebuild[22932:65616] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 21:58:05.113 xcodebuild[22932:65616] [MT] IDETestOperationsObserverDebug: 201.281 elapsed -- Testing started completed.
+2026-12-29 21:58:05.113 xcodebuild[22932:65616] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 21:58:05.113 xcodebuild[22932:65616] [MT] IDETestOperationsObserverDebug: 201.281 sec, +201.281 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/derived-shared/Logs/Test/Test-MC1-2026.12.29_21-54-43-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
