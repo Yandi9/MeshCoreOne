@@ -15,3 +15,5 @@ Port:
     Port Identifier: com.apple.framebuffer.server
     Power state: On
 ./lib.sh: line 3: 44013 Terminated: 15          "$@"
+./lib.sh: line 3: 46461 Terminated: 15          "$@"
+./lib.sh: line 3: 49072 Terminated: 15          "$@"
