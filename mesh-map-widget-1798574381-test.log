@@ -1,0 +1,194 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project MC1.xcodeproj -scheme MC1 -destination "platform=iOS Simulator,id=E0512A00-C77B-4564-9BF2-EE24E6EBFC23" -derivedDataPath /Users/runner/work/_temp/derived-mesh-map-widget -clonedSourcePackagesDirPath /Users/runner/work/_temp/packages "-only-testing:MC1Tests/ChatLinkRouterTests" "-only-testing:MC1Tests/MeshMapSnapshotStoreTests" "-only-testing:MC1Tests/MeshMapSnapshotTests" "-only-testing:MC1Tests/MeshMapViewportTests" "-only-testing:MC1Tests/MeshMapWidgetAppTests" "-only-testing:MC1Tests/MeshMapWidgetUpdaterTests" -parallel-testing-enabled NO -collect-test-diagnostics never
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  swift-collections: https://github.com/apple/swift-collections @ 1.7.8
+  MeshCore: /Users/runner/work/_temp/shared/MeshCore
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 5.0.0
+  MC1Services: /Users/runner/work/_temp/shared/MC1Services
+  RubberBanding: https://github.com/FluidGroup/swift-rubber-banding @ 1.0.0
+  WithPrerender: https://github.com/FluidGroup/swift-with-prerender @ 1.1.0
+  MapLibre Native: https://github.com/maplibre/maplibre-gl-native-distribution @ 7.1.0
+  SwiftDocCPlugin: https://github.com/apple/swift-docc-plugin @ 1.5.0
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.8.1
+  Emojibase: https://github.com/matrix-org/emojibase-bindings @ 1.5.0
+  SymbolKit: https://github.com/swiftlang/swift-docc-symbolkit @ 1.0.0
+  swiftui-messaging-ui: https://github.com/MeshCore-One/swiftui-messaging-ui @ c2d2698
+
+2026-12-29 20:03:11.091 xcodebuild[22630:65229] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:03:39.965514+0000 MC1[25454:74779] [unspecified] container_create_or_lookup_app_group_path_by_app_group_identifier: client is not entitled
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-29 20:03:40.170773+0000 MC1[25454:74779] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 20:03:40.647225+0000 MC1[25454:74779] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 20:03:40.684405+0000 MC1[25454:74779] [error] building pipeline primitive_color-fia10ca4feba4 took 0.514062 seconds
+2026-12-29 20:03:40.731824+0000 MC1[25454:74779] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-29 20:03:40.749086+0000 MC1[25454:74779] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 20:03:40.751394+0000 MC1[25454:74779] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 20:03:40.826954+0000 MC1[25454:74779] [toolbar-resume] [DBG-toolbar-resume] source=becameActive tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:03:40.827271+0000 MC1[25454:74779] [toolbar-resume] [DBG-toolbar-resume] source=scenePhase scene=inactive->active tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:03:40.852521+0000 MC1[25454:74779] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:03:40.901579+0000 MC1[25454:74779] [ConnectionManager] Activating ConnectionManager - connectionIntent: none, lastConnectedDeviceID: none, connectionState: disconnected, bleState: notActivated
+2026-12-29 20:03:40.913098+0000 MC1[25454:75696] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:40.954693+0000 MC1[25454:74779] [ConnectionManager] [BLE] Lifecycle transition: becoming active, transport: none, connectionIntent: none, connectionState: disconnected
+2026-12-29 20:03:40.955049+0000 MC1[25454:75693] [BLEStateMachine] [BLE] App became active, phase: idle
+2026-12-29 20:03:40.976217+0000 MC1[25454:74779] [ConnectionManager] [BLE] Lifecycle transition complete: active health check finished, connectionState: disconnected, bleState: notActivated, blePhase: idle
+2026-12-29 20:03:41.004963+0000 MC1[25454:75690] [RadioIDMigration] radioID migration complete: 0 devices, 0 dedup keys backfilled
+2026-12-29 20:03:41.094328+0000 MC1[25454:74779] [OfflineMapService] Failed to exclude offline database from backup: The file “cache.db” doesn’t exist.
+2026-12-29 20:03:41.095202+0000 MC1[25454:74779] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:03:41.187153+0000 MC1[25454:74779] [LocationService] Location authorization changed: 0
+2026-12-29 20:03:41.204793+0000 MC1[25454:75690] [ChannelFloodScopeMigration] channel flood-scope migration complete: 0 rows promoted to .specific
+2026-12-29 20:03:41.214638+0000 MC1[25454:75693] [RepeaterUnreadMigration] repeater unread migration complete: 0 contacts, 0 sessions cleared
+2026-12-29 20:03:41.219714+0000 MC1[25454:75693] [ChatPinMigration] chat pin migration complete: 0 favorites pinned
+2026-12-29 20:03:41.220633+0000 MC1[25454:74779] [Store] [IAP] ownedThemeIDs count=0
+2026-12-29 20:03:41.225368+0000 MC1[25454:75693] [SortDateBackfillMigration] sortDate backfill complete: 0 messages backfilled
+2026-12-29 20:03:41.236132+0000 MC1[25454:75698] [SortDateResetMigration] sortDate reset complete: 0 messages re-normalized to createdAt
+2026-12-29 20:03:44.547328+0000 MC1[25454:74779] [Store] [IAP] load failed: 0 products returned for 7 IDs
+Test Suite 'Selected tests' started at 2026-12-29 20:03:45.948.
+Test Suite 'MC1Tests.xctest' started at 2026-12-29 20:03:45.952.
+Test Suite 'MC1Tests.xctest' passed at 2026-12-29 20:03:45.953.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 20:03:45.953.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite "ChatLinkRouter Tests" started.
+◇ Test "Returns false for plain https URLs (caller falls through to systemAction)" started.
+✔ Test "Returns false for plain https URLs (caller falls through to systemAction)" passed after 0.016 seconds.
+◇ Test "Returns false for mailto URLs (caller falls through to systemAction)" started.
+✔ Test "Returns false for mailto URLs (caller falls through to systemAction)" passed after 0.015 seconds.
+◇ Test "Returns true for meshcoreone hashtag URLs and stages a pending hashtag" started.
+✔ Test "Returns true for meshcoreone hashtag URLs and stages a pending hashtag" passed after 0.065 seconds.
+◇ Test "Returns true for meshcore map URLs and stages map focus immediately" started.
+✔ Test "Returns true for meshcore map URLs and stages map focus immediately" passed after 0.018 seconds.
+◇ Test "Returns true for malformed hashtag URLs without crashing" started.
+2026-12-29 20:03:46.162466+0000 MC1[25454:74779] [ChatLinkRouter] Hashtag URL missing host: meshcoreone://hashtag
+✔ Test "Returns true for malformed hashtag URLs without crashing" passed after 0.065 seconds.
+◇ Test "routeExternalOpen stages a pending contact and switches to the Chats tab" started.
+✔ Test "routeExternalOpen stages a pending contact and switches to the Chats tab" passed after 0.065 seconds.
+◇ Test "routeExternalOpen stages a pending channel and switches to the Chats tab" started.
+✔ Test "routeExternalOpen stages a pending channel and switches to the Chats tab" passed after 0.067 seconds.
+◇ Test "Existing channel match navigates without applying URL region_scope" started.
+2026-12-29 20:03:46.363327+0000 MC1[25454:75687] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:46.368048+0000 MC1[25454:74779] [LocationService] Location authorization changed: 0
+✔ Test "Existing channel match navigates without applying URL region_scope" passed after 0.149 seconds.
+◇ Test "routeExternalOpen selects the Map tab for the Mesh Map widget" started.
+✔ Test "routeExternalOpen selects the Map tab for the Mesh Map widget" passed after 0.012 seconds.
+◇ Test "routeExternalOpen restores the previous tab for meshcoreone status URLs" started.
+2026-12-29 20:03:46.523828+0000 MC1[25454:74779] [LocationService] Location authorization changed: 0
+✔ Test "routeExternalOpen restores the previous tab for meshcoreone status URLs" passed after 0.011 seconds.
+◇ Test "routeExternalOpen ends on the map tab for meshcore map URLs" started.
+2026-12-29 20:03:46.537716+0000 MC1[25454:74779] [LocationService] Location authorization changed: 0
+✔ Test "routeExternalOpen ends on the map tab for meshcore map URLs" passed after 0.013 seconds.
+◇ Test "routeExternalOpen restores the previous tab for a malformed meshcore URL" started.
+2026-12-29 20:03:46.548174+0000 MC1[25454:74779] [ChatLinkRouter] Failed to parse meshcore URL scheme=meshcore host=garbage path= hadSecretQuery=false
+2026-12-29 20:03:46.549430+0000 MC1[25454:74779] [LocationService] Location authorization changed: 0
+✔ Test "routeExternalOpen restores the previous tab for a malformed meshcore URL" passed after 0.011 seconds.
+◇ Test "routeExternalOpen stages a pending hashtag and switches to the Chats tab" started.
+2026-12-29 20:03:46.561803+0000 MC1[25454:74779] [LocationService] Location authorization changed: 0
+2026-12-29 20:03:46.562106+0000 MC1[25454:75686] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:46.564144+0000 MC1[25454:74779] [LocationService] Location authorization changed: 0
+✔ Test "routeExternalOpen stages a pending hashtag and switches to the Chats tab" passed after 0.064 seconds.
+✔ Suite "ChatLinkRouter Tests" passed after 0.582 seconds.
+◇ Suite "Mesh Map snapshot" started.
+◇ Test "keeps only the nearest nodes, nearest first" started.
+✔ Test "keeps only the nearest nodes, nearest first" passed after 0.001 seconds.
+◇ Test "leaves out nodes too far away to share a map" started.
+✔ Test "leaves out nodes too far away to share a map" passed after 0.001 seconds.
+◇ Test "without a position of its own, keeps the biggest cluster from its center out" started.
+✔ Test "without a position of its own, keeps the biggest cluster from its center out" passed after 0.001 seconds.
+◇ Test "measures the distance to the nearest repeater" started.
+✔ Test "measures the distance to the nearest repeater" passed after 0.001 seconds.
+◇ Test "measures the short way across the 180th meridian" started.
+✔ Test "measures the short way across the 180th meridian" passed after 0.001 seconds.
+◇ Test "looks the same after fresh adverts, but not after a node moves or goes quiet" started.
+✔ Test "looks the same after fresh adverts, but not after a node moves or goes quiet" passed after 0.001 seconds.
+◇ Test "reads kind, position and last-heard time from a contact" started.
+✔ Test "reads kind, position and last-heard time from a contact" passed after 0.008 seconds.
+✔ Suite "Mesh Map snapshot" passed after 0.011 seconds.
+◇ Suite "Mesh Map viewport" started.
+◇ Test "has nothing to show without positions or room" started.
+✔ Test "has nothing to show without positions or room" passed after 0.001 seconds.
+◇ Test "centers nodes that share one place and shows the area around them" started.
+◇ Test case passing 1 argument count → 1 to "centers nodes that share one place and shows the area around them" started.
+​◇ Test case passing 1 argument count → 3 to "centers nodes that share one place and shows the area around them" started.
+​✔ Test "centers nodes that share one place and shows the area around them" with 2 test cases passed after 0.001 seconds.
+◇ Test "keeps every node clear of the edges and of the map's attribution" started.
+✔ Test "keeps every node clear of the edges and of the map's attribution" passed after 0.001 seconds.
+◇ Test "keeps a mesh across the 180th meridian together" started.
+✔ Test "keeps a mesh across the 180th meridian together" passed after 0.001 seconds.
+✔ Suite "Mesh Map viewport" passed after 0.003 seconds.
+◇ Suite "Mesh Map store" started.
+◇ Test "reads back what it wrote until it is cleared" started.
+✔ Test "reads back what it wrote until it is cleared" passed after 0.007 seconds.
+◇ Test "does not exist without an App Group" started.
+✔ Test "does not exist without an App Group" passed after 0.001 seconds.
+✔ Suite "Mesh Map store" passed after 0.007 seconds.
+◇ Suite "Mesh Map widget updater" started.
+◇ Test "gathers a burst into one update, then waits out the interval" started.
+✔ Test "gathers a burst into one update, then waits out the interval" passed after 0.039 seconds.
+◇ Test "reloads the widget only when it would look different" started.
+✔ Test "reloads the widget only when it would look different" passed after 0.002 seconds.
+◇ Test "saves later last-heard times without a reload, so active nodes don't dim early" started.
+✔ Test "saves later last-heard times without a reload, so active nodes don't dim early" passed after 0.001 seconds.
+◇ Test "clears the widget with the radio, but keeps it when reading fails" started.
+✔ Test "clears the widget with the radio, but keeps it when reading fails" passed after 0.001 seconds.
+✔ Suite "Mesh Map widget updater" passed after 0.045 seconds.
+◇ Suite "Mesh Map widget data from the app" started.
+◇ Test "holds the radio's unblocked contacts" started.
+2026-12-29 20:03:46.706808+0000 MC1[25454:75687] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "holds the radio's unblocked contacts" passed after 0.071 seconds.
+◇ Test "leaves out contacts without a location when the radio has none either" started.
+2026-12-29 20:03:46.767235+0000 MC1[25454:75686] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "leaves out contacts without a location when the radio has none either" passed after 0.020 seconds.
+◇ Test "is empty without a radio" started.
+✔ Test "is empty without a radio" passed after 0.012 seconds.
+◇ Test "takes the connected radio's details over the saved ones" started.
+2026-12-29 20:03:46.801905+0000 MC1[25454:75700] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "takes the connected radio's details over the saved ones" passed after 0.020 seconds.
+◇ Test "prefers the radio's position to the phone's" started.
+2026-12-29 20:03:46.820118+0000 MC1[25454:75687] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:46.825446+0000 MC1[25454:74779] [LocationService] Location updated: 38.774900, -122.419400
+2026-12-29 20:03:46.837142+0000 MC1[25454:75689] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:46.841168+0000 MC1[25454:74779] [LocationService] Location updated: 38.774900, -122.419400
+✔ Test "prefers the radio's position to the phone's" passed after 0.038 seconds.
+◇ Test "keeps the phone's saved position until the next fix" started.
+2026-12-29 20:03:46.858114+0000 MC1[25454:75686] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:46.864975+0000 MC1[25454:74779] [LocationService] Location updated: 38.774900, -122.419400
+✔ Test "keeps the phone's saved position until the next fix" passed after 0.019 seconds.
+◇ Test "drops the phone's saved position when location access is off" started.
+2026-12-29 20:03:46.879046+0000 MC1[25454:75689] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:46.883902+0000 MC1[25454:74779] [LocationService] Location authorization changed: 2
+✔ Test "drops the phone's saved position when location access is off" passed after 0.019 seconds.
+◇ Test "a contact change reaches the widget" started.
+2026-12-29 20:03:46.899768+0000 MC1[25454:75698] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a contact change reaches the widget" passed after 0.067 seconds.
+◇ Test "a connection change reaches the widget" started.
+2026-12-29 20:03:46.971353+0000 MC1[25454:75689] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "a connection change reaches the widget" passed after 0.086 seconds.
+◇ Test "a location fix reaches the widget" started.
+2026-12-29 20:03:47.054398+0000 MC1[25454:75689] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:47.088988+0000 MC1[25454:74779] [LocationService] Location updated: 37.774900, -122.419400
+✔ Test "a location fix reaches the widget" passed after 0.063 seconds.
+◇ Test "leaving the app updates the widget at once" started.
+2026-12-29 20:03:47.116456+0000 MC1[25454:75687] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:03:47.148191+0000 MC1[25454:74779] [toolbar-resume] [DBG-toolbar-resume] source=enterBackground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+✔ Test "leaving the app updates the widget at once" passed after 0.058 seconds.
+✔ Suite "Mesh Map widget data from the app" passed after 0.480 seconds.
+✔ Test run with 41 tests in 6 suites passed after 1.131 seconds.
+2026-12-29 20:03:47.286 xcodebuild[22630:65229] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:03:47.287 xcodebuild[22630:65229] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:03:47.292 xcodebuild[22630:65229] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:03:47.714 xcodebuild[22630:65229] [MT] IDETestOperationsObserverDebug: 38.074 elapsed -- Testing started completed.
+2026-12-29 20:03:47.714 xcodebuild[22630:65229] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 20:03:47.714 xcodebuild[22630:65229] [MT] IDETestOperationsObserverDebug: 38.074 sec, +38.074 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/derived-shared/Logs/Test/Test-MC1-2026.12.29_20-03-09-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
