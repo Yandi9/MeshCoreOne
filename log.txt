@@ -27,3 +27,54 @@
 /Users/runner/work/_temp/carplay/MC1Tests/CarPlay/CarPlayRefreshTests.swift
 /System/Library/PrivateFrameworks/SiriMailInternal.framework/Versions/A/Resources/Templates/dialog/ReadMail.catfamily/UnsupportedLockedInCarPlay.cat
 /System/Library/PrivateFrameworks/SiriPlaybackControlIntents.framework/Versions/A/Resources/Templates/dialog/VolumeControls.catfamily/VolumeLevelUnsupportedOnCarPlay.cat
+-- /Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/MacOS/CarPlaySimulator
+_appSupportsCarPlay
+_carPlayUIVisible
+_TtC14CarPlayConfigs10CARPConfig
+_TtC14CarPlayConfigs10LunaConfig
+_TtC14CarPlayConfigs10SiriConfig
+_TtC14CarPlayConfigs11AssetConfig
+_TtC14CarPlayConfigs11AudioConfig
+_TtC14CarPlayConfigs13OEMIconConfig
+_TtC14CarPlayConfigs13VehicleConfig
+_TtC14CarPlayConfigs14ViewAreaConfig
+_TtC14CarPlayConfigs15AccessoryConfig
+_TtC14CarPlayConfigs15EntryExitConfig
+_TtC14CarPlayConfigs15LimitedUIConfig
+_TtC14CarPlayConfigs16ConnectionConfig
+_TtC14CarPlayConfigs17AudioFormatConfig
+_TtC14CarPlayConfigs17VideoPresetConfig
+_TtC14CarPlayConfigs17VideoStreamConfig
+_TtC14CarPlayConfigs18AirPlayModesConfig
+_TtC14CarPlayConfigs18DisplayPanelConfig
+_TtC14CarPlayConfigs18VideoStreamsConfig
+_TtC14CarPlayConfigs19DisplayPanelsConfig
+_TtC14CarPlayConfigs19IAPEnablementConfig
+_TtC14CarPlayConfigs20IAPVehicleInfoConfig
+_TtC14CarPlayConfigs21CARPOverlayViewConfig
+_TtC14CarPlayConfigs21IAPLocationInfoConfig
+_TtC14CarPlayConfigs22IAPDigitalCarKeyConfig
+_TtC14CarPlayConfigs22IAPRouteGuidanceConfig
+_TtC14CarPlayConfigs22IAPVehicleStatusConfig
+_TtC14CarPlayConfigs24CARPOverlayASCViewConfig
+_TtC14CarPlayConfigs27IAPAppDiscoveryUpdateConfig
+_TtC14CarPlayConfigs28IAPCommunicationsListsConfig
+_TtC14CarPlayConfigs29IAPRouteGuidanceDisplayConfig
+_TtC14CarPlayConfigs34IAPExternalAccessoryProtocolConfig
+_TtC14CarPlayConfigs6Config
+_TtC14CarPlayConfigs9HIDConfig
+_TtC14CarPlayConfigs9IAPConfig
+_TtC16CarPlaySimulator10CARPSchema
+_TtC16CarPlaySimulator10NullDevice
+_TtC16CarPlaySimulator11AppSettings
+_TtC16CarPlaySimulator11CARPControl
+-- /Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Resources/VehicleConfigs/VehicleDataConfigs/Navigation/Navigation.vdc.json
+                    "Standard Navigation" : "CarPlay Simulator",
+                    "Widescreen Navigation" : "CarPlay Simulator"
+-- /Applications/Xcode_27.1.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CarPlaySimulator.devicekitplugin/Contents/Info.plist
+%CarPlaySimulator.CPSDeviceKitProviderWAppIcon
+<CarPlay Simulator uses your microphone for Siri interactionsS6.0_
+5CarPlay Simulator uses bluetooth to identify your Mac
+CarPlaySimulatorT2710_
+com.apple.CarPlaySimulator_
+exit 0
