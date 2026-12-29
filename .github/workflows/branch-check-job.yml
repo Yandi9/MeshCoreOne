@@ -32,21 +32,38 @@ jobs:
           found.sort(key=lambda f: (f[1] == "iPhone 17e", f[0]))
           print(found[-1][2]); print(found[-1], file=sys.stderr)')
           echo "SIM_ID=$id" >> "$GITHUB_ENV"
-      - name: Maps
-        continue-on-error: true
-        run: ci/branch-check.sh apple-maps-style AppleMaps,MC1MapGrid,MapStyle,MapView
       - name: Map widget
-        if: "!cancelled()"
         continue-on-error: true
         run: ci/branch-check.sh mesh-map-widget MeshMap,ChatLinkRouter
+      - name: What Apple's map contains
+        if: "!cancelled()"
+        continue-on-error: true
+        run: ci/map-diagnostics.sh
+      - name: CarPlay
+        if: "!cancelled()"
+        continue-on-error: true
+        run: ci/branch-check.sh carplay NearbyNode,CarPlay,SiriKit,CommunicationNotification,NotificationQuickReply
+      - name: CarPlay on a car screen
+        if: "!cancelled()"
+        continue-on-error: true
+        run: ci/carplay-screen.sh
+      - name: Watch
+        if: "!cancelled()"
+        continue-on-error: true
+        run: ci/branch-check.sh watch-companion Watch,AppStateWatch,SendMessage
       - name: Sync
         if: "!cancelled()"
         continue-on-error: true
-        run: ci/branch-check.sh device-sync DeviceSync,BackupRestore
+        run: ci/branch-check.sh device-sync DeviceSync,BackupRestore,LifecycleTransition
+      - name: Maps
+        if: "!cancelled()"
+        continue-on-error: true
+        run: ci/branch-check.sh apple-maps-style AppleMaps,MC1MapGrid,MapStyle,MapView
       - name: Save the logs
         if: "!cancelled()"
         continue-on-error: true
         run: |
+          cp -R "$RUNNER_TEMP/shots" "$RUNNER_TEMP/logs/carplay-screen" 2>/dev/null || true
           cd "$RUNNER_TEMP/logs"
           find . -size +20M -delete
           git init -q -b ci/branch-results . && git add -A

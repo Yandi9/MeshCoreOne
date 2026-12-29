@@ -4,6 +4,7 @@
 set -u
 branch=$1 prefixes=$2
 work="$RUNNER_TEMP/shared"; logs="$RUNNER_TEMP/logs"; mkdir -p "$logs"
+git ls-remote --exit-code origin "refs/heads/feature/$branch" > /dev/null || { echo "::warning::feature/$branch is not uploaded yet"; exit 0; }
 git fetch -q origin "+refs/heads/feature/$branch:refs/remotes/origin/feature/$branch"
 [ -d "$work" ] || git worktree add --detach "$work" "origin/feature/$branch"
 git -C "$work" checkout -q --force --detach "origin/feature/$branch"

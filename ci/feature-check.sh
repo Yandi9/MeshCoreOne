@@ -48,9 +48,16 @@ if [ "$action" = build ]; then
 elif [ "$action" = services ]; then
   logged "$logs/$name-services-build.log" 45 swift build --package-path MC1Services --build-tests || exit 1
   status=0
-  for filter in DeviceSyncTests .; do
+  for filter in .; do
     log="$logs/$name-services-$( [ "$filter" = . ] && echo all || echo sync ).log"
-    logged "$log" 25 swift test --package-path MC1Services --no-parallel --skip-build --filter "$filter" || status=1
+    # The project's own CI also stops this after 8 minutes and tries once more, because it sometimes hangs.
+    logged "$log" 9 swift test --package-path MC1Services --no-parallel --skip-build --filter "$filter"
+    result=$?
+    if [ $result = 124 ]; then
+      pkill -9 -f "MC1ServicesPackageTests|swiftpm-testing-helper|swift-test"; sleep 3
+      logged "$log" 12 swift test --package-path MC1Services --no-parallel --skip-build --filter "$filter"; result=$?
+    fi
+    [ $result = 0 ] || status=1
     echo "::notice::$name service tests ($filter)%0A$(grep -E 'Test run with' "$log" | tail -1)%0A$(grep -E 'recorded an issue|error:' "$log" | joined | cut -c1-3000)"
   done
   exit $status
