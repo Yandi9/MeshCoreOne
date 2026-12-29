@@ -1,0 +1,1 @@
+ab5ca1c4f7de8296f88d95d624c7f2ad6002322e Pass only plain taps on Apple's legal link to MapKit, and never mistake the logo for it

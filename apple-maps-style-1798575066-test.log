@@ -1,0 +1,372 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project MC1.xcodeproj -scheme MC1 -destination "platform=iOS Simulator,id=E0512A00-C77B-4564-9BF2-EE24E6EBFC23" -derivedDataPath /Users/runner/work/_temp/derived-apple-maps-style -clonedSourcePackagesDirPath /Users/runner/work/_temp/packages "-only-testing:MC1Tests/AppleMapsBasemapTests" "-only-testing:MC1Tests/MC1MapGridTests" "-only-testing:MC1Tests/MapViewModelAdvancedFilterTests" "-only-testing:MC1Tests/MapViewModelDiscoveredTests" "-only-testing:MC1Tests/MapViewModelFocusTests" "-only-testing:MC1Tests/MapViewTimeWindowGatingTests" "-only-testing:MC1Tests/MapViewportHandoffTests" -parallel-testing-enabled NO -collect-test-diagnostics never
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  WithPrerender: https://github.com/FluidGroup/swift-with-prerender @ 1.1.0
+  SymbolKit: https://github.com/swiftlang/swift-docc-symbolkit @ 1.0.0
+  Emojibase: https://github.com/matrix-org/emojibase-bindings @ 1.5.0
+  swift-asn1: https://github.com/apple/swift-asn1.git @ 1.8.1
+  MeshCore: /Users/runner/work/_temp/shared/MeshCore
+  MapLibre Native: https://github.com/maplibre/maplibre-gl-native-distribution @ 7.1.0
+  swift-collections: https://github.com/apple/swift-collections @ 1.7.8
+  MC1Services: /Users/runner/work/_temp/shared/MC1Services
+  RubberBanding: https://github.com/FluidGroup/swift-rubber-banding @ 1.0.0
+  swift-crypto: https://github.com/apple/swift-crypto.git @ 5.0.0
+  swiftui-messaging-ui: https://github.com/MeshCore-One/swiftui-messaging-ui @ c2d2698
+  SwiftDocCPlugin: https://github.com/apple/swift-docc-plugin @ 1.5.0
+
+2026-12-29 20:15:42.050 xcodebuild[24101:68873] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-29 20:16:23.662477+0000 MC1[28048:80981] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 20:16:24.486100+0000 MC1[28048:80981] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-29 20:16:24.551164+0000 MC1[28048:80981] [error] building pipeline primitive_color-fia10ca4feba4 took 0.889329 seconds
+2026-12-29 20:16:24.652915+0000 MC1[28048:80981] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-29 20:16:24.675861+0000 MC1[28048:80981] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 20:16:24.684388+0000 MC1[28048:80981] [API] cannot add handler to 0 from 0 - dropping
+2026-12-29 20:16:24.806646+0000 MC1[28048:80981] [toolbar-resume] [DBG-toolbar-resume] source=becameActive tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:16:24.807308+0000 MC1[28048:80981] [toolbar-resume] [DBG-toolbar-resume] source=scenePhase scene=inactive->active tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:16:24.854137+0000 MC1[28048:80981] [toolbar-resume] [DBG-toolbar-resume] source=returnToForeground tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:16:24.920196+0000 MC1[28048:80981] [ConnectionManager] Activating ConnectionManager - connectionIntent: none, lastConnectedDeviceID: none, connectionState: disconnected, bleState: notActivated
+2026-12-29 20:16:24.940098+0000 MC1[28048:81993] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+2026-12-29 20:16:25.011624+0000 MC1[28048:80981] [LocationService] Location authorization changed: 0
+2026-12-29 20:16:25.012653+0000 MC1[28048:80981] [ConnectionManager] [BLE] Lifecycle transition: becoming active, transport: none, connectionIntent: none, connectionState: disconnected
+2026-12-29 20:16:25.013602+0000 MC1[28048:81993] [BLEStateMachine] [BLE] App became active, phase: idle
+2026-12-29 20:16:25.033511+0000 MC1[28048:80981] [ConnectionManager] [BLE] Lifecycle transition complete: active health check finished, connectionState: disconnected, bleState: notActivated, blePhase: idle
+2026-12-29 20:16:25.050596+0000 MC1[28048:82311] [RadioIDMigration] radioID migration complete: 0 devices, 0 dedup keys backfilled
+2026-12-29 20:16:25.273313+0000 MC1[28048:80981] [OfflineMapService] Failed to exclude offline database from backup: The file “cache.db” doesn’t exist.
+2026-12-29 20:16:25.279001+0000 MC1[28048:80981] [toolbar-resume] [DBG-toolbar-resume] source=returnToForegroundDone tab=chats chatRoute=none nodesDetail=none tool=none setting=none connection=disconnected hasDevice=false clientRepeat=false
+2026-12-29 20:16:25.291031+0000 MC1[28048:82305] [ChannelFloodScopeMigration] channel flood-scope migration complete: 0 rows promoted to .specific
+2026-12-29 20:16:25.294907+0000 MC1[28048:80981] [Store] [IAP] ownedThemeIDs count=0
+2026-12-29 20:16:25.325791+0000 MC1[28048:82311] [RepeaterUnreadMigration] repeater unread migration complete: 0 contacts, 0 sessions cleared
+2026-12-29 20:16:25.340978+0000 MC1[28048:82308] [ChatPinMigration] chat pin migration complete: 0 favorites pinned
+2026-12-29 20:16:25.988159+0000 MC1[28048:82308] [SortDateBackfillMigration] sortDate backfill complete: 0 messages backfilled
+2026-12-29 20:16:25.990483+0000 MC1[28048:82308] [SortDateResetMigration] sortDate reset complete: 0 messages re-normalized to createdAt
+2026-12-29 20:16:29.034789+0000 MC1[28048:80981] [Store] [IAP] load failed: 0 products returned for 7 IDs
+Test Suite 'Selected tests' started at 2026-12-29 20:16:38.210.
+Test Suite 'MC1Tests.xctest' started at 2026-12-29 20:16:38.212.
+Test Suite 'MC1Tests.xctest' passed at 2026-12-29 20:16:38.213.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-29 20:16:38.213.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64-apple-ios17.0-simulator
+◇ Suite "Apple Maps basemap" started.
+◇ Test "Apple Maps needs a network and falls back to the offline style without one" started.
+✔ Test "Apple Maps needs a network and falls back to the offline style without one" passed after 0.005 seconds.
+◇ Test "other styles never use the Apple basemap" started.
+◇ Test case passing 1 argument style → .standard to "other styles never use the Apple basemap" started.
+​◇ Test case passing 1 argument style → .satellite to "other styles never use the Apple basemap" started.
+​◇ Test case passing 1 argument style → .topo to "other styles never use the Apple basemap" started.
+​✔ Test "other styles never use the Apple basemap" with 3 test cases passed after 0.123 seconds.
+◇ Test "the overlay style is transparent and still serves label glyphs" started.
+✔ Test "the overlay style is transparent and still serves label glyphs" passed after 0.003 seconds.
+◇ Test "the farthest zoom keeps one world covering the view at any bearing" started.
+◇ Test case passing 1 argument size → (393.0, 852.0) to "the farthest zoom keeps one world covering the view at any bearing" started.
+​◇ Test case passing 1 argument size → (852.0, 393.0) to "the farthest zoom keeps one world covering the view at any bearing" started.
+​◇ Test case passing 1 argument size → (1024.0, 1366.0) to "the farthest zoom keeps one world covering the view at any bearing" started.
+​✔ Test "the farthest zoom keeps one world covering the view at any bearing" with 3 test cases passed after 0.002 seconds.
+◇ Test "a view smaller than the world can zoom all the way out" started.
+✔ Test "a view smaller than the world can zoom all the way out" passed after 0.001 seconds.
+◇ Test "margins lift the legal link and stay symmetric so the camera stays centered" started.
+✔ Test "margins lift the legal link and stay symmetric so the camera stays centered" passed after 0.001 seconds.
+◇ Test "the legal link counts as visible only where its margins clear all of the chrome" started.
+◇ Test case passing 3 arguments bottomClearance → 80.0, height → 844.0, fits → true to "the legal link counts as visible only where its margins clear all of the chrome" started.
+​◇ Test case passing 3 arguments bottomClearance → 300.0, height → 844.0, fits → true to "the legal link counts as visible only where its margins clear all of the chrome" started.
+​◇ Test case passing 3 arguments bottomClearance → 400.0, height → 844.0, fits → false to "the legal link counts as visible only where its margins clear all of the chrome" started.
+​◇ Test case passing 3 arguments bottomClearance → 150.0, height → 390.0, fits → false to "the legal link counts as visible only where its margins clear all of the chrome" started.
+​✔ Test "the legal link counts as visible only where its margins clear all of the chrome" with 4 test cases passed after 0.027 seconds.
+◇ Test "turning the basemap on and off restores MapLibre's limits and credits" started.
+2026-12-29 20:16:38.798683+0000 MC1[28048:80981] _TtCV3MC110MC1MapView16IdleAwareMapView WARNING UIViewController.automaticallyAdjustsScrollViewInsets is deprecated use MLNMapView.automaticallyAdjustContentInset instead.
+2026-12-29 20:16:39.562340+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:39.903155+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:40.103624+0000 MC1[28048:80981] [Memory] Resetting GeoCSS zone allocator at address 0x112663000 with 17593 allocations still alive
+✔ Test "turning the basemap on and off restores MapLibre's limits and credits" passed after 1.381 seconds.
+◇ Test "a panel that leaves no room for the legal link shows Standard until there is room" started.
+2026-12-29 20:16:40.199850+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:40.247151+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:40.559432+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+✔ Test "a panel that leaves no room for the legal link shows Standard until there is room" passed after 0.563 seconds.
+◇ Test "the legal link is above the chrome, takes taps, and is the only part of Apple's map VoiceOver finds" started.
+2026-12-29 20:16:40.731976+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:40.792158+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:41.214921+0000 MC1[28048:82312] [UserDefaults] Unable set value for key "FQIDHomeCountryOfLastResort": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"FQIDHomeCountryOfLastResort\"", userInfo: [:])
+2026-12-29 20:16:41.219258+0000 MC1[28048:82305] [UserDefaults] Unable set value for key "FifteenMonthDeviceSessionData": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"FifteenMonthDeviceSessionData\"", userInfo: [:])
+2026-12-29 20:16:41.219696+0000 MC1[28048:82312] [UserDefaults] Unable set value for key "FQIDHomeCountryOfLastResort": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"FQIDHomeCountryOfLastResort\"", userInfo: [:])
+✔ Test "the legal link is above the chrome, takes taps, and is the only part of Apple's map VoiceOver finds" passed after 0.589 seconds.
+◇ Test "both maps draw a coordinate at the same point" started.
+◇ Test case passing 4 arguments latitude → 47.6, longitude → -122.33, zoom → 12.0, bearing → 0.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:41.336791+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+22026-12-29 20:16:41.391291+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+026-12-29 20:16:41.336583+0000 MC1[28048:83487] [UserDefaults] Unable set value for key "NeedsFallbackRegions": GeoServices.GEODXPCError(domain: "GEOConfigErrorDomain", code: 2, description: "missing entitlement \"\" to set \"NeedsFallbackRegions\"", userInfo: [:])
+​◇ Test case passing 4 arguments latitude → 18.4, longitude → -66.1, zoom → 9.5, bearing → 0.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:41.546122+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:41.615531+0000 MC1[28048:80981] [Memory] Resetting GeoCSS zone allocator at address 0x112663000 with 17593 allocations still alive
+​◇ Test case passing 4 arguments latitude → 26.37, longitude → -80.1, zoom → 15.0, bearing → 37.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:41.711269+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:41.756098+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:41.809601+0000 MC1[28048:80981] [Memory] Resetting GeoCSS zone allocator at address 0x112663000 with 17593 allocations still alive
+​◇ Test case passing 4 arguments latitude → -33.9, longitude → 151.2, zoom → 6.0, bearing → 210.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:41.840938+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:41.889219+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+​◇ Test case passing 4 arguments latitude → 0.0, longitude → 170.0, zoom → 5.0, bearing → 90.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:42.045246+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:42.092717+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+​◇ Test case passing 4 arguments latitude → 0.0, longitude → 170.0, zoom → 5.0, bearing → 0.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:42.193157+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:42.233621+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:42.297282+0000 MC1[28048:80981] [Memory] Resetting GeoCSS zone allocator at address 0x112663000 with 17593 allocations still alive
+​◇ Test case passing 4 arguments latitude → 47.6, longitude → -122.33, zoom → 3.0, bearing → 0.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:42.342304+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:42.400589+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+​◇ Test case passing 4 arguments latitude → 47.6, longitude → -122.33, zoom → 7.0, bearing → 45.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:42.516820+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:42.561543+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+​◇ Test case passing 4 arguments latitude → 47.6, longitude → -122.33, zoom → 9.0, bearing → 45.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:42.660248+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:42.719596+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+​◇ Test case passing 4 arguments latitude → 26.37, longitude → -80.1, zoom → 19.0, bearing → 0.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:42.883872+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:42.933552+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:43.024649+0000 MC1[28048:80981] [Memory] Resetting GeoCSS zone allocator at address 0x112663000 with 17593 allocations still alive
+​◇ Test case passing 4 arguments latitude → -17.0, longitude → 179.95, zoom → 9.5, bearing → 37.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:43.066371+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:43.143104+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:43.235370+0000 MC1[28048:80981] [Memory] Resetting GeoCSS zone allocator at address 0x112663000 with 17593 allocations still alive
+​◇ Test case passing 4 arguments latitude → -17.0, longitude → -179.9, zoom → 6.0, bearing → 0.0 to "both maps draw a coordinate at the same point" started.
+2026-12-29 20:16:43.278391+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:43.334321+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:43.403933+0000 MC1[28048:80981] [Memory] Resetting GeoCSS zone allocator at address 0x112663000 with 17593 allocations still alive
+​✔ Test "both maps draw a coordinate at the same point" with 12 test cases passed after 2.139 seconds.
+◇ Test "a rotated map that Apple keeps facing north turns back to north when it settles" started.
+2026-12-29 20:16:43.439905+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:43.482548+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+✔ Test "a rotated map that Apple keeps facing north turns back to north when it settles" passed after 0.867 seconds.
+◇ Test "picking Apple Maps while zoomed out and rotated turns the map back to north" started.
+2026-12-29 20:16:44.376412+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:44.417087+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:44.792038+0000 MC1[28048:80981] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+✔ Test "picking Apple Maps while zoomed out and rotated turns the map back to north" passed after 0.579 seconds.
+◇ Test "touching the map while it turns does not repeat the turn without end" started.
+2026-12-29 20:16:44.963077+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:45.004149+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:45.406269+0000 MC1[28048:80981] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+✔ Test "touching the map while it turns does not repeat the turn without end" passed after 0.576 seconds.
+◇ Test "MapLibre straightening a small twist by itself does not repeat the turn without end" started.
+2026-12-29 20:16:45.498824+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:45.545597+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:45.891715+0000 MC1[28048:80981] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+✔ Test "MapLibre straightening a small twist by itself does not repeat the turn without end" passed after 0.466 seconds.
+◇ Test "turning back to north lets another camera move finish first" started.
+2026-12-29 20:16:45.968142+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:46.083689+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+2026-12-29 20:16:46.545910+0000 MC1[28048:80981] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-29 20:16:46.605913+0000 MC1[28048:80981] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+2026-12-29 20:16:46.662640+0000 MC1[28048:80981] [VKDefault] Failed to acquire drawable, rendering to temporary texture
+✔ Test "turning back to north lets another camera move finish first" passed after 0.858 seconds.
+◇ Test "a rotated map zoomed in keeps its heading" started.
+2026-12-29 20:16:46.846058+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:46.857721+0000 MC1[28048:82312] [Memory] Resetting GeoGL zone allocator at address 0x11272e800 with 653 allocations still alive
+2026-12-29 20:16:46.906793+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+✔ Test "a rotated map zoomed in keeps its heading" passed after 0.214 seconds.
+◇ Test "resizing the map keeps both maps lined up" started.
+2026-12-29 20:16:47.031302+0000 MC1[28048:80981] [ResourceManifest] Failed to locate resource named "default.csv"
+2026-12-29 20:16:47.078708+0000 MC1[28048:80981] [API] CAMetalLayer ignoring invalid setDrawableSize width=0.000000 height=0.000000
+✔ Test "resizing the map keeps both maps lined up" passed after 0.183 seconds.
+✔ Suite "Apple Maps basemap" passed after 8.924 seconds.
+◇ Suite "MC1 map grid" started.
+◇ Test "MC1MapView defaults showsGrid to false" started.
+✔ Test "MC1MapView defaults showsGrid to false" passed after 0.004 seconds.
+◇ Test "grid layers insert below the overlay base anchor" started.
+✔ Test "grid layers insert below the overlay base anchor" passed after 0.034 seconds.
+◇ Test "turning the grid off hides the layers and turning it on reuses or rebuilds" started.
+✔ Test "turning the grid off hides the layers and turning it on reuses or rebuilds" passed after 0.053 seconds.
+◇ Test "reloading the style keeps the grid under the overlay base anchor" started.
+✔ Test "reloading the style keeps the grid under the overlay base anchor" passed after 0.074 seconds.
+◇ Test "palette follows basemap style offline state and high contrast" started.
+◇ Test case passing 6 arguments isDarkMode → false, isOffline → false, mapStyle → .standard, isHighContrast → false, expectedDarkBasemap → false, expectedStrokeOpacity → 0.55 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → true, isOffline → false, mapStyle → .standard, isHighContrast → false, expectedDarkBasemap → true, expectedStrokeOpacity → 0.4 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → true, isOffline → true, mapStyle → .standard, isHighContrast → false, expectedDarkBasemap → false, expectedStrokeOpacity → 0.55 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → true, isOffline → false, mapStyle → .apple, isHighContrast → false, expectedDarkBasemap → true, expectedStrokeOpacity → 0.4 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → true, isOffline → true, mapStyle → .apple, isHighContrast → false, expectedDarkBasemap → false, expectedStrokeOpacity → 0.55 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → true, isOffline → false, mapStyle → .satellite, isHighContrast → false, expectedDarkBasemap → false, expectedStrokeOpacity → 0.55 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → true, isOffline → false, mapStyle → .topo, isHighContrast → false, expectedDarkBasemap → false, expectedStrokeOpacity → 0.55 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → false, isOffline → false, mapStyle → .standard, isHighContrast → true, expectedDarkBasemap → false, expectedStrokeOpacity → 0.8 to "palette follows basemap style offline state and high contrast" started.
+​◇ Test case passing 6 arguments isDarkMode → true, isOffline → false, mapStyle → .standard, isHighContrast → true, expectedDarkBasemap → true, expectedStrokeOpacity → 0.7 to "palette follows basemap style offline state and high contrast" started.
+​✔ Test "palette follows basemap style offline state and high contrast" with 9 test cases passed after 0.549 seconds.
+◇ Test "applyGridPaint updates grid layer opacity and tracks lastAppliedGridPalette" started.
+✔ Test "applyGridPaint updates grid layer opacity and tracks lastAppliedGridPalette" passed after 0.045 seconds.
+◇ Test "a bounds size change refreshes the grid shape" started.
+✔ Test "a bounds size change refreshes the grid shape" passed after 0.047 seconds.
+◇ Test "world lines clamp to the Mercator limit and subdivide a full span" started.
+✔ Test "world lines clamp to the Mercator limit and subdivide a full span" passed after 0.020 seconds.
+✔ Suite "MC1 map grid" passed after 1.079 seconds.
+◇ Suite "MapViewModel Advanced Filters" started.
+◇ Test "max age keeps repeaters heard within two hours" started.
+✔ Test "max age keeps repeaters heard within two hours" passed after 0.006 seconds.
+◇ Test "min age keeps only quiet nodes" started.
+✔ Test "min age keeps only quiet nodes" passed after 0.001 seconds.
+◇ Test "never heard contacts hide only while last heard is active" started.
+✔ Test "never heard contacts hide only while last heard is active" passed after 0.001 seconds.
+◇ Test "discovered nodes use their last heard date" started.
+✔ Test "discovered nodes use their last heard date" passed after 0.001 seconds.
+◇ Test "flood routed contacts use inbound advert hops" started.
+✔ Test "flood routed contacts use inbound advert hops" passed after 0.001 seconds.
+◇ Test "routed contacts use out path hops" started.
+✔ Test "routed contacts use out path hops" passed after 0.001 seconds.
+◇ Test "hop range filters discovered nodes and hides unknown" started.
+✔ Test "hop range filters discovered nodes and hides unknown" passed after 0.001 seconds.
+◇ Test "favorites mode still applies advanced filters" started.
+✔ Test "favorites mode still applies advanced filters" passed after 0.015 seconds.
+◇ Test "type toggles and both dimensions combine with and" started.
+✔ Test "type toggles and both dimensions combine with and" passed after 0.001 seconds.
+◇ Test "refreshTimeWindow ages pins out as the clock advances" started.
+2026-12-29 20:16:48.487188+0000 MC1[28048:82305] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "refreshTimeWindow ages pins out as the clock advances" passed after 0.243 seconds.
+✔ Suite "MapViewModel Advanced Filters" passed after 0.295 seconds.
+◇ Suite "MapViewModel Discovered Pins" started.
+◇ Test "load without discovered shows only contacts" started.
+2026-12-29 20:16:48.717311+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "load without discovered shows only contacts" passed after 0.062 seconds.
+◇ Test "load with discovered unions located nodes" started.
+2026-12-29 20:16:48.774855+0000 MC1[28048:83786] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "load with discovered unions located nodes" passed after 0.024 seconds.
+◇ Test "load with discovered dedupes by public key" started.
+2026-12-29 20:16:48.806261+0000 MC1[28048:83786] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "load with discovered dedupes by public key" passed after 0.028 seconds.
+◇ Test "load with discovered dedupes unlocated contact public key" started.
+2026-12-29 20:16:48.835799+0000 MC1[28048:83786] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "load with discovered dedupes unlocated contact public key" passed after 0.040 seconds.
+◇ Test "center on all includes discovered when enabled" started.
+2026-12-29 20:16:48.874615+0000 MC1[28048:83786] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "center on all includes discovered when enabled" passed after 0.036 seconds.
+◇ Test "center on all enabled when only discovered located" started.
+2026-12-29 20:16:48.905733+0000 MC1[28048:82311] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "center on all enabled when only discovered located" passed after 0.016 seconds.
+◇ Test "center on all disabled when only discovered and showDiscovered false" started.
+2026-12-29 20:16:48.923245+0000 MC1[28048:82305] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "center on all disabled when only discovered and showDiscovered false" passed after 0.018 seconds.
+◇ Test "load with filter discovered false clears prior discovered pins" started.
+2026-12-29 20:16:48.946384+0000 MC1[28048:83786] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "load with filter discovered false clears prior discovered pins" passed after 0.025 seconds.
+◇ Test "load with nil providers clears pins and error" started.
+2026-12-29 20:16:48.964476+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "load with nil providers clears pins and error" passed after 0.017 seconds.
+◇ Test "discovered without location is omitted" started.
+2026-12-29 20:16:48.986055+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "discovered without location is omitted" passed after 0.018 seconds.
+◇ Test "discovered with invalid coordinate is omitted" started.
+2026-12-29 20:16:49.006986+0000 MC1[28048:82311] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "discovered with invalid coordinate is omitted" passed after 0.021 seconds.
+◇ Test "schedule coalesced reload uses trailing filter state" started.
+2026-12-29 20:16:49.032713+0000 MC1[28048:82310] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "schedule coalesced reload uses trailing filter state" passed after 0.239 seconds.
+◇ Test "newer load wins over older filter with discovered true" started.
+2026-12-29 20:16:49.263878+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "newer load wins over older filter with discovered true" passed after 0.027 seconds.
+◇ Test "lookup helpers resolve contact and discovered" started.
+2026-12-29 20:16:49.296741+0000 MC1[28048:82305] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "lookup helpers resolve contact and discovered" passed after 0.031 seconds.
+◇ Test "lookup helpers return nil for filter-hidden pins still in caches" started.
+2026-12-29 20:16:49.332587+0000 MC1[28048:82303] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "lookup helpers return nil for filter-hidden pins still in caches" passed after 0.045 seconds.
+◇ Test "centerOnAllContacts under type filter excludes hidden far pin" started.
+2026-12-29 20:16:49.376318+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "centerOnAllContacts under type filter excludes hidden far pin" passed after 0.024 seconds.
+◇ Test "centerOnAllContacts under favorites excludes non-favorite far pin" started.
+2026-12-29 20:16:49.399980+0000 MC1[28048:82311] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "centerOnAllContacts under favorites excludes non-favorite far pin" passed after 0.028 seconds.
+◇ Test "load failure latches pending filter and rebuilds pins" started.
+2026-12-29 20:16:49.433615+0000 MC1[28048:82310] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "load failure latches pending filter and rebuilds pins" passed after 0.053 seconds.
+◇ Test "types off hide matching contact pins" started.
+2026-12-29 20:16:49.490921+0000 MC1[28048:82310] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "types off hide matching contact pins" passed after 0.031 seconds.
+◇ Test "favorites only plots favorite contacts and no discovered" started.
+2026-12-29 20:16:49.510987+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "favorites only plots favorite contacts and no discovered" passed after 0.031 seconds.
+◇ Test "favorites off restores type and discovered pin set" started.
+2026-12-29 20:16:49.549790+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "favorites off restores type and discovered pin set" passed after 0.032 seconds.
+◇ Test "dropped pin survives filter change" started.
+2026-12-29 20:16:49.579720+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "dropped pin survives filter change" passed after 0.033 seconds.
+◇ Test "coalesced reload latches full filter favorites with discovered storage" started.
+2026-12-29 20:16:49.608521+0000 MC1[28048:82303] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "coalesced reload latches full filter favorites with discovered storage" passed after 0.231 seconds.
+◇ Test "applyFilter after load does not require second fetch for type toggle" started.
+2026-12-29 20:16:49.844683+0000 MC1[28048:82303] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "applyFilter after load does not require second fetch for type toggle" passed after 0.024 seconds.
+◇ Test "warm applyFilter turns discovered on from unfiltered cache without reload" started.
+2026-12-29 20:16:49.868222+0000 MC1[28048:82310] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "warm applyFilter turns discovered on from unfiltered cache without reload" passed after 0.026 seconds.
+◇ Test "type filter hides matching discovered node types" started.
+2026-12-29 20:16:49.900399+0000 MC1[28048:82310] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "type filter hides matching discovered node types" passed after 0.034 seconds.
+◇ Test "scheduleFilterChange warm latches pending over coalesced reload" started.
+2026-12-29 20:16:49.926577+0000 MC1[28048:82305] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "scheduleFilterChange warm latches pending over coalesced reload" passed after 0.233 seconds.
+◇ Test "scheduleFilterChange cold path loads before warm apply" started.
+2026-12-29 20:16:50.164717+0000 MC1[28048:82310] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "scheduleFilterChange cold path loads before warm apply" passed after 0.226 seconds.
+◇ Test "make contact frame passes fields including type raw value" started.
+✔ Test "make contact frame passes fields including type raw value" passed after 0.001 seconds.
+✔ Suite "MapViewModel Discovered Pins" passed after 1.676 seconds.
+◇ Suite "MapViewModel Focus Tests" started.
+◇ Test "focusOnCoordinate drops a pin and centers the camera" started.
+✔ Test "focusOnCoordinate drops a pin and centers the camera" passed after 0.001 seconds.
+◇ Test "clearFocusedPin removes the dropped pin" started.
+✔ Test "clearFocusedPin removes the dropped pin" passed after 0.001 seconds.
+◇ Test "focusOnCoordinate overwrites an existing dropped pin (single-pin invariant)" started.
+✔ Test "focusOnCoordinate overwrites an existing dropped pin (single-pin invariant)" passed after 0.001 seconds.
+◇ Test "loadMapData preserves a previously dropped pin" started.
+2026-12-29 20:16:50.437919+0000 MC1[28048:82303] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "loadMapData preserves a previously dropped pin" passed after 0.030 seconds.
+◇ Test "applyInitialCamera restores a saved region on a fresh map" started.
+✔ Test "applyInitialCamera restores a saved region on a fresh map" passed after 0.001 seconds.
+◇ Test "applyInitialCamera frames all contacts when nothing is saved" started.
+2026-12-29 20:16:50.466260+0000 MC1[28048:82303] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "applyInitialCamera frames all contacts when nothing is saved" passed after 0.025 seconds.
+◇ Test "applyInitialCamera leaves the camera unset when nothing is saved and there are no contacts" started.
+✔ Test "applyInitialCamera leaves the camera unset when nothing is saved and there are no contacts" passed after 0.001 seconds.
+◇ Test "applyInitialCamera defers to a pending focus target" started.
+✔ Test "applyInitialCamera defers to a pending focus target" passed after 0.001 seconds.
+◇ Test "applyInitialCamera defers to an existing dropped pin" started.
+✔ Test "applyInitialCamera defers to an existing dropped pin" passed after 0.001 seconds.
+◇ Test "applyInitialCamera leaves an already-aimed camera untouched" started.
+✔ Test "applyInitialCamera leaves an already-aimed camera untouched" passed after 0.001 seconds.
+◇ Test "centerOnAllContacts excludes distant outlier, emits notice, and expands via showAllFromOutlierNotice" started.
+2026-12-29 20:16:50.544587+0000 MC1[28048:82312] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "centerOnAllContacts excludes distant outlier, emits notice, and expands via showAllFromOutlierNotice" passed after 0.042 seconds.
+◇ Test "user pan, filter change, and focus clear active outlierNotice" started.
+2026-12-29 20:16:50.573446+0000 MC1[28048:83786] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "user pan, filter change, and focus clear active outlierNotice" passed after 0.022 seconds.
+✔ Suite "MapViewModel Focus Tests" passed after 0.202 seconds.
+◇ Suite "MapView Time-Window Gating" started.
+◇ Test "returning to map tab or active phase refreshes aged-out pins immediately" started.
+2026-12-29 20:16:50.614262+0000 MC1[28048:83786] [ModelContext] SwiftData.ModelContext: Unbinding from the main queue. This context was instantiated on the main queue but is being used off it. ModelContexts are not Sendable, consider using a ModelActor.
+✔ Test "returning to map tab or active phase refreshes aged-out pins immediately" passed after 0.141 seconds.
+✔ Suite "MapView Time-Window Gating" passed after 0.142 seconds.
+◇ Suite "MapViewportHandoff" started.
+◇ Test "newest ready renderer owns captures while retiring renderer keeps capturing until replaced" started.
+✔ Test "newest ready renderer owns captures while retiring renderer keeps capturing until replaced" passed after 0.002 seconds.
+◇ Test "end clears ownership and rejects later mounts and captures" started.
+✔ Test "end clears ownership and rejects later mounts and captures" passed after 0.001 seconds.
+✔ Suite "MapViewportHandoff" passed after 0.003 seconds.
+✔ Test run with 80 tests in 7 suites passed after 12.326 seconds.
+2026-12-29 20:16:50.837 xcodebuild[24101:68873] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:16:50.840 xcodebuild[24101:68873] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:16:50.844 xcodebuild[24101:68873] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 20:16:51.331 xcodebuild[24101:68873] [MT] IDETestOperationsObserverDebug: 71.983 elapsed -- Testing started completed.
+2026-12-29 20:16:51.331 xcodebuild[24101:68873] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 20:16:51.331 xcodebuild[24101:68873] [MT] IDETestOperationsObserverDebug: 71.983 sec, +71.983 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/derived-shared/Logs/Test/Test-MC1-2026.12.29_20-15-38-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

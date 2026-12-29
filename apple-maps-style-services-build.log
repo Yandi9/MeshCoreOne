@@ -1,0 +1,469 @@
+Fetching https://github.com/apple/swift-crypto.git from cache
+Fetched https://github.com/apple/swift-crypto.git from cache (0.76s)
+Computing version for https://github.com/apple/swift-crypto.git
+Computed https://github.com/apple/swift-crypto.git at 5.0.0 (8.78s)
+Fetching https://github.com/apple/swift-asn1.git from cache
+Fetched https://github.com/apple/swift-asn1.git from cache (6.14s)
+Computing version for https://github.com/apple/swift-asn1.git
+Computed https://github.com/apple/swift-asn1.git at 1.8.1 (7.70s)
+Creating working copy for https://github.com/apple/swift-crypto.git
+Working copy of https://github.com/apple/swift-crypto.git resolved at 5.0.0
+Creating working copy for https://github.com/apple/swift-asn1.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.8.1
+Building for debugging...
+[Computing dependencies]
+[Provisioning 3 / 10]
+[Pre-planning 1 / 214]
+[Planning 185 / 214]
+[Planning deferred tasks]
+[Constructing 1 / 492]
+[24 / 124] MeshCore
+[64 / 124] MC1Services_MC1Services
+[78 / 124] MC1Services_MC1ServicesTests
+[80 / 124] MC1Services_MC1ServicesTests
+[82 / 124]
+[84 / 126] MeshCoreTestSupport
+[87 / 163]
+[88 / 174]
+[91 / 174]
+[93 / 174]
+[94 / 174]
+[96 / 174]
+[99 / 174]
+[102 / 174]
+[104 / 174]
+[105 / 174]
+[108 / 174]
+[109 / 174]
+[110 / 174]
+[111 / 174]
+[112 / 174]
+[115 / 174]
+[116 / 174]
+[119 / 174]
+[120 / 174]
+[121 / 174]
+[122 / 174]
+[126 / 174] MeshCoreTestSupport
+[128 / 174] MeshCore
+[129 / 174] MeshCoreTestSupport
+[138 / 174] MeshCore
+[141 / 174] MeshCoreTestSupport-product
+[142 / 174] MeshCoreTestSupport-product
+[144 / 174] MeshCore
+[145 / 174] MeshCore-product
+[146 / 174] MeshCore-product
+[147 / 175] MeshCoreTestSupport
+[147 / 175] MC1Services
+[147 / 201]
+[150 / 236]
+[152 / 236]
+[154 / 236]
+[155 / 236]
+[157 / 236]
+[159 / 236]
+[160 / 236]
+[162 / 236]
+[163 / 236]
+[164 / 236]
+[165 / 236]
+[167 / 236]
+[169 / 236]
+[171 / 236]
+[173 / 236]
+[175 / 236]
+[177 / 236]
+[180 / 236]
+[181 / 236] MeshCore
+[181 / 236]
+[182 / 236]
+[183 / 236]
+[184 / 236]
+[185 / 236]
+[186 / 236]
+[187 / 236]
+[191 / 236] MC1Services
+[192 / 236] MC1Services
+[193 / 236] MC1Services
+[194 / 236] MC1Services
+[195 / 236] MC1Services
+[196 / 236] MC1Services
+[197 / 236] MC1Services
+[198 / 236] MC1Services
+[203 / 236] MC1Services
+[204 / 236] MC1ServicesTests-product
+[205 / 236] MC1ServicesTests-product
+[207 / 236] MC1Services
+[208 / 236] MC1Services
+[209 / 236] MC1Services
+[210 / 236] MC1Services
+[211 / 236] MC1Services
+[212 / 236] MC1Services
+[213 / 236] MC1Services
+[214 / 236] MC1Services
+[215 / 236] MC1Services
+[216 / 236] MC1Services
+[216 / 236]
+[218 / 236]
+[218 / 236] MC1Services
+[219 / 236] MC1Services
+[220 / 236] MC1Services
+[225 / 237]
+[226 / 237] MC1ServicesTests-product
+[228 / 257]
+[230 / 257]
+[233 / 257] MC1ServicesTests-product
+[235 / 257] MC1ServicesTests-product
+[236 / 257] MC1ServicesTests-product
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:42:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m40 |[0;0m     }
+ [0;36m41 |[0;0m 
+ [0;36m42 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m43 |[0;0m       try await invoke(text: "Hello", to: repeater)
+ [0;36m44 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:49:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m47 |[0;0m     }
+ [0;36m48 |[0;0m 
+ [0;36m49 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m50 |[0;0m       try await invoke(text: longText, to: contact)
+ [0;36m51 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:121:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m119 |[0;0m     await service.insertInFlightRetryForTest(messageID)
+[0;36m120 |[0;0m 
+[0;36m121 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m122 |[0;0m       _ = try await service.sendPendingDirectMessage(messageID: messageID, to: contact)
+[0;36m123 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:134:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m132 |[0;0m     let contact = ContactDTO.testContact(radioID: testDeviceID)
+[0;36m133 |[0;0m 
+[0;36m134 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m135 |[0;0m       _ = try await service.sendPendingDirectMessage(messageID: UUID(), to: contact)
+[0;36m136 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:150:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m148 |[0;0m       nodeNameByteCount: ProtocolLimits.maxUsableNameBytes
+[0;36m149 |[0;0m     )
+[0;36m150 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m151 |[0;0m       _ = try await service.createPendingChannelMessage(
+[0;36m152 |[0;0m         text: String(repeating: "a", count: fallbackCap + 1),
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:175:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m173 |[0;0m     #expect(accepted.status == .pending)
+[0;36m174 |[0;0m 
+[0;36m175 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m176 |[0;0m       _ = try await service.createPendingChannelMessage(
+[0;36m177 |[0;0m         text: over, channelIndex: 0, radioID: testDeviceID
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:184:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m182 |[0;0m     }
+[0;36m183 |[0;0m 
+[0;36m184 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m185 |[0;0m       _ = try await service.sendChannelMessage(
+[0;36m186 |[0;0m         text: over, channelIndex: 0, radioID: testDeviceID
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:246:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m244 |[0;0m     let (service, _) = try await MessageService.createForTesting()
+[0;36m245 |[0;0m 
+[0;36m246 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m247 |[0;0m       try await service.sendPendingChannelMessage(messageID: UUID())
+[0;36m248 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:302:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m300 |[0;0m     let (service, _) = try await MessageService.createForTesting()
+[0;36m301 |[0;0m 
+[0;36m302 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m303 |[0;0m       try await service.resendChannelMessage(messageID: UUID())
+[0;36m304 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/MessageServiceSendTests.swift:318:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m316 |[0;0m     try await dataStore.saveMessage(dm)
+[0;36m317 |[0;0m 
+[0;36m318 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m319 |[0;0m       try await service.resendChannelMessage(messageID: messageID)
+[0;36m320 |[0;0m     } throws: { error in
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[241 / 257] MC1ServicesTests-product
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Connection/LastConnectionStoreTests.swift:18:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m16 |[0;0m   @Test
+ [0;36m17 |[0;0m   func `persist then read round-trips deviceID, radioID, and deviceName`() throws {
+ [0;36m18 |[0;0m     try withIsolatedDefaults { defaults in
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m19 |[0;0m       let store = LastConnectionStore(defaults: defaults)
+ [0;36m20 |[0;0m       let deviceID = UUID()
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Connection/LastConnectionStoreTests.swift:33:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m31 |[0;0m   @Test
+ [0;36m32 |[0;0m   func `clear removes all three persisted values for the holder`() throws {
+ [0;36m33 |[0;0m     try withIsolatedDefaults { defaults in
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m34 |[0;0m       let store = LastConnectionStore(defaults: defaults)
+ [0;36m35 |[0;0m       let deviceID = UUID()
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Connection/LastConnectionStoreTests.swift:48:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m46 |[0;0m   @Test
+ [0;36m47 |[0;0m   func `clear for a non-holder leaves last-connection keys intact`() throws {
+ [0;36m48 |[0;0m     try withIsolatedDefaults { defaults in
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m49 |[0;0m       let store = LastConnectionStore(defaults: defaults)
+ [0;36m50 |[0;0m       let holder = UUID()
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/ConnectionManagerCircuitBreakerTests.swift:90:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m88 |[0;0m     manager.recordConnectionFailure()
+[0;36m89 |[0;0m 
+[0;36m90 |[0;0m     try await #expect {
+   [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m91 |[0;0m       try await manager.connect(to: UUID())
+[0;36m92 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/ConnectionManagerPairingTests.swift:33:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m31 |[0;0m     let (manager, _) = try ConnectionManager.createForTesting()
+ [0;36m32 |[0;0m 
+ [0;36m33 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m34 |[0;0m       _ = try await manager.unfavoritedNodeCount()
+ [0;36m35 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/ConnectionManagerPairingTests.swift:45:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m43 |[0;0m     let (manager, _) = try ConnectionManager.createForTesting()
+ [0;36m44 |[0;0m 
+ [0;36m45 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m46 |[0;0m       _ = try await manager.removeUnfavoritedNodes()
+ [0;36m47 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/ConnectionManagerPairingTests.swift:57:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m55 |[0;0m     let (manager, _) = try ConnectionManager.createForTesting()
+ [0;36m56 |[0;0m 
+ [0;36m57 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m58 |[0;0m       _ = try await manager.removeStaleNodes(olderThanDays: 30)
+ [0;36m59 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/ConnectionManagerPairingTests.swift:73:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m71 |[0;0m     manager.setTestState(isPairingInProgress: true)
+ [0;36m72 |[0;0m 
+ [0;36m73 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m74 |[0;0m       try await manager.pairNewDevice()
+ [0;36m75 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/ConnectionManagerPortOwnershipTests.swift:173:32: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'manager.currentConnection' never equals 'nil' (from macro 'require')[0;0m
+[0;36m171 |[0;0m         let result = try await manager.connect(to: target, forceFullSync: true, forceReconnect: true)
+[0;36m172 |[0;0m         #expect(manager.isCurrent(result))
+[0;36m173 |[0;0m         current = try #require([4;39mmanager.currentConnection[0;0m)
+    [0;36m|[0;0m                                `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'manager.currentConnection' never equals 'nil' (from macro 'require')[0;0m
+[0;36m174 |[0;0m         #expect((current?.device.radioID == saved.radioID) == (choice == .sameRadio))
+[0;36m175 |[0;0m       case .disconnect:
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/MCOImageBinarySendTests.swift:166:23: [1;33mwarning: [1;39mresult of call to 'sendChannelMessage(text:channelIndex:radioID:textType:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m164 |[0;0m     try await store.saveDevice(.testDevice(radioID: radioID, firmwareVersion: 11))
+[0;36m165 |[0;0m     #expect(MCOImageCodec.content(from: text) == nil)
+[0;36m166 |[0;0m     try await service.sendChannelMessage(text: text, channelIndex: 0, radioID: radioID)
+    [0;36m|[0;0m                       `- [1;33mwarning: [1;39mresult of call to 'sendChannelMessage(text:channelIndex:radioID:textType:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m167 |[0;0m     #expect(await session.sendChannelDataInvocations.isEmpty)
+[0;36m168 |[0;0m     #expect(await session.sendChannelMessageInvocations.count == 1)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[243 / 257] MC1ServicesTests-product
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/ReactionServiceTests.swift:34:19: [1;33mwarning: [1;39mresult of call to 'indexMessage(id:channelIndex:target:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m32 |[0;0m     let timestamp: UInt32 = 1_704_067_200
+ [0;36m33 |[0;0m 
+ [0;36m34 |[0;0m     await service.indexMessage(
+    [0;36m|[0;0m                   `- [1;33mwarning: [1;39mresult of call to 'indexMessage(id:channelIndex:target:)' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m35 |[0;0m       id: messageID,
+ [0;36m36 |[0;0m       channelIndex: 0,
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/RemoteNodeLoginLifecycleTests.swift:165:14: [1;33mwarning: [1;39mweak variable 'weakService' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+[0;36m163 |[0;0m       keychainService: KeychainService()
+[0;36m164 |[0;0m     )
+[0;36m165 |[0;0m     weak var weakService = service
+    [0;36m|[0;0m              `- [1;33mwarning: [1;39mweak variable 'weakService' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+[0;36m166 |[0;0m 
+[0;36m167 |[0;0m     await service?.startSessionKeepAlive(
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[244 / 257] MC1ServicesTests-product
+macro expansion #expect:1:22: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+`- /Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/SyncCoordinatorMessageHandlerTests.swift:267:57: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m265 |[0;0m     #expect(current.lastMessageDate == nil)
+[0;36m266 |[0;0m     #expect(current.lastHeardTimestamp == contact.lastHeardTimestamp)
+[0;36m267 |[0;0m     [4;39m#expect(await coordinator.conversationsVersion == 0)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(await coordinator.conversationsVersion == 0,expression: .__fromSyntaxNode("await coordinator.conversationsVersion == 0"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m268 |[0;0m 
+[0;36m269 |[0;0m     await deliver(makeDirectArrival("safe", key: key, timestamp: 51), contact, .live, scope, preference)
+
+macro expansion #expect:1:22: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+`- /Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/SyncCoordinatorMessageHandlerTests.swift:272:57: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m270 |[0;0m     #expect(try await store.fetchMessages(contactID: contact.id).map(\.text) == ["safe"])
+[0;36m271 |[0;0m     #expect(try await store.fetchContact(id: contact.id)?.unreadCount == 1)
+[0;36m272 |[0;0m     [4;39m#expect(await coordinator.conversationsVersion == 1)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(await coordinator.conversationsVersion == 1,expression: .__fromSyntaxNode("await coordinator.conversationsVersion == 1"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m273 |[0;0m   }
+[0;36m274 |[0;0m 
+
+macro expansion #expect:1:22: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+`- /Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/SyncCoordinatorMessageHandlerTests.swift:341:57: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m339 |[0;0m     #expect(try await store.fetchMessages(contactID: captured.id).isEmpty)
+[0;36m340 |[0;0m     #expect(try await store.recentlyBlockedMessages().isEmpty)
+[0;36m341 |[0;0m     [4;39m#expect(await coordinator.conversationsVersion == 0)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(await coordinator.conversationsVersion == 0,expression: .__fromSyntaxNode("await coordinator.conversationsVersion == 0"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m342 |[0;0m   }
+[0;36m343 |[0;0m 
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/SyncCoordinatorMessageHandlerTests.swift:528:7: [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m526 |[0;0m     )))
+[0;36m527 |[0;0m     try await waitUntil("fresh channel arrival was not published") {
+[0;36m528 |[0;0m       await coordinator.conversationsVersion == 1
+    [0;36m|[0;0m       `- [1;33mwarning: [1;39mno 'async' operations occur within 'await' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m529 |[0;0m     }
+[0;36m530 |[0;0m     #expect(try await store.fetchMessages(radioID: radioID, channelIndex: 0).map(\.text) == ["after cancellation"])
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/SyncCoordinatorTests.swift:550:26: [1;33mwarning: [1;39mexpression of type 'FullSyncResult' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m548 |[0;0m 
+ [0;36m549 |[0;0m     do {
+ [0;36m550 |[0;0m       try await [4;39msyncTask.value[0;0m
+     [0;36m|[0;0m                          `- [1;33mwarning: [1;39mexpression of type 'FullSyncResult' is unused[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+ [0;36m551 |[0;0m       Issue.record("Expected cancellation")
+ [0;36m552 |[0;0m     } catch is CancellationError {
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[245 / 257] MC1ServicesTests-product
+[246 / 257] MC1ServicesTests-product
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Services/ChatSendQueueReactionTests.swift:233:32: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'connection.services.chatSendQueueService' never equals 'nil' (from macro 'require')[0;0m
+[0;36m231 |[0;0m       )
+[0;36m232 |[0;0m       try await env.manager.persistenceStore.saveMessage(image)
+[0;36m233 |[0;0m       let queue = try #require([4;39mconnection.services.chatSendQueueService[0;0m)
+    [0;36m|[0;0m                                `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'connection.services.chatSendQueueService' never equals 'nil' (from macro 'require')[0;0m
+[0;36m234 |[0;0m       let outgoing = try await queue.enqueueReaction(to: image, emoji: "👍", senderName: Self.senderName)
+[0;36m235 |[0;0m       #expect(outgoing == nil)
+[247 / 257] MC1ServicesTests-product
+[248 / 257] MC1ServicesTests-product
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/ConnectionManagerRetryBudgetTests.swift:153:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m151 |[0;0m 
+[0;36m152 |[0;0m     let deviceID = UUID()
+[0;36m153 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m154 |[0;0m       try await manager.connect(to: deviceID)
+[0;36m155 |[0;0m     } throws: { error in
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[249 / 257] MC1ServicesTests-product
+[250 / 257] MC1ServicesTests-product
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Mocks/MockPersistenceStore.swift:458:12: [1;33mwarning: [1;39mvariable 'message' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m456 |[0;0m       throw error
+ [0;36m457 |[0;0m     }
+ [0;36m458 |[0;0m     if var message = messages[id] {
+     [0;36m|[0;0m            `- [1;33mwarning: [1;39mvariable 'message' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m459 |[0;0m       messages[id] = MessageDTO(
+ [0;36m460 |[0;0m         id: message.id,
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/Mocks/MockPersistenceStore.swift:511:12: [1;33mwarning: [1;39mvariable 'message' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m509 |[0;0m       throw error
+ [0;36m510 |[0;0m     }
+ [0;36m511 |[0;0m     if var message = messages[id] {
+     [0;36m|[0;0m            `- [1;33mwarning: [1;39mvariable 'message' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\]
+ [0;36m512 |[0;0m       // Mirror PersistenceStore.updateMessageAck: a terminal row
+ [0;36m513 |[0;0m       // (.delivered/.failed) is not flipped by a late ACK; only the
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[251 / 257] MC1ServicesTests-product
+[251 / 257] AllIncludingTests
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/PairingStrandedAssociationTests.swift:40:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m38 |[0;0m     manager.otherAppWaitStrategyOverride = { _ in false }
+ [0;36m39 |[0;0m 
+ [0;36m40 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+ [0;36m41 |[0;0m       try await manager.pairNewDevice()
+ [0;36m42 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/PairingStrandedAssociationTests.swift:342:26: [1;33mwarning: [1;39massuming you mean 'Optional<ConnectionIntent>.none'; did you mean 'ConnectionIntent.none' instead?[0;0m
+[0;36m340 |[0;0m       connectionState: .disconnected,
+[0;36m341 |[0;0m       currentTransportType: .bluetooth,
+[0;36m342 |[0;0m       connectionIntent: .none
+    [0;36m|[0;0m                         |`- [1;33mwarning: [1;39massuming you mean 'Optional<ConnectionIntent>.none'; did you mean 'ConnectionIntent.none' instead?[0;0m
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39muse 'ConnectionIntent.none' instead[0;0m
+[0;36m343 |[0;0m     )
+[0;36m344 |[0;0m 
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/PairingStrandedAssociationTests.swift:375:26: [1;33mwarning: [1;39massuming you mean 'Optional<ConnectionIntent>.none'; did you mean 'ConnectionIntent.none' instead?[0;0m
+[0;36m373 |[0;0m       connectionState: .disconnected,
+[0;36m374 |[0;0m       currentTransportType: .bluetooth,
+[0;36m375 |[0;0m       connectionIntent: .none
+    [0;36m|[0;0m                         |`- [1;33mwarning: [1;39massuming you mean 'Optional<ConnectionIntent>.none'; did you mean 'ConnectionIntent.none' instead?[0;0m
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39muse 'ConnectionIntent.none' instead[0;0m
+[0;36m376 |[0;0m     )
+[0;36m377 |[0;0m 
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/PairingStrandedAssociationTests.swift:402:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m400 |[0;0m     let requestID = request.id
+[0;36m401 |[0;0m 
+[0;36m402 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m403 |[0;0m       try await manager.waitForPairingAdoptionToSettle(expectedRequestID: requestID)
+[0;36m404 |[0;0m     } throws: { error in
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/PairingStrandedAssociationTests.swift:425:26: [1;33mwarning: [1;39massuming you mean 'Optional<ConnectionIntent>.none'; did you mean 'ConnectionIntent.none' instead?[0;0m
+[0;36m423 |[0;0m       connectionState: .disconnected,
+[0;36m424 |[0;0m       currentTransportType: .bluetooth,
+[0;36m425 |[0;0m       connectionIntent: .none
+    [0;36m|[0;0m                         |`- [1;33mwarning: [1;39massuming you mean 'Optional<ConnectionIntent>.none'; did you mean 'ConnectionIntent.none' instead?[0;0m
+    [0;36m|[0;0m                         |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+    [0;36m|[0;0m                         `- [1;39mnote: [1;39muse 'ConnectionIntent.none' instead[0;0m
+[0;36m426 |[0;0m     )
+[0;36m427 |[0;0m 
+
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/PairingStrandedAssociationTests.swift:428:5: [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m426 |[0;0m     )
+[0;36m427 |[0;0m 
+[0;36m428 |[0;0m     try await #expect {
+    [0;36m|[0;0m     `- [1;33mwarning: [1;39mno calls to throwing functions occur within 'try' expression[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker\UnnecessaryEffectMarker]8;;\]
+[0;36m429 |[0;0m       try await manager.connect(to: deviceID, forceFullSync: true, forceReconnect: true)
+[0;36m430 |[0;0m     } throws: { error in
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[251 / 257] MC1ServicesTests-product
+/Users/runner/work/_temp/shared/MC1Services/Tests/MC1ServicesTests/BLEReconnectionCoordinatorTests.swift:36:35: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'env.manager.reconnectionCoordinator.currentCycle' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m34 |[0;0m       let origin = try #require(await env.ble.lifecycleOrigin)
+ [0;36m35 |[0;0m       env.manager.onAutoReconnectStarted = { _ in
+ [0;36m36 |[0;0m         let cycle = try? #require([4;39menv.manager.reconnectionCoordinator.currentCycle[0;0m)
+    [0;36m|[0;0m                                   `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'env.manager.reconnectionCoordinator.currentCycle' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m37 |[0;0m         if let cycle { await env.manager.reconnectionCoordinator.complete(cycle) }
+ [0;36m38 |[0;0m       }
+[252 / 257] MC1ServicesTests-product
+[253 / 257] MC1ServicesTests-product
+[254 / 257] MC1ServicesTests-product
+[255 / 257] MC1ServicesTests-product
+[257 / 257] MC1ServicesTests-product
+Build complete! (566.96 sec)
