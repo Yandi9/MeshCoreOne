@@ -1,3 +1,6 @@
 removed the saved login
 ff4cc767 Keep the CarPlay directions test from crashing the Swift compiler in Xcode 27.1
 [13:55:54] build
+[14:01:53] built
+** BUILD SUCCEEDED **
+[14:01:53] boot

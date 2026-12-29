@@ -1,2 +1,2 @@
-5 minutes
-/Users/runner/work/_temp/build.txt:    10038 lines, SwiftCompile normal arm64 Compiling\ ContactDetailState+Actions.swift,\ ContactDetailState+Avatar.swift,\ ContactDetailState+Operations.swift,\ ContactDetailState+Types.swift,\ ContactDetailState.swif
+6 minutes
+/Users/runner/work/_temp/build.txt:    11658 lines, 
