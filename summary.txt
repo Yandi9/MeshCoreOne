@@ -1,0 +1,7 @@
+[01:38:57] carplay at 6d39293d Leave the CarPlay notification option out on macOS, which has none
+[01:49:04] carplay full run 1: ✔ Test run with 2770 tests in 315 suites passed after 183.702 seconds.
+[01:52:06] carplay full run 2: ✔ Test run with 2770 tests in 315 suites passed after 179.673 seconds.
+[01:55:42] carplay: 150 repeats, 26 failed, 0 did not finish. ✘ Test run with 2 tests in 1 suite failed after 0.015 seconds with 1 issue.
+[01:55:43] dev at 5b134eed feat: show unseen failed DMs on the Live Activity as "No ACK" (#505)
+[02:02:07] dev: 150 repeats, 25 failed, 0 did not finish. ✘ Test run with 2 tests in 1 suite failed after 0.015 seconds with 1 issue.
+[02:02:08] finished

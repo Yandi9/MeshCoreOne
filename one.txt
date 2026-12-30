@@ -1,0 +1,15 @@
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "MessageService ACK finalization" started.
+◇ Test "an owner installed during ownerless delivery is deleted before settlement finishes" started.
+✔ Test "an owner installed during ownerless delivery is deleted before settlement finishes" passed after 0.008 seconds.
+◇ Test "waiter-first delivery retains ownership through a failed save and retry" started.
+✘ Test "waiter-first delivery retains ownership through a failed save and retry" recorded an issue at MessageServiceACKFinalizationTests.swift:115:5: Expectation failed: await fixture.session.sendMessageInvocations.count == 1
+↳ await fixture.session.sendMessageInvocations.count == 1 → <not evaluated>
+✘ Test "waiter-first delivery retains ownership through a failed save and retry" failed after 0.006 seconds with 1 issue.
+✘ Suite "MessageService ACK finalization" failed after 0.015 seconds with 1 issue.
+✘ Test run with 2 tests in 1 suite failed after 0.015 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - MC1ServicesTests (Swift Testing)
+ci/retest.sh: line 7: 51718 Terminated: 15          sleep "$s"
