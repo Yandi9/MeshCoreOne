@@ -1,0 +1,8 @@
+[00:40:50] device-sync at 9718bac9 Refill a lost store even when an erased radio is still listed
+[00:48:48] built
+[00:52:37] run 1: ✔ Test run with 2821 tests in 316 suites passed after 209.956 seconds.
+[00:56:01] run 2: ✔ Test run with 2821 tests in 316 suites passed after 194.173 seconds.
+[00:59:14] run 3: ✔ Test run with 2821 tests in 316 suites passed after 185.771 seconds.
+[01:02:33] run 4: ✔ Test run with 2821 tests in 316 suites passed after 189.997 seconds.
+[01:05:41] run 5: ✔ Test run with 2821 tests in 316 suites passed after 181.310 seconds.
+[01:05:41] finished
